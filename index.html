@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bistrô NeoGourmet — Analytics &amp; Gestão de Clientes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v4 -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Plotly.js para gráficos gerados em Python (graficos.py) -->
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --color-primary: #18181B;
+      --color-accent-orange: #F65E35;
+      --color-accent-orange-light: #FFF0EB;
+      --color-chart-blue: #0030D6;
+      --color-chart-red: #DC2626;
+      --color-status-success: #10B981;
+      --color-status-success-bg: #ECFDF5;
+      --color-status-danger: #EF4444;
+      --color-status-warning: #F59E0B;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F6F7F9;
+      color: #111827;
+    }
+
+    .shadow-pill {
+      box-shadow: 0 2px 6px rgba(24, 24, 27, 0.16);
+    }
+
+    .striped-bar-orange {
+      background-color: #F65E35;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.18),
+        rgba(255, 255, 255, 0.18) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(8px); }
+    }
+    .toast-enter { animation: toastIn 200ms ease forwards; }
+    .toast-exit { animation: toastOut 250ms ease forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex bg-[#F6F7F9] text-[#111827]">
+
+  <!-- MINI-SIDEBAR -->
+  <aside class="hidden md:flex flex-col items-center justify-between w-[72px] bg-white border-r border-[#E5E7EB] py-5 sticky top-0 h-screen shrink-0 z-30">
+    <div class="flex flex-col items-center gap-6">
+      <div class="w-11 h-11 rounded-2xl bg-[#18181B] text-white flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm">
+        NG
+      </div>
+
+      <nav class="flex flex-col items-center gap-2.5" aria-label="Navegação lateral">
+        <button id="sideBtnResumo" type="button" onclick="navegarTela('resumo')" title="Resumo &amp; Análises"
+          class="w-11 h-11 rounded-2xl bg-primary text-white flex items-center justify-center shadow-sm relative group transition-all cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+          </svg>
+        </button>
+
+        <button id="sideBtnClientes" type="button" onclick="navegarTela('clientes')" title="Gestão de Clientes"
+          class="w-11 h-11 rounded-2xl text-[#6B7280] hover:bg-[#F0F1F3] hover:text-[#111827] flex items-center justify-center transition-all relative cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span id="sidebarClientBadge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-accent-orange text-white text-[10px] font-bold flex items-center justify-center tabular-nums">0</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="flex flex-col items-center gap-2">
+      <button type="button" onclick="abrirModalNovoCliente()" title="Cadastrar Novo Cliente"
+        class="w-10 h-10 rounded-xl bg-accent-orange-light text-accent-orange hover:bg-accent-orange hover:text-white flex items-center justify-center transition-all cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- TOPBAR -->
+    <header class="bg-white/95 backdrop-blur border-b border-[#E5E7EB] sticky top-0 z-20 px-4 sm:px-6 py-3.5">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-4">
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-[#111827] leading-tight">Bistrô NeoGourmet</h1>
+            <p class="text-[11px] text-[#6B7280]">Painel Analítico &amp; Gestão de Clientes</p>
+          </div>
+
+          <!-- Tabs de Navegação (2 telas) -->
+          <div class="inline-flex items-center bg-[#F3F4F6] p-1 rounded-full border border-[#E5E7EB]">
+            <button id="tabResumoBtn" type="button" onclick="navegarTela('resumo')"
+              class="flex items-center gap-1.5 px-3.5 sm:px-5 py-2 rounded-full text-xs font-bold transition-all bg-primary text-white shadow-pill cursor-pointer">
+              Resumo
+            </button>
+            <button id="tabClientesBtn" type="button" onclick="navegarTela('clientes')"
+              class="flex items-center gap-1.5 px-3.5 sm:px-5 py-2 rounded-full text-xs font-semibold text-[#6B7280] hover:text-[#111827] transition-all cursor-pointer">
+              <span>Clientes</span>
+              <span id="tabClientesCountBadge" class="px-1.5 py-0.5 rounded-full bg-white/80 text-[#111827] text-[10px] font-bold tabular-nums">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Pill de Status da API -->
+          <div id="connectionPill"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] shadow-sm select-none">
+            <span id="statusDot" class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>
+            <span id="statusText">Conectando à API...</span>
+          </div>
+
+          <button id="btnRecarregar" type="button" title="Recarregar dados"
+            class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E5E7EB] text-[#374151] hover:bg-[#F9FAFB] transition-all cursor-pointer">
+            Recarregar
+          </button>
+
+          <button type="button" onclick="abrirModalNovoCliente()"
+            class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-accent-orange text-white hover:opacity-95 shadow-sm transition-all cursor-pointer">
+            + Novo Cliente
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Banner API Indisponível -->
+    <div id="offlineWarningBanner" class="hidden bg-[#FFFBEB] border-b border-[#FDE68A] px-6 py-2 text-xs text-[#92400E]">
+      <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-2">
+        <span>Não foi possível conectar à API no momento. Verifique sua conexão e recarregue os dados.</span>
+      </div>
+    </div>
+
+    <main class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto space-y-6">
+
+      <!-- ================================================================
+           TELA 1: RESUMO & ANÁLISES (viewResumo)
+           ================================================================ -->
+      <div id="viewResumo" class="space-y-6">
+
+        <!-- KPIs Hero -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Faturamento Total</p>
+            <p id="resumoFaturamentoTotal" class="text-2xl font-extrabold text-[#111827] mt-2 tabular-nums">R$ 0,00</p>
+            <p class="text-[11px] text-[#6B7280] mt-1">Soma dos pedidos</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Total de Pedidos</p>
+            <p id="resumoTotalPedidos" class="text-2xl font-extrabold text-[#111827] mt-2 tabular-nums">0</p>
+            <p class="text-[11px] text-[#6B7280] mt-1 flex flex-wrap gap-x-2">
+              <span id="resumoPedidosDelivery">0 delivery</span> •
+              <span id="resumoPedidosMesa">0 mesa</span> •
+              <span id="resumoPedidosBalcao">0 balcão</span>
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Ticket Médio</p>
+            <p id="resumoTicketMedio" class="text-2xl font-extrabold text-accent-orange mt-2 tabular-nums">R$ 0,00</p>
+            <p class="text-[11px] text-[#6B7280] mt-1">Valor médio por pedido</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Clientes Cadastrados</p>
+            <p id="resumoTotalClientes" class="text-2xl font-extrabold text-[#111827] mt-2 tabular-nums">0</p>
+            <p class="text-[11px] text-[#6B7280] mt-1">Base da API</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Aceitam Promoções</p>
+            <p id="resumoTaxaPromo" class="text-2xl font-extrabold text-chart-blue mt-2 tabular-nums">0%</p>
+            <p class="text-[11px] text-[#6B7280] mt-1">Adesão a ofertas</p>
+          </div>
+        </section>
+
+        <!-- Faixa de Estatísticas dos Pedidos (GET /api/vendas/resumo) -->
+        <section id="faixaEstatisticasPedidos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Ticket médio</p>
+            <p id="estatTicketMedio" class="text-2xl font-extrabold text-[#111827] mt-2 tabular-nums">—</p>
+            <p class="text-[11px] text-[#6B7280] mt-1">Valor médio gasto em cada pedido.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Pedido típico (mediana)</p>
+            <p id="estatMediana" class="text-2xl font-extrabold text-[#111827] mt-2 tabular-nums">—</p>
+            <p class="text-[11px] text-[#6B7280] mt-1">Valor central que divide os pedidos ao meio.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Pedido grande (percentil 90)</p>
+            <p id="estatP90" class="text-2xl font-extrabold text-accent-orange mt-2 tabular-nums">—</p>
+            <p class="text-[11px] text-[#6B7280] mt-1">90% dos pedidos custam até este valor.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Variação (desvio padrão)</p>
+            <p id="estatDesvioPadrao" class="text-2xl font-extrabold text-chart-blue mt-2 tabular-nums">—</p>
+            <p class="text-[11px] text-[#6B7280] mt-1">Quanto os valores costumam variar da média.</p>
+          </div>
+        </section>
+
+        <!-- Card Top 10 Clientes (GET /api/vendas/ranking) -->
+        <section id="cardTop10Clientes" class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-[#111827]">Top 10 Clientes</h2>
+              <p class="text-xs text-[#6B7280]">Ranking de clientes por gasto total</p>
+            </div>
+            <span id="top10ClientesStatus" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F3F4F6] text-[#4B5563]">
+              Carregando...
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-[#E5E7EB] text-[10px] uppercase tracking-wider text-[#6B7280]">
+                  <th class="py-2 px-3">Posição</th>
+                  <th class="py-2 px-3">Nome</th>
+                  <th class="py-2 px-3">Bairro</th>
+                  <th class="py-2 px-3 text-right">Pedidos</th>
+                  <th class="py-2 px-3 text-right">Gasto Total (R$)</th>
+                  <th class="py-2 px-3 text-right">Nível</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaTop10ClientesBody" class="divide-y divide-[#F3F4F6]">
+                <tr>
+                  <td colspan="6" class="py-4 text-center text-xs text-[#9CA3AF]">Carregando ranking de clientes...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Card Clientes Inativos (GET /api/vendas/inativos) -->
+        <section id="cardClientesInativos" class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-[#111827]">Clientes Inativos</h2>
+              <p class="text-xs text-[#6B7280]">Quem não pede há 15+ dias e merece uma campanha</p>
+            </div>
+            <span id="clientesInativosStatus" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F3F4F6] text-[#4B5563]">
+              Carregando...
+            </span>
+          </div>
+
+          <div class="overflow-x-auto max-h-[340px] overflow-y-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="sticky top-0 bg-white">
+                <tr class="border-b border-[#E5E7EB] text-[10px] uppercase tracking-wider text-[#6B7280]">
+                  <th class="py-2 px-3">Cliente</th>
+                  <th class="py-2 px-3">Bairro</th>
+                  <th class="py-2 px-3">Último Pedido</th>
+                  <th class="py-2 px-3 text-right">Dias s/ Pedir</th>
+                  <th class="py-2 px-3 text-right">Gasto Total (R$)</th>
+                  <th class="py-2 px-3 text-center">Prioridade</th>
+                  <th class="py-2 px-3 text-right">Campanha</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaClientesInativosBody" class="divide-y divide-[#F3F4F6]">
+                <tr>
+                  <td colspan="7" class="py-4 text-center text-xs text-[#9CA3AF]">Carregando clientes inativos...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- GRÁFICOS PLOTLY (graficos.py via /api/graficos/{nome}) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-bold text-[#111827]">Faturamento por Unidade</h2>
+                <p class="text-xs text-[#6B7280]">Gerado por <code>faturamento_por_unidade()</code></p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] text-chart-blue">Plotly</span>
+            </div>
+            <div id="graficoFaturamentoPorUnidade" class="w-full h-[290px]">
+              <div class="h-full flex items-center justify-center text-xs text-[#9CA3AF]">Carregando gráfico...</div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-bold text-[#111827]">Faturamento Diário &amp; Média Móvel (7d)</h2>
+                <p class="text-xs text-[#6B7280]">Gerado em Python por <code>graficos.py</code></p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] text-chart-blue">Plotly</span>
+            </div>
+            <div id="graficoFaturamentoDiario" class="w-full h-[290px]">
+              <div class="h-full flex items-center justify-center text-xs text-[#9CA3AF]">Carregando gráfico...</div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-bold text-[#111827]">Faturamento por Unidade e Canal</h2>
+                <p class="text-xs text-[#6B7280]">Comparativo delivery, mesa e balcão</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-accent-orange-light text-accent-orange">Plotly</span>
+            </div>
+            <div id="graficoUnidadeTipo" class="w-full h-[290px]">
+              <div class="h-full flex items-center justify-center text-xs text-[#9CA3AF]">Carregando gráfico...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ANÁLISES ESTATÍSTICAS DO analise.py (Pandas + NumPy via /api/analises) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Bloco 1: resumo_vendas() -->
+          <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h2 class="text-sm font-bold text-[#111827]">Estatísticas dos Pedidos</h2>
+                  <p class="text-xs text-[#6B7280]"><code>analise.py</code> → <code>resumo_vendas()</code></p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F3F4F6] text-[#374151]">NumPy</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 my-3">
+                <div class="p-3 rounded-xl bg-[#F9FAFB] border border-[#F3F4F6]">
+                  <p class="text-[10px] font-semibold uppercase text-[#6B7280]">Mediana</p>
+                  <p id="analiseMediana" class="text-sm font-extrabold text-[#111827] mt-1 tabular-nums">--</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[#F9FAFB] border border-[#F3F4F6]">
+                  <p class="text-[10px] font-semibold uppercase text-[#6B7280]">Desvio Padrão</p>
+                  <p id="analiseDesvioPadrao" class="text-sm font-extrabold text-[#111827] mt-1 tabular-nums">--</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[#F9FAFB] border border-[#F3F4F6]">
+                  <p class="text-[10px] font-semibold uppercase text-[#6B7280]">Percentil 90</p>
+                  <p id="analiseP90" class="text-sm font-extrabold text-accent-orange mt-1 tabular-nums">--</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[#F3F4F6]">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280] mb-1.5">Faturamento por Canal</p>
+              <div id="analisePorTipo" class="space-y-0.5"></div>
+            </div>
+          </div>
+
+          <!-- Bloco 2: vendas_por_unidade() -->
+          <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-bold text-[#111827]">Vendas por Unidade</h2>
+                <p class="text-xs text-[#6B7280]"><code>analise.py</code> → <code>vendas_por_unidade()</code></p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] text-chart-blue">Pandas</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr class="border-b border-[#E5E7EB] text-[10px] uppercase text-[#6B7280]">
+                    <th class="py-2 px-3">Unidade</th>
+                    <th class="py-2 px-3 text-right">Faturamento</th>
+                    <th class="py-2 px-3 text-right">Pedidos</th>
+                    <th class="py-2 px-3 text-right">Ticket</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelaAnaliseUnidadesBody" class="divide-y divide-[#F3F4F6]"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bloco 3: ranking_clientes() -->
+          <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-bold text-[#111827]">Top 10 Clientes (VIP)</h2>
+                <p class="text-xs text-[#6B7280]"><code>analise.py</code> → <code>ranking_clientes()</code></p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-accent-orange-light text-accent-orange">Merge + np.where</span>
+            </div>
+            <div class="overflow-x-auto max-h-[250px] overflow-y-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="sticky top-0 bg-white">
+                  <tr class="border-b border-[#E5E7EB] text-[10px] uppercase text-[#6B7280]">
+                    <th class="py-2 px-3">#</th>
+                    <th class="py-2 px-3">Cliente</th>
+                    <th class="py-2 px-3 text-right">Ped.</th>
+                    <th class="py-2 px-3 text-right">Gasto</th>
+                    <th class="py-2 px-3 text-right">Nível</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelaRankingClientesBody" class="divide-y divide-[#F3F4F6]"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- DISTRIBUIÇÃO POR CANAL, UNIDADE E TOP 5 ITENS -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-[#111827]">Canais de Atendimento</h3>
+                <p class="text-xs text-[#6B7280]">Predominante: <strong id="resumoCanalPredominante" class="text-[#111827]">-</strong></p>
+              </div>
+            </div>
+            <div id="containerTiposPedidos" class="space-y-4"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-[#111827]">Volume por Unidade</h3>
+                <p class="text-xs text-[#6B7280]">Líder: <strong id="resumoUnidadeLider" class="text-[#111827]">-</strong></p>
+              </div>
+            </div>
+            <div id="containerUnidades" class="space-y-4"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-sm font-bold text-[#111827]">Top 5 Itens do Cardápio</h3>
+                <p class="text-xs text-[#6B7280]">Campeão: <strong id="resumoItemCampeao" class="text-[#111827]">-</strong></p>
+              </div>
+            </div>
+            <div id="containerTopItens" class="divide-y divide-[#F3F4F6] text-xs"></div>
+          </div>
+        </section>
+
+        <!-- TABELA DE PEDIDOS RECENTES -->
+        <section class="bg-white rounded-2xl border border-[#E5E7EB] shadow-xs overflow-hidden">
+          <div class="p-5 border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold text-[#111827]">Pedidos Recentes</h3>
+              <p id="pedidosResumoInfo" class="text-xs text-[#6B7280]">Carregando pedidos...</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="searchPedidosResumo" type="text" placeholder="Buscar por #id, cliente, CPF ou unidade..."
+                class="w-64 px-3 py-2 rounded-xl border border-[#E5E7EB] text-xs focus:outline-none focus:border-primary" />
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="bg-[#F9FAFB] border-b border-[#E5E7EB] text-[10px] uppercase tracking-wider text-[#6B7280]">
+                  <th class="py-3 px-4">ID</th>
+                  <th class="py-3 px-4">Cliente</th>
+                  <th class="py-3 px-4">Unidade</th>
+                  <th class="py-3 px-4">Canal</th>
+                  <th class="py-3 px-4">Itens</th>
+                  <th class="py-3 px-4">Total</th>
+                  <th class="py-3 px-4 text-right">Data / Hora</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaPedidosResumoBody" class="divide-y divide-[#F3F4F6]"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           TELA 2: GESTÃO DE CLIENTES (viewClientes)
+           ================================================================ -->
+      <div id="viewClientes" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-lg font-bold text-[#111827]">Gestão de Clientes</h2>
+              <span id="clientesSubheaderBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-accent-orange-light text-accent-orange">0 Clientes Ativos</span>
+            </div>
+            <p class="text-xs text-[#6B7280]">Base sincronizada com a API e validação oficial de CPF</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="abrirModalNovoCliente()"
+              class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:opacity-95 cursor-pointer">
+              + Novo Cliente
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de Filtros -->
+        <div class="bg-white rounded-2xl border border-[#E5E7EB] p-4 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          <input id="clientesSearchInput" type="text" placeholder="Buscar nome, CPF ou telefone..."
+            class="lg:col-span-2 px-3 py-2 rounded-xl border border-[#E5E7EB] text-xs focus:outline-none focus:border-primary" />
+
+          <select id="filterBairro" class="px-3 py-2 rounded-xl border border-[#E5E7EB] text-xs bg-white">
+            <option value="todos">Todos os Bairros</option>
+          </select>
+
+          <select id="filterPromocoes" class="px-3 py-2 rounded-xl border border-[#E5E7EB] text-xs bg-white">
+            <option value="todos">Promoções: Todos</option>
+            <option value="sim">Aceita Ofertas</option>
+            <option value="nao">Sem Ofertas</option>
+          </select>
+
+          <select id="filterOrigem" class="px-3 py-2 rounded-xl border border-[#E5E7EB] text-xs bg-white">
+            <option value="todos">Origem: Todas</option>
+            <option value="salão">Salão</option>
+            <option value="delivery">Delivery</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="balcão">Balcão</option>
+          </select>
+
+          <div class="flex gap-2">
+            <select id="filterOrdenacao" class="flex-1 px-3 py-2 rounded-xl border border-[#E5E7EB] text-xs bg-white">
+              <option value="recentes">Ordem original</option>
+              <option value="nome">Nome (A-Z)</option>
+              <option value="bairro">Bairro</option>
+              <option value="pedidos">Mais pedidos</option>
+            </select>
+            <button type="button" onclick="limparFiltrosClientes()" title="Limpar filtros"
+              class="px-3 py-2 rounded-xl border border-[#E5E7EB] text-xs text-[#6B7280] hover:text-[#111827] hover:bg-[#F9FAFB] cursor-pointer">
+              Limpar
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabela de Clientes -->
+        <div class="bg-white rounded-2xl border border-[#E5E7EB] shadow-xs overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="bg-[#F9FAFB] border-b border-[#E5E7EB] text-[10px] uppercase tracking-wider text-[#6B7280]">
+                  <th class="py-3 px-4 w-10 text-center">
+                    <input id="selectAllClientesCheckbox" type="checkbox" class="rounded text-primary h-3.5 w-3.5" />
+                  </th>
+                  <th class="py-3 px-4">Cliente</th>
+                  <th class="py-3 px-4">CPF</th>
+                  <th class="py-3 px-4">Telefone</th>
+                  <th class="py-3 px-4">Bairro</th>
+                  <th class="py-3 px-4">Promoções</th>
+                  <th class="py-3 px-4">Origem</th>
+                  <th class="py-3 px-4">Pedidos</th>
+                  <th class="py-3 px-4 text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="clientesTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="clientesEmptyState" class="hidden py-12 text-center text-xs text-[#6B7280]">
+            Nenhum cliente corresponde aos filtros selecionados.
+          </div>
+
+          <!-- Paginação -->
+          <div class="px-5 py-3.5 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3 text-xs text-[#6B7280]">
+            <span id="clientesCountInfo">0 clientes</span>
+            <div class="flex items-center gap-2">
+              <select id="filterItensPorPagina" class="px-2 py-1 rounded-lg border border-[#E5E7EB] text-xs bg-white">
+                <option value="15">15 / pág</option>
+                <option value="30">30 / pág</option>
+                <option value="todos">Todos</option>
+              </select>
+              <button id="btnPrevPage" type="button" onclick="mudarPagina(-1)"
+                class="px-3 py-1 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#F9FAFB] disabled:opacity-40 cursor-pointer">Anterior</button>
+              <span id="pageIndicator" class="font-semibold text-[#111827] tabular-nums">Página 1 de 1</span>
+              <button id="btnNextPage" type="button" onclick="mudarPagina(1)"
+                class="px-3 py-1 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#F9FAFB] disabled:opacity-40 cursor-pointer">Próxima</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL: CADASTRAR / EDITAR CLIENTE -->
+  <div id="modalCliente" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-[1px] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity">
+    <div id="modalClienteBox" class="bg-white rounded-2xl border border-[#E5E7EB] shadow-xl w-full max-w-md overflow-hidden scale-95 transition-transform">
+      <div class="px-6 py-4 border-b border-[#E5E7EB] flex items-center justify-between">
+        <h3 id="modalClienteTitle" class="text-base font-bold text-[#111827]">Cadastrar Novo Cliente</h3>
+        <button type="button" onclick="fecharModal('modalCliente')" class="text-[#6B7280] hover:text-[#111827] cursor-pointer">✕</button>
+      </div>
+      <form id="formCliente" class="p-6 space-y-4 text-xs">
+        <div>
+          <label for="inputNome" class="block font-semibold text-[#374151] mb-1">Nome completo</label>
+          <input id="inputNome" type="text" required class="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] focus:outline-none focus:border-primary" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inputCpf" class="block font-semibold text-[#374151] mb-1">CPF</label>
+            <div class="relative">
+              <input id="inputCpf" type="text" required maxlength="14" placeholder="000.000.000-00"
+                class="w-full px-3 py-2 pr-8 rounded-xl border border-[#E5E7EB] focus:outline-none focus:border-primary tabular-nums" />
+              <span id="cpfStatusIcon" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2"></span>
+            </div>
+            <p id="cpfHelperText" class="text-[11px] text-[#6B7280] mt-1">Algoritmo oficial (metodos.py)</p>
+          </div>
+          <div>
+            <label for="inputTelefone" class="block font-semibold text-[#374151] mb-1">Telefone</label>
+            <input id="inputTelefone" type="text" required maxlength="15" placeholder="(21) 99999-9999"
+              class="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] focus:outline-none focus:border-primary tabular-nums" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inputBairro" class="block font-semibold text-[#374151] mb-1">Bairro</label>
+            <input id="inputBairro" type="text" required list="bairrosDatalist"
+              class="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] focus:outline-none focus:border-primary" />
+            <datalist id="bairrosDatalist"></datalist>
+          </div>
+          <div>
+            <label for="inputFonte" class="block font-semibold text-[#374151] mb-1">Origem</label>
+            <select id="inputFonte" class="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] bg-white">
+              <option value="salão">salão</option>
+              <option value="delivery">delivery</option>
+              <option value="whatsapp">whatsapp</option>
+              <option value="balcão">balcão</option>
+            </select>
+          </div>
+        </div>
+        <label class="flex items-center justify-between p-3 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] cursor-pointer">
+          <span class="font-semibold text-[#374151]">Aceita receber promoções</span>
+          <input id="inputPromocoes" type="checkbox" checked class="h-4 w-4 accent-[#F65E35]" />
+        </label>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="fecharModal('modalCliente')" class="px-4 py-2 rounded-xl border border-[#E5E7EB] font-semibold text-[#374151] cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-primary text-white font-bold cursor-pointer">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRMAR EXCLUSÃO -->
+  <div id="modalExclusao" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-[1px] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity">
+    <div id="modalExclusaoBox" class="bg-white rounded-2xl border border-[#E5E7EB] shadow-xl w-full max-w-sm p-6 scale-95 transition-transform">
+      <h3 class="text-base font-bold text-[#111827]">Excluir Cliente</h3>
+      <p class="text-xs text-[#6B7280] mt-2">
+        Tem certeza que deseja excluir <strong id="deleteClientName" class="text-[#111827]"></strong>
+        (<span id="deleteClientCpf" class="font-mono"></span>)?
+      </p>
+      <div class="mt-5 flex justify-end gap-2 text-xs">
+        <button type="button" onclick="fecharModal('modalExclusao')" class="px-4 py-2 rounded-xl border border-[#E5E7EB] font-semibold text-[#374151] cursor-pointer">Cancelar</button>
+        <button id="btnConfirmDelete" type="button" class="px-4 py-2 rounded-xl bg-chart-red text-white font-bold cursor-pointer">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: FICHA DO CLIENTE + HISTÓRICO DE PEDIDOS -->
+  <div id="modalDetalhes" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-[1px] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity">
+    <div id="modalDetalhesBox" class="bg-white rounded-2xl border border-[#E5E7EB] shadow-xl w-full max-w-2xl overflow-hidden scale-95 transition-transform">
+      <div class="px-6 py-4 border-b border-[#E5E7EB] flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div id="detailIniciais" class="w-10 h-10 rounded-xl bg-accent-orange-light text-accent-orange font-bold flex items-center justify-center text-sm">CL</div>
+          <div>
+            <h3 id="detailNome" class="text-base font-bold text-[#111827]">Cliente</h3>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span id="detailFonteBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#F3F4F6] text-[#374151]">salão</span>
+              <span id="detailPromocoes"></span>
+            </div>
+          </div>
+        </div>
+        <button type="button" onclick="fecharModal('modalDetalhes')" class="text-[#6B7280] hover:text-[#111827] cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-xs">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F9FAFB] p-3.5 rounded-xl border border-[#E5E7EB]">
+          <div><p class="text-[#6B7280]">CPF</p><p id="detailCpf" class="font-mono font-bold text-[#111827] mt-0.5">-</p></div>
+          <div><p class="text-[#6B7280]">Telefone</p><p id="detailTelefone" class="font-semibold text-[#111827] mt-0.5">-</p></div>
+          <div><p class="text-[#6B7280]">Bairro</p><p id="detailBairro" class="font-semibold text-[#111827] mt-0.5">-</p></div>
+          <div><p class="text-[#6B7280]">Cadastro</p><p id="detailCadastro" class="font-semibold text-[#111827] mt-0.5">-</p></div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-[#111827]">Histórico de Pedidos</span>
+            <span id="detailPedidosCountBadge" class="px-2 py-0.5 rounded-full bg-[#F3F4F6] font-bold text-[10px]">0 pedidos</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="detailGastoTotalAcumulado" class="font-bold text-accent-orange">Total acumulado: R$ 0,00</span>
+            <a id="detailWppBtn" href="#" target="_blank" rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-full bg-[#ECFDF5] text-[#065F46] font-bold hover:opacity-90">WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="border border-[#E5E7EB] rounded-xl overflow-hidden max-h-56 overflow-y-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-[#F9FAFB] border-b border-[#E5E7EB] text-[10px] uppercase text-[#6B7280]">
+              <tr>
+                <th class="py-2 px-3">ID</th>
+                <th class="py-2 px-3">Data</th>
+                <th class="py-2 px-3">Canal</th>
+                <th class="py-2 px-3">Unidade</th>
+                <th class="py-2 px-3">Itens</th>
+                <th class="py-2 px-3 text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody id="detailPedidosTableBody" class="divide-y divide-[#F3F4F6]"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    const API_BASE_URL = 'https://restaurante-aulas-api.vercel.app';
+    const API_TIMEOUT_MS = 8000;
+
+    const state = {
+      telaAtiva: 'resumo',
+      clientes: [],
+      pedidos: [],
+      analises: null,
+      resumoVendas: null,
+      rankingVendas: null,
+      isApiOnline: false,
+      apiBaseUrl: API_BASE_URL,
+      filtrosClientes: {
+        busca: '',
+        bairro: 'todos',
+        promocoes: 'todos',
+        origem: 'todos',
+        ordenacao: 'recentes',
+        itensPorPagina: 15,
+        paginaAtual: 1
+      },
+      buscaPedidosResumo: '',
+      clienteEmEdicao: null,
+      clienteParaExcluir: null
+    };
+
+    const AVATAR_CORES = [
+      { bg: 'bg-[#EFF6FF]', text: 'text-[#0030D6]' },
+      { bg: 'bg-[#FFF0EB]', text: 'text-[#F65E35]' },
+      { bg: 'bg-[#FEF3C7]', text: 'text-[#B45309]' },
+      { bg: 'bg-[#ECFDF5]', text: 'text-[#065F46]' },
+      { bg: 'bg-[#F5F3FF]', text: 'text-[#7C3AED]' }
+    ];
+
+    function sanitizarTextoApi(valor) {
+      if (valor === null || valor === undefined) return '';
+      return String(valor).replace(/[<>"`]/g, '');
+    }
+
+    function sanitizarDadosApi(dado) {
+      if (typeof dado === 'string') return sanitizarTextoApi(dado);
+      if (Array.isArray(dado)) return dado.map(sanitizarDadosApi);
+      if (dado && typeof dado === 'object') {
+        const limpo = {};
+        for (const [k, v] of Object.entries(dado)) {
+          limpo[sanitizarTextoApi(k)] = sanitizarDadosApi(v);
+        }
+        return limpo;
+      }
+      return dado;
+    }
+
+    async function fetchComTimeout(url, options = {}, timeoutMs = API_TIMEOUT_MS) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    async function lerErroApi(res, fallbackMsg) {
+      try {
+        const dados = sanitizarDadosApi(await res.json());
+        if (dados && typeof dados === 'object') {
+          const msg = dados.erro || dados.detail || dados.message;
+          if (msg) return sanitizarTextoApi(msg);
+        }
+      } catch (e) {
+        // resposta não-JSON
+      }
+      return sanitizarTextoApi(fallbackMsg || `Erro HTTP ${res.status}`);
+    }
+
+    function navegarTela(nomeTela) {
+      state.telaAtiva = nomeTela;
+
+      const viewResumo = document.getElementById('viewResumo');
+      const viewClientes = document.getElementById('viewClientes');
+      const tabResumoBtn = document.getElementById('tabResumoBtn');
+      const tabClientesBtn = document.getElementById('tabClientesBtn');
+      const sideBtnResumo = document.getElementById('sideBtnResumo');
+      const sideBtnClientes = document.getElementById('sideBtnClientes');
+
+      if (nomeTela === 'resumo') {
+        if (viewResumo) viewResumo.classList.remove('hidden');
+        if (viewClientes) viewClientes.classList.add('hidden');
+        if (tabResumoBtn) tabResumoBtn.className = 'flex items-center gap-1.5 px-3.5 sm:px-5 py-2 rounded-full text-xs font-bold transition-all bg-primary text-white shadow-pill cursor-pointer';
+        if (tabClientesBtn) tabClientesBtn.className = 'flex items-center gap-1.5 px-3.5 sm:px-5 py-2 rounded-full text-xs font-semibold text-[#6B7280] hover:text-[#111827] transition-all cursor-pointer';
+        if (sideBtnResumo) sideBtnResumo.className = 'w-11 h-11 rounded-2xl bg-primary text-white flex items-center justify-center shadow-sm relative group transition-all cursor-pointer';
+        if (sideBtnClientes) sideBtnClientes.className = 'w-11 h-11 rounded-2xl text-[#6B7280] hover:bg-[#F0F1F3] hover:text-[#111827] flex items-center justify-center transition-all relative cursor-pointer';
+        renderizarTelaResumo();
+        redimensionarGraficosPlotly();
+      } else {
+        if (viewResumo) viewResumo.classList.add('hidden');
+        if (viewClientes) viewClientes.classList.remove('hidden');
+        if (tabResumoBtn) tabResumoBtn.className = 'flex items-center gap-1.5 px-3.5 sm:px-5 py-2 rounded-full text-xs font-semibold text-[#6B7280] hover:text-[#111827] transition-all cursor-pointer';
+        if (tabClientesBtn) tabClientesBtn.className = 'flex items-center gap-1.5 px-3.5 sm:px-5 py-2 rounded-full text-xs font-bold transition-all bg-primary text-white shadow-pill cursor-pointer';
+        if (sideBtnResumo) sideBtnResumo.className = 'w-11 h-11 rounded-2xl text-[#6B7280] hover:bg-[#F0F1F3] hover:text-[#111827] flex items-center justify-center transition-all relative cursor-pointer';
+        if (sideBtnClientes) sideBtnClientes.className = 'w-11 h-11 rounded-2xl bg-primary text-white flex items-center justify-center shadow-sm relative group transition-all cursor-pointer';
+        renderizarTabelaClientes();
+      }
+    }
+
+    function validarCPF(cpf) {
+      if (!cpf) return null;
+      const numeros = cpf.toString().replace(/\D/g, '');
+      if (numeros.length !== 11) return null;
+      if (/^(\d)\1{10}$/.test(numeros)) return null;
+
+      for (let posicao = 9; posicao <= 10; posicao++) {
+        let soma = 0;
+        for (let i = 0; i < posicao; i++) {
+          soma += parseInt(numeros.charAt(i), 10) * (posicao + 1 - i);
+        }
+        const digito = ((soma * 10) % 11) % 10;
+        if (digito !== parseInt(numeros.charAt(posicao), 10)) return null;
+      }
+      return numeros;
+    }
+
+    function formatarCPF(cpf) {
+      if (!cpf) return '';
+      const limpo = cpf.toString().replace(/\D/g, '').slice(0, 11);
+      return limpo.replace(/(\d{3})(\d{3})?(\d{3})?(\d{2})?/, (match, p1, p2, p3, p4) => {
+        let res = p1;
+        if (p2) res += `.${p2}`;
+        if (p3) res += `.${p3}`;
+        if (p4) res += `-${p4}`;
+        return res;
+      });
+    }
+
+    function formatarTelefone(telefone) {
+      if (!telefone) return '';
+      const limpo = telefone.toString().replace(/\D/g, '').slice(0, 11);
+      if (limpo.length <= 10) {
+        return limpo.replace(/(\d{2})(\d{4})?(\d{4})?/, (match, p1, p2, p3) => {
+          let res = `(${p1}`;
+          if (p2) res += `) ${p2}`;
+          if (p3) res += `-${p3}`;
+          return res;
+        });
+      }
+      return limpo.replace(/(\d{2})(\d{5})?(\d{4})?/, (match, p1, p2, p3) => {
+        let res = `(${p1}`;
+        if (p2) res += `) ${p2}`;
+        if (p3) res += `-${p3}`;
+        return res;
+      });
+    }
+
+    function formatarMoeda(valor) {
+      return (Number(valor) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function obterIniciais(nome) {
+      if (!nome) return 'CL';
+      const partes = nome.trim().split(/\s+/);
+      if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+      return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function atualizarPillConexao(online) {
+      const pill = document.getElementById('connectionPill');
+      const dot = document.getElementById('statusDot');
+      const text = document.getElementById('statusText');
+      const banner = document.getElementById('offlineWarningBanner');
+
+      if (!pill || !dot || !text) return;
+
+      if (online) {
+        pill.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0] shadow-sm select-none';
+        dot.className = 'w-2 h-2 rounded-full bg-[#10B981] animate-pulse';
+        text.textContent = 'Conectado à API';
+        if (banner) banner.classList.add('hidden');
+      } else {
+        pill.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] shadow-sm select-none';
+        dot.className = 'w-2 h-2 rounded-full bg-[#F59E0B]';
+        text.textContent = 'API indisponível';
+        if (banner) banner.classList.remove('hidden');
+      }
+    }
+
+    async function carregarDadosCompletos() {
+      try {
+        const [resClientes, resPedidos] = await Promise.all([
+          fetchComTimeout(`${API_BASE_URL}/api/clientes`),
+          fetchComTimeout(`${API_BASE_URL}/api/pedidos`)
+        ]);
+
+        if (!resClientes.ok) {
+          throw new Error(await lerErroApi(resClientes, 'Erro ao carregar clientes da API'));
+        }
+        if (!resPedidos.ok) {
+          throw new Error(await lerErroApi(resPedidos, 'Erro ao carregar pedidos da API'));
+        }
+
+        const clientesJson = sanitizarDadosApi(await resClientes.json());
+        const pedidosJson = sanitizarDadosApi(await resPedidos.json());
+
+        state.clientes = Array.isArray(clientesJson) ? clientesJson : [];
+        state.pedidos = Array.isArray(pedidosJson) ? pedidosJson : [];
+        state.isApiOnline = true;
+        atualizarPillConexao(true);
+        atualizarInterface();
+        return true;
+      } catch (err) {
+        state.isApiOnline = false;
+        atualizarPillConexao(false);
+        const msg = err && err.name === 'AbortError'
+          ? 'Tempo limite de conexão com a API excedido (8000 ms).'
+          : sanitizarTextoApi(err?.message || 'Erro ao comunicar com a API.');
+        mostrarToast(msg, 'error');
+        atualizarInterface();
+        return false;
+      }
+    }
+
+    function atualizarInterface() {
+      atualizarBadgesHeader();
+      atualizarFiltrosBairros();
+      renderizarTelaResumo();
+      renderizarTabelaClientes();
+      carregarPaineisAnaliticos();
+    }
+
+    async function carregarPaineisAnaliticos() {
+      await Promise.all([
+        carregarFaixaResumoVendas(),
+        carregarTop10Clientes(),
+        carregarClientesInativos(),
+        carregarGraficosPlotly()
+      ]);
+      await carregarAnalisesPython();
+    }
+
+    function formatarValorEstatisticaBRL(valor) {
+      if (valor === null || valor === undefined || valor === '') return '—';
+      const num = Number(valor);
+      if (!Number.isFinite(num)) return '—';
+      return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function preencherCardsResumoVendas(resumo) {
+      const mapa = [
+        { id: 'estatTicketMedio', campo: 'ticket_medio' },
+        { id: 'estatMediana', campo: 'mediana' },
+        { id: 'estatP90', campo: 'p90' },
+        { id: 'estatDesvioPadrao', campo: 'desvio_padrao' }
+      ];
+
+      mapa.forEach(({ id, campo }) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = resumo ? formatarValorEstatisticaBRL(resumo[campo]) : '—';
+      });
+    }
+
+    async function carregarFaixaResumoVendas() {
+      if (!state.isApiOnline) {
+        state.resumoVendas = null;
+        preencherCardsResumoVendas(null);
+        return;
+      }
+
+      try {
+        const res = await fetchComTimeout(`${API_BASE_URL}/api/vendas/resumo`);
+        if (!res.ok) throw new Error(await lerErroApi(res, `HTTP ${res.status}`));
+        const dados = sanitizarDadosApi(await res.json());
+        state.resumoVendas = dados;
+        preencherCardsResumoVendas(dados);
+      } catch (erro) {
+        state.resumoVendas = null;
+        preencherCardsResumoVendas(null);
+      }
+    }
+
+    async function carregarTop10Clientes() {
+      const tbody = document.getElementById('tabelaTop10ClientesBody');
+      const statusEl = document.getElementById('top10ClientesStatus');
+      if (!tbody) return;
+
+      if (!state.isApiOnline) {
+        state.rankingVendas = null;
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-4 text-center text-xs text-[#9CA3AF]">
+              Ranking indisponível com a API desconectada.
+            </td>
+          </tr>
+        `;
+        if (statusEl) statusEl.textContent = 'Offline';
+        return;
+      }
+
+      try {
+        const res = await fetchComTimeout(`${API_BASE_URL}/api/vendas/ranking`);
+        if (!res.ok) throw new Error(await lerErroApi(res, `HTTP ${res.status}`));
+        const ranking = sanitizarDadosApi(await res.json());
+        state.rankingVendas = Array.isArray(ranking) ? ranking : [];
+
+        const top10 = state.rankingVendas.filter(c => c && typeof c === 'object').slice(0, 10);
+
+        if (top10.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6" class="py-4 text-center text-xs text-[#9CA3AF]">
+                Nenhum cliente encontrado no ranking no momento.
+              </td>
+            </tr>
+          `;
+          if (statusEl) statusEl.textContent = '0 clientes';
+          return;
+        }
+
+        tbody.innerHTML = top10.map((c, idx) => {
+          const nivelTexto = String(c.nivel ?? 'Regular');
+          const isVip = nivelTexto.trim().toUpperCase() === 'VIP';
+          const badgeNivel = isVip
+            ? 'bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/40'
+            : 'bg-[#F3F4F6] text-[#4B5563] border border-[#E5E7EB]';
+
+          return `
+            <tr class="hover:bg-[#F9FAFB] transition-colors">
+              <td class="py-2 px-3 font-mono text-[#6B7280] tabular-nums">#${idx + 1}</td>
+              <td class="py-2 px-3 font-semibold text-[#111827]">${escapeHtml(c.nome ?? '—')}</td>
+              <td class="py-2 px-3 text-[#4B5563]">${escapeHtml(c.bairro ?? '—')}</td>
+              <td class="py-2 px-3 text-right text-[#4B5563] tabular-nums">${escapeHtml(c.pedidos ?? 0)}</td>
+              <td class="py-2 px-3 text-right font-bold text-[#111827] tabular-nums">${escapeHtml(formatarValorEstatisticaBRL(c.gasto_total))}</td>
+              <td class="py-2 px-3 text-right">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgeNivel}">
+                  ${escapeHtml(nivelTexto)}
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        if (statusEl) statusEl.textContent = `${top10.length} clientes`;
+      } catch (erro) {
+        state.rankingVendas = null;
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-4 text-center">
+              <p class="text-xs font-medium text-[#6B7280]">Não foi possível carregar o ranking de clientes no momento.</p>
+            </td>
+          </tr>
+        `;
+        if (statusEl) statusEl.textContent = 'Indisponível';
+      }
+    }
+
+    async function carregarClientesInativos() {
+      const tbody = document.getElementById('tabelaClientesInativosBody');
+      const statusEl = document.getElementById('clientesInativosStatus');
+      if (!tbody) return;
+
+      const localApiUrl = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+        ? window.location.origin
+        : 'http://localhost:8000';
+
+      try {
+        const res = await fetchComTimeout(`${localApiUrl}/api/vendas/inativos`);
+        if (!res.ok) throw new Error(await lerErroApi(res, `HTTP ${res.status}`));
+        const dados = sanitizarDadosApi(await res.json());
+        const inativos = Array.isArray(dados) ? dados.filter(c => c && typeof c === 'object') : [];
+
+        if (inativos.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="7" class="py-4 text-center text-xs text-[#9CA3AF]">
+                Nenhum cliente inativo encontrado no momento.
+              </td>
+            </tr>
+          `;
+          if (statusEl) statusEl.textContent = '0 clientes';
+          return;
+        }
+
+        tbody.innerHTML = inativos.map(c => {
+          const telNumeros = String(c.telefone || '').replace(/\D/g, '');
+          const msgWpp = encodeURIComponent(`Olá ${c.nome || ''}! Sentimos sua falta no Bistrô NeoGourmet e preparamos uma condição especial para o seu próximo pedido.`);
+          const whatsappUrl = telNumeros.length >= 10 ? `https://wa.me/55${telNumeros}?text=${msgWpp}` : null;
+          const isAlta = String(c.prioridade || '').toLowerCase() === 'alta';
+          const badgePrioridade = isAlta
+            ? 'bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]'
+            : 'bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]';
+
+          return `
+            <tr class="hover:bg-[#F9FAFB] transition-colors">
+              <td class="py-2 px-3 font-semibold text-[#111827]">${escapeHtml(c.nome ?? '—')}</td>
+              <td class="py-2 px-3 text-[#4B5563]">${escapeHtml(c.bairro || '—')}</td>
+              <td class="py-2 px-3 text-[#6B7280] tabular-nums">${escapeHtml(c.ultimo_pedido || 'Nunca pediu')}</td>
+              <td class="py-2 px-3 text-right font-bold text-accent-orange tabular-nums">${escapeHtml(c.dias_sem_pedir ?? 0)} dias</td>
+              <td class="py-2 px-3 text-right font-bold text-[#111827] tabular-nums">${escapeHtml(formatarValorEstatisticaBRL(c.gasto_total))}</td>
+              <td class="py-2 px-3 text-center">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgePrioridade}">
+                  ${escapeHtml(c.prioridade || 'Média')}
+                </span>
+              </td>
+              <td class="py-2 px-3 text-right">
+                ${whatsappUrl ? `
+                  <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0] hover:opacity-90 transition-all"
+                    title="Enviar campanha no WhatsApp para ${escapeHtml(c.nome ?? '')}">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                    WhatsApp
+                  </a>
+                ` : '<span class="text-[11px] text-[#9CA3AF]">Sem telefone</span>'}
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        if (statusEl) statusEl.textContent = `${inativos.length} clientes`;
+      } catch (erro) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-4 text-center">
+              <p class="text-xs font-medium text-[#6B7280]">Não foi possível carregar os clientes inativos no momento.</p>
+              <p class="text-[11px] text-[#9CA3AF] mt-1">Verifique se o servidor da API está em execução e tente recarregar.</p>
+            </td>
+          </tr>
+        `;
+        if (statusEl) statusEl.textContent = 'Indisponível';
+      }
+    }
+
+    function montarAnalisesDeDadosApi() {
+      if (!state.isApiOnline) return null;
+      const resumo = state.resumoVendas;
+      const ranking = Array.isArray(state.rankingVendas) ? state.rankingVendas : [];
+      if (!resumo && state.pedidos.length === 0 && ranking.length === 0) return null;
+
+      const mapaUnidades = {};
+      state.pedidos.forEach(p => {
+        const u = p.unidade || 'Outros';
+        if (!mapaUnidades[u]) mapaUnidades[u] = { unidade: u, faturamento: 0, pedidos: 0 };
+        mapaUnidades[u].faturamento += Number(p.total) || 0;
+        mapaUnidades[u].pedidos += 1;
+      });
+      const unidades = Object.values(mapaUnidades)
+        .map(u => ({
+          ...u,
+          ticket_medio: u.pedidos > 0 ? u.faturamento / u.pedidos : 0
+        }))
+        .sort((a, b) => b.faturamento - a.faturamento);
+
+      return {
+        resumo: resumo || {},
+        unidades,
+        ranking_clientes: ranking
+      };
+    }
+
+    async function carregarAnalisesPython() {
+      if (!state.isApiOnline) {
+        renderizarAnalisesPython(null);
+        return;
+      }
+
+      try {
+        const res = await fetchComTimeout(`${API_BASE_URL}/api/analises`);
+        if (res.ok) {
+          state.analises = sanitizarDadosApi(await res.json());
+          renderizarAnalisesPython(state.analises);
+          return;
+        }
+      } catch (e) {
+        // fallback para dados da própria API já carregados
+      }
+
+      const derivado = montarAnalisesDeDadosApi();
+      state.analises = derivado;
+      renderizarAnalisesPython(derivado);
+    }
+
+    function renderizarAnalisesPython(dados) {
+      const elMediana = document.getElementById('analiseMediana');
+      const elDesvio = document.getElementById('analiseDesvioPadrao');
+      const elP90 = document.getElementById('analiseP90');
+      const elPorTipo = document.getElementById('analisePorTipo');
+      const tbodyUnidades = document.getElementById('tabelaAnaliseUnidadesBody');
+      const tbodyRanking = document.getElementById('tabelaRankingClientesBody');
+
+      if (!dados) {
+        if (elMediana) elMediana.textContent = '--';
+        if (elDesvio) elDesvio.textContent = '--';
+        if (elP90) elP90.textContent = '--';
+        if (elPorTipo) elPorTipo.innerHTML = `<span class="text-xs text-[#9CA3AF]">Sem dados disponíveis.</span>`;
+        if (tbodyUnidades) tbodyUnidades.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-xs text-[#9CA3AF]">Sem dados de unidades.</td></tr>`;
+        if (tbodyRanking) tbodyRanking.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-xs text-[#9CA3AF]">Sem dados de ranking.</td></tr>`;
+        return;
+      }
+
+      const resumo = dados.resumo || {};
+      if (elMediana) elMediana.textContent = resumo.mediana !== undefined ? formatarMoeda(resumo.mediana) : '--';
+      if (elDesvio) elDesvio.textContent = resumo.desvio_padrao !== undefined ? formatarMoeda(resumo.desvio_padrao) : '--';
+      if (elP90) elP90.textContent = resumo.p90 !== undefined ? formatarMoeda(resumo.p90) : '--';
+
+      if (elPorTipo) {
+        if (resumo.por_tipo && Object.keys(resumo.por_tipo).length > 0) {
+          const entries = Object.entries(resumo.por_tipo).sort((a, b) => b[1] - a[1]);
+          elPorTipo.innerHTML = entries.map(([tipo, valor]) => `
+            <div class="flex items-center justify-between text-xs py-1.5 border-b border-[#F3F4F6] last:border-0">
+              <span class="capitalize font-medium text-[#374151]">${escapeHtml(tipo)}</span>
+              <span class="font-bold text-[#111827] tabular-nums">${formatarMoeda(valor)}</span>
+            </div>
+          `).join('');
+        } else {
+          elPorTipo.innerHTML = `<span class="text-xs text-[#9CA3AF]">Sem dados por canal.</span>`;
+        }
+      }
+
+      if (tbodyUnidades) {
+        const unidades = Array.isArray(dados.unidades) ? dados.unidades.filter(u => u && typeof u === 'object') : [];
+        tbodyUnidades.innerHTML = unidades.length === 0
+          ? `<tr><td colspan="4" class="py-4 text-center text-xs text-[#9CA3AF]">Sem dados de unidades.</td></tr>`
+          : unidades.map((u, idx) => `
+            <tr class="hover:bg-[#F9FAFB] transition-colors">
+              <td class="py-2.5 px-3 font-semibold text-[#111827]">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full ${idx === 0 ? 'bg-accent-orange' : 'bg-chart-blue'}"></span>
+                  ${escapeHtml(u.unidade ?? '—')}
+                </span>
+              </td>
+              <td class="py-2.5 px-3 text-right font-bold text-[#111827] tabular-nums">${escapeHtml(formatarValorEstatisticaBRL(u.faturamento))}</td>
+              <td class="py-2.5 px-3 text-right text-[#4B5563] tabular-nums">${escapeHtml(u.pedidos ?? 0)}</td>
+              <td class="py-2.5 px-3 text-right text-[#4B5563] tabular-nums">${escapeHtml(formatarValorEstatisticaBRL(u.ticket_medio))}</td>
+            </tr>
+          `).join('');
+      }
+
+      if (tbodyRanking) {
+        const ranking = Array.isArray(dados.ranking_clientes) ? dados.ranking_clientes.filter(c => c && typeof c === 'object') : [];
+        tbodyRanking.innerHTML = ranking.length === 0
+          ? `<tr><td colspan="5" class="py-4 text-center text-xs text-[#9CA3AF]">Sem dados de ranking.</td></tr>`
+          : ranking.map((c, idx) => {
+            const isVip = String(c.nivel || '').trim().toUpperCase() === 'VIP';
+            const badgeNivel = isVip
+              ? 'bg-accent-orange-light text-accent-orange border border-accent-orange/20'
+              : 'bg-[#F0F1F3] text-[#4B5563]';
+            return `
+              <tr class="hover:bg-[#F9FAFB] transition-colors">
+                <td class="py-2.5 px-3 text-xs font-mono text-[#6B7280] tabular-nums">#${idx + 1}</td>
+                <td class="py-2.5 px-3">
+                  <div class="font-bold text-[#111827] text-xs">${escapeHtml(c.nome ?? '—')}</div>
+                  <div class="text-[10px] text-[#6B7280]">${escapeHtml(c.bairro ?? '—')}</div>
+                </td>
+                <td class="py-2.5 px-3 text-right text-xs text-[#4B5563] tabular-nums">${escapeHtml(c.pedidos ?? 0)}</td>
+                <td class="py-2.5 px-3 text-right text-xs font-extrabold text-[#111827] tabular-nums">${escapeHtml(formatarValorEstatisticaBRL(c.gasto_total))}</td>
+                <td class="py-2.5 px-3 text-right">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgeNivel}">
+                    ${escapeHtml(c.nivel ?? 'Regular')}
+                  </span>
+                </td>
+              </tr>
+            `;
+          }).join('');
+      }
+    }
+
+    const GRAFICOS_PLOTLY = [
+      { nome: 'faturamento-por-unidade', elementoId: 'graficoFaturamentoPorUnidade' },
+      { nome: 'faturamento-diario', elementoId: 'graficoFaturamentoDiario' },
+      { nome: 'unidade-tipo', elementoId: 'graficoUnidadeTipo' }
+    ];
+
+    function mensagemGrafico(elemento, texto) {
+      elemento.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-[#9CA3AF] text-center px-4">${escapeHtml(texto)}</div>`;
+    }
+
+    async function carregarGraficosPlotly() {
+      await Promise.all(GRAFICOS_PLOTLY.map(async ({ nome, elementoId }) => {
+        const elemento = document.getElementById(elementoId);
+        if (!elemento) return;
+
+        if (!state.isApiOnline || typeof Plotly === 'undefined') {
+          mensagemGrafico(elemento, 'Gráfico indisponível no momento.');
+          return;
+        }
+
+        try {
+          const res = await fetchComTimeout(`${API_BASE_URL}/api/graficos/${nome}`);
+          if (!res.ok) throw new Error(await lerErroApi(res, `HTTP ${res.status}`));
+          const fig = sanitizarDadosApi(await res.json());
+          if (!elemento.data) elemento.innerHTML = '';
+          Plotly.react(elemento, fig.data, fig.layout, { responsive: true, displayModeBar: false });
+        } catch (erro) {
+          mensagemGrafico(elemento, 'Gráfico indisponível na API.');
+        }
+      }));
+    }
+
+    function redimensionarGraficosPlotly() {
+      if (typeof Plotly === 'undefined') return;
+      GRAFICOS_PLOTLY.forEach(({ elementoId }) => {
+        const elemento = document.getElementById(elementoId);
+        if (elemento && elemento.data) Plotly.Plots.resize(elemento);
+      });
+    }
+
+    function atualizarBadgesHeader() {
+      const badgeHeader = document.getElementById('tabClientesCountBadge');
+      const badgeSidebar = document.getElementById('sidebarClientBadge');
+      const subheaderBadge = document.getElementById('clientesSubheaderBadge');
+
+      const count = state.clientes.length;
+      if (badgeHeader) badgeHeader.textContent = count;
+      if (badgeSidebar) badgeSidebar.textContent = count;
+      if (subheaderBadge) subheaderBadge.textContent = `${count} Clientes Ativos`;
+    }
+
+    function renderizarTelaResumo() {
+      const totalPedidos = state.pedidos.length;
+      const totalClientes = state.clientes.length;
+      const faturamentoTotal = state.pedidos.reduce((acc, p) => acc + (Number(p.total) || 0), 0);
+      const ticketMedio = totalPedidos > 0 ? faturamentoTotal / totalPedidos : 0;
+
+      const promocoesCount = state.clientes.filter(c => c.aceita_promocoes).length;
+      const taxaPromo = totalClientes > 0 ? ((promocoesCount / totalClientes) * 100).toFixed(1) : 0;
+
+      const elPedidos = document.getElementById('resumoTotalPedidos');
+      const elFaturamento = document.getElementById('resumoFaturamentoTotal');
+      const elTicket = document.getElementById('resumoTicketMedio');
+      const elClientes = document.getElementById('resumoTotalClientes');
+      const elTaxaPromo = document.getElementById('resumoTaxaPromo');
+
+      if (elPedidos) elPedidos.textContent = totalPedidos;
+      if (elFaturamento) elFaturamento.textContent = formatarMoeda(faturamentoTotal);
+      if (elTicket) elTicket.textContent = formatarMoeda(ticketMedio);
+      if (elClientes) elClientes.textContent = totalClientes;
+      if (elTaxaPromo) elTaxaPromo.textContent = `${taxaPromo}%`;
+
+      let mesaCount = 0, deliveryCount = 0, balcaoCount = 0;
+      state.pedidos.forEach(p => {
+        const t = (p.tipo || '').toLowerCase();
+        if (t.includes('mesa') || t.includes('salao') || t.includes('salão')) mesaCount++;
+        else if (t.includes('delivery')) deliveryCount++;
+        else if (t.includes('balcão') || t.includes('balcao')) balcaoCount++;
+      });
+
+      const elPMesa = document.getElementById('resumoPedidosMesa');
+      const elPDelivery = document.getElementById('resumoPedidosDelivery');
+      const elPBalcao = document.getElementById('resumoPedidosBalcao');
+      if (elPMesa) elPMesa.textContent = `${mesaCount} mesa`;
+      if (elPDelivery) elPDelivery.textContent = `${deliveryCount} delivery`;
+      if (elPBalcao) elPBalcao.textContent = `${balcaoCount} balcão`;
+
+      const containerTipos = document.getElementById('containerTiposPedidos');
+      const elCanalPred = document.getElementById('resumoCanalPredominante');
+      if (containerTipos) {
+        if (totalPedidos > 0) {
+          const pMesa = Math.round((mesaCount / totalPedidos) * 100);
+          const pDelivery = Math.round((deliveryCount / totalPedidos) * 100);
+          const pBalcao = Math.round((balcaoCount / totalPedidos) * 100);
+
+          containerTipos.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-medium text-[#111827] flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-chart-blue"></span> Mesa / Salão
+                </span>
+                <span class="font-bold text-[#111827] tabular-nums">${mesaCount} pedidos (${pMesa}%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#F0F1F3] rounded-full overflow-hidden">
+                <div class="h-full bg-chart-blue rounded-full transition-all duration-500" style="width: ${pMesa}%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-medium text-[#111827] flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-accent-orange"></span> Delivery
+                </span>
+                <span class="font-bold text-[#111827] tabular-nums">${deliveryCount} pedidos (${pDelivery}%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#F0F1F3] rounded-full overflow-hidden">
+                <div class="h-full striped-bar-orange rounded-full transition-all duration-500" style="width: ${pDelivery}%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-medium text-[#111827] flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#18181B]"></span> Retirada no Balcão
+                </span>
+                <span class="font-bold text-[#111827] tabular-nums">${balcaoCount} pedidos (${pBalcao}%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#F0F1F3] rounded-full overflow-hidden">
+                <div class="h-full bg-[#18181B] rounded-full transition-all duration-500" style="width: ${pBalcao}%;"></div>
+              </div>
+            </div>
+          `;
+
+          if (elCanalPred) {
+            if (mesaCount >= deliveryCount && mesaCount >= balcaoCount) elCanalPred.textContent = 'Mesa / Salão';
+            else if (deliveryCount >= mesaCount && deliveryCount >= balcaoCount) elCanalPred.textContent = 'Delivery';
+            else elCanalPred.textContent = 'Balcão';
+          }
+        } else {
+          containerTipos.innerHTML = `<p class="text-xs text-[#9CA3AF]">Nenhum pedido encontrado.</p>`;
+          if (elCanalPred) elCanalPred.textContent = '—';
+        }
+      }
+
+      const containerUnidades = document.getElementById('containerUnidades');
+      const elUnidadeLider = document.getElementById('resumoUnidadeLider');
+      if (containerUnidades) {
+        if (totalPedidos > 0) {
+          const unidadesCount = {};
+          state.pedidos.forEach(p => {
+            const u = p.unidade || 'Outros';
+            unidadesCount[u] = (unidadesCount[u] || 0) + 1;
+          });
+
+          const ordenadas = Object.entries(unidadesCount).sort((a, b) => b[1] - a[1]);
+          const maxUnidade = ordenadas[0] ? ordenadas[0][1] : 1;
+
+          containerUnidades.innerHTML = ordenadas.map(([unidade, qtd], idx) => {
+            const p = Math.round((qtd / totalPedidos) * 100);
+            const barClass = idx === 0 ? 'bg-accent-orange' : 'bg-primary';
+            return `
+              <div>
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <span class="font-medium text-[#111827]">${escapeHtml(unidade)}</span>
+                  <span class="font-bold text-[#111827] tabular-nums">${qtd} pedidos (${p}%)</span>
+                </div>
+                <div class="w-full h-2.5 bg-[#F0F1F3] rounded-full overflow-hidden">
+                  <div class="h-full ${barClass} rounded-full transition-all duration-500" style="width: ${Math.round((qtd / maxUnidade) * 100)}%;"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          if (elUnidadeLider && ordenadas[0]) {
+            elUnidadeLider.textContent = ordenadas[0][0];
+          }
+        } else {
+          containerUnidades.innerHTML = `<p class="text-xs text-[#9CA3AF]">Nenhum pedido encontrado.</p>`;
+          if (elUnidadeLider) elUnidadeLider.textContent = '—';
+        }
+      }
+
+      const containerTopItens = document.getElementById('containerTopItens');
+      const elCampeao = document.getElementById('resumoItemCampeao');
+      if (containerTopItens) {
+        const itensCount = {};
+        const itensFaturamento = {};
+
+        state.pedidos.forEach(p => {
+          (p.itens || []).forEach(it => {
+            const nome = it.item || 'Item';
+            const qtd = Number(it.quantidade) || 1;
+            const pu = Number(it.preco_unitario) || 0;
+            itensCount[nome] = (itensCount[nome] || 0) + qtd;
+            itensFaturamento[nome] = (itensFaturamento[nome] || 0) + (qtd * pu);
+          });
+        });
+
+        const topItens = Object.entries(itensCount)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 5);
+
+        if (topItens.length > 0) {
+          containerTopItens.innerHTML = topItens.map(([item, qtd], idx) => {
+            const fat = itensFaturamento[item] || 0;
+            return `
+              <div class="py-2.5 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-[#F0F1F3] text-[#111827] font-bold text-[10px] flex items-center justify-center">${idx + 1}</span>
+                  <div>
+                    <div class="font-bold text-[#111827]">${escapeHtml(item)}</div>
+                    <div class="text-[10px] text-[#6B7280]">${qtd} saídas</div>
+                  </div>
+                </div>
+                <div class="font-extrabold text-accent-orange tabular-nums">${formatarMoeda(fat)}</div>
+              </div>
+            `;
+          }).join('');
+
+          if (elCampeao && topItens[0]) elCampeao.textContent = topItens[0][0];
+        } else {
+          containerTopItens.innerHTML = `<p class="text-xs text-[#9CA3AF] py-2">Nenhum item registrado.</p>`;
+          if (elCampeao) elCampeao.textContent = '—';
+        }
+      }
+
+      renderizarTabelaPedidosRecentes();
+    }
+
+    function renderizarTabelaPedidosRecentes() {
+      const tbody = document.getElementById('tabelaPedidosResumoBody');
+      const info = document.getElementById('pedidosResumoInfo');
+      if (!tbody) return;
+
+      const termoBusca = (state.buscaPedidosResumo || '').toLowerCase().trim();
+      const mapaClientes = {};
+      state.clientes.forEach(c => {
+        mapaClientes[c.cpf] = c.nome;
+      });
+
+      let pedidosFiltrados = [...state.pedidos];
+
+      if (termoBusca) {
+        pedidosFiltrados = pedidosFiltrados.filter(p => {
+          const idMatch = String(p.id).includes(termoBusca);
+          const cpfDigits = termoBusca.replace(/\D/g, '');
+          const cpfMatch = cpfDigits ? String(p.cpf_cliente || '').includes(cpfDigits) : false;
+          const unidadeMatch = (p.unidade || '').toLowerCase().includes(termoBusca);
+          const tipoMatch = (p.tipo || '').toLowerCase().includes(termoBusca);
+          const nomeCliente = (mapaClientes[p.cpf_cliente] || '').toLowerCase();
+          const nomeMatch = nomeCliente.includes(termoBusca);
+          return idMatch || cpfMatch || unidadeMatch || tipoMatch || nomeMatch;
+        });
+      }
+
+      const exibidos = pedidosFiltrados.slice(0, 10);
+
+      if (info) {
+        info.textContent = `Exibindo ${exibidos.length} de ${pedidosFiltrados.length} pedidos encontrados`;
+      }
+
+      if (exibidos.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-[#9CA3AF]">Nenhum pedido encontrado.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = exibidos.map(p => {
+        const nomeCliente = mapaClientes[p.cpf_cliente] || 'Cliente Cadastrado';
+        const cpfFormatado = formatarCPF(p.cpf_cliente);
+        const itensResumo = (p.itens || []).map(i => `${i.quantidade}x ${i.item}`).join(', ');
+
+        const tipo = (p.tipo || '').toLowerCase();
+        let badgeTipo = 'bg-[#F0F1F3] text-[#374151]';
+        if (tipo.includes('mesa')) badgeTipo = 'bg-[#EFF6FF] text-chart-blue';
+        else if (tipo.includes('delivery')) badgeTipo = 'bg-accent-orange-light text-accent-orange';
+        else if (tipo.includes('balcão') || tipo.includes('balcao')) badgeTipo = 'bg-[#FEF3C7] text-[#92400E]';
+
+        return `
+          <tr class="hover:bg-[#F9FAFB] transition-colors">
+            <td class="py-2.5 px-4 font-mono font-bold text-[#111827]">#${escapeHtml(p.id)}</td>
+            <td class="py-2.5 px-4">
+              <div class="font-bold text-[#111827]">${escapeHtml(nomeCliente)}</div>
+              <div class="text-[10px] text-[#6B7280] font-mono tabular-nums">${escapeHtml(cpfFormatado)}</div>
+            </td>
+            <td class="py-2.5 px-4 text-[#4B5563]">${escapeHtml(p.unidade || 'Centro')}</td>
+            <td class="py-2.5 px-4">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgeTipo}">
+                ${escapeHtml(p.tipo || 'balcão')}
+              </span>
+            </td>
+            <td class="py-2.5 px-4 text-[#6B7280] max-w-xs truncate" title="${escapeHtml(itensResumo)}">${escapeHtml(itensResumo)}</td>
+            <td class="py-2.5 px-4 font-extrabold text-[#111827] tabular-nums">${formatarMoeda(p.total)}</td>
+            <td class="py-2.5 px-4 text-right text-[11px] text-[#6B7280] tabular-nums">${escapeHtml(p.data_hora || '-')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function atualizarFiltrosBairros() {
+      const select = document.getElementById('filterBairro');
+      if (!select) return;
+
+      const bairroAtual = state.filtrosClientes.bairro;
+      const bairros = Array.from(new Set(state.clientes.map(c => c.bairro?.trim()).filter(Boolean))).sort();
+
+      const optionsHtml = ['<option value="todos">Todos os Bairros</option>']
+        .concat(bairros.map(b => `<option value="${escapeHtml(b)}" ${b === bairroAtual ? 'selected' : ''}>${escapeHtml(b)}</option>`))
+        .join('');
+
+      select.innerHTML = optionsHtml;
+
+      const datalist = document.getElementById('bairrosDatalist');
+      if (datalist) {
+        datalist.innerHTML = bairros.map(b => `<option value="${escapeHtml(b)}">`).join('');
+      }
+    }
+
+    function filtrarClientes() {
+      const { busca, bairro, promocoes, origem, ordenacao } = state.filtrosClientes;
+      const buscaLower = busca.toLowerCase().trim();
+      const buscaDigitos = busca.replace(/\D/g, '');
+
+      const contagemPedidos = {};
+      state.pedidos.forEach(p => {
+        const cpf = p.cpf_cliente;
+        contagemPedidos[cpf] = (contagemPedidos[cpf] || 0) + 1;
+      });
+
+      const filtrados = state.clientes.filter(cliente => {
+        if (buscaLower) {
+          const nomeMatch = cliente.nome?.toLowerCase().includes(buscaLower);
+          const cpfMatch = buscaDigitos ? cliente.cpf?.includes(buscaDigitos) : false;
+          const telMatch = buscaDigitos ? cliente.telefone?.replace(/\D/g, '').includes(buscaDigitos) : false;
+          if (!nomeMatch && !cpfMatch && !telMatch) return false;
+        }
+        if (bairro !== 'todos') {
+          if (cliente.bairro?.trim().toLowerCase() !== bairro.toLowerCase()) return false;
+        }
+        if (promocoes === 'sim' && !cliente.aceita_promocoes) return false;
+        if (promocoes === 'nao' && cliente.aceita_promocoes) return false;
+        if (origem !== 'todos') {
+          if ((cliente.fonte || '').toLowerCase() !== origem.toLowerCase()) return false;
+        }
+        return true;
+      });
+
+      if (ordenacao === 'nome') {
+        filtrados.sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
+      } else if (ordenacao === 'bairro') {
+        filtrados.sort((a, b) => (a.bairro || '').localeCompare(b.bairro || ''));
+      } else if (ordenacao === 'pedidos') {
+        filtrados.sort((a, b) => (contagemPedidos[b.cpf] || 0) - (contagemPedidos[a.cpf] || 0));
+      }
+
+      return filtrados;
+    }
+
+    function renderizarTabelaClientes() {
+      const tbody = document.getElementById('clientesTableBody');
+      const emptyState = document.getElementById('clientesEmptyState');
+      const countInfo = document.getElementById('clientesCountInfo');
+      const pageIndicator = document.getElementById('pageIndicator');
+      const btnPrev = document.getElementById('btnPrevPage');
+      const btnNext = document.getElementById('btnNextPage');
+
+      if (!tbody) return;
+
+      const clientesFiltrados = filtrarClientes();
+      const total = clientesFiltrados.length;
+
+      const itensPorPagina = state.filtrosClientes.itensPorPagina === 'todos'
+        ? (total || 1)
+        : Number(state.filtrosClientes.itensPorPagina) || 15;
+
+      const totalPaginas = Math.max(1, Math.ceil(total / itensPorPagina));
+      if (state.filtrosClientes.paginaAtual > totalPaginas) {
+        state.filtrosClientes.paginaAtual = totalPaginas;
+      }
+      const paginaAtual = state.filtrosClientes.paginaAtual;
+
+      const inicio = (paginaAtual - 1) * itensPorPagina;
+      const fim = Math.min(inicio + itensPorPagina, total);
+      const clientesPaginados = clientesFiltrados.slice(inicio, fim);
+
+      if (countInfo) {
+        countInfo.textContent = total > 0
+          ? `Exibindo ${inicio + 1}–${fim} de ${total} clientes filtrados (${state.clientes.length} no total)`
+          : '0 clientes encontrados';
+      }
+      if (pageIndicator) pageIndicator.textContent = `Página ${paginaAtual} de ${totalPaginas}`;
+      if (btnPrev) btnPrev.disabled = paginaAtual <= 1;
+      if (btnNext) btnNext.disabled = paginaAtual >= totalPaginas;
+
+      if (total === 0) {
+        tbody.innerHTML = '';
+        if (emptyState) emptyState.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyState) emptyState.classList.add('hidden');
+
+      const pedidosPorCpf = {};
+      const gastoPorCpf = {};
+      state.pedidos.forEach(p => {
+        const cpf = p.cpf_cliente;
+        pedidosPorCpf[cpf] = (pedidosPorCpf[cpf] || 0) + 1;
+        gastoPorCpf[cpf] = (gastoPorCpf[cpf] || 0) + (Number(p.total) || 0);
+      });
+
+      tbody.innerHTML = clientesPaginados.map((cliente, idx) => {
+        const cpfDigitos = String(cliente.cpf || '').replace(/\D/g, '');
+        const iniciais = obterIniciais(cliente.nome);
+        const cpfFormatado = formatarCPF(cpfDigitos);
+        const telFormatado = formatarTelefone(cliente.telefone);
+        const telNumeros = cliente.telefone ? cliente.telefone.replace(/\D/g, '') : '';
+        const whatsappLink = telNumeros.length >= 10 ? `https://wa.me/55${telNumeros}` : null;
+
+        const qtdPedidos = pedidosPorCpf[cliente.cpf] || 0;
+        const totalGasto = gastoPorCpf[cliente.cpf] || 0;
+        const corAvatar = AVATAR_CORES[(inicio + idx) % AVATAR_CORES.length];
+
+        const fLower = (cliente.fonte || 'salão').toLowerCase();
+        let fonteBadgeClass = 'bg-[#F0F1F3] text-[#4B5563]';
+        if (fLower.includes('delivery')) fonteBadgeClass = 'bg-accent-orange-light text-accent-orange';
+        else if (fLower.includes('salão') || fLower.includes('salao') || fLower.includes('mesa')) fonteBadgeClass = 'bg-[#EFF6FF] text-chart-blue';
+        else if (fLower.includes('whatsapp') || fLower.includes('zap')) fonteBadgeClass = 'bg-[#ECFDF5] text-status-success';
+        else if (fLower.includes('balcão') || fLower.includes('balcao')) fonteBadgeClass = 'bg-[#FEF3C7] text-[#92400E]';
+
+        return `
+          <tr class="hover:bg-[#F9FAFB] transition-colors border-b border-[#F3F4F6] group">
+            <td class="py-3 px-4 text-center">
+              <input type="checkbox" class="client-checkbox rounded text-primary focus:ring-primary h-3.5 w-3.5">
+            </td>
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-xl ${corAvatar.bg} ${corAvatar.text} flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
+                  ${escapeHtml(iniciais)}
+                </div>
+                <div>
+                  <div class="font-bold text-[#111827] text-xs">${escapeHtml(cliente.nome)}</div>
+                  <div class="text-[10px] text-[#9CA3AF]">Cadastrado: ${escapeHtml(cliente.cadastrado_em || 'N/D')}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-4">
+              <span class="font-mono text-xs text-[#374151] tabular-nums bg-[#F0F1F3] px-2 py-0.5 rounded-md">
+                ${escapeHtml(cpfFormatado)}
+              </span>
+            </td>
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-1.5">
+                <span class="font-medium text-[#374151] tabular-nums text-xs">${escapeHtml(telFormatado)}</span>
+                ${whatsappLink ? `
+                  <a href="${whatsappLink}" target="_blank" rel="noopener noreferrer"
+                    class="p-1 rounded-full text-status-success hover:bg-[#ECFDF5] transition-all"
+                    title="Abrir WhatsApp com ${escapeHtml(cliente.nome)}">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                  </a>
+                ` : ''}
+              </div>
+            </td>
+            <td class="py-3 px-4">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#F0F1F3] text-[#374151]">
+                ${escapeHtml(cliente.bairro || 'Centro')}
+              </span>
+            </td>
+            <td class="py-3 px-4">
+              ${cliente.aceita_promocoes ? `
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-status-success-bg text-[#065F46] border border-[#A7F3D0]/60">
+                  <span class="w-1.5 h-1.5 rounded-full bg-status-success animate-pulse"></span>
+                  Aceita Ofertas
+                </span>
+              ` : `
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#F3F4F6] text-[#6B7280]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#9CA3AF]"></span>
+                  Sem Ofertas
+                </span>
+              `}
+            </td>
+            <td class="py-3 px-4">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${fonteBadgeClass}">
+                ${escapeHtml(cliente.fonte || 'salão')}
+              </span>
+            </td>
+            <td class="py-3 px-4">
+              ${qtdPedidos > 0 ? `
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-semibold bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]/50" title="${qtdPedidos} pedidos totalizando ${formatarMoeda(totalGasto)}">
+                  <span>${qtdPedidos} ped.</span>
+                  <span class="font-extrabold text-accent-orange tabular-nums">(${formatarMoeda(totalGasto)})</span>
+                </span>
+              ` : `
+                <span class="text-[11px] text-[#9CA3AF]">Sem pedidos</span>
+              `}
+            </td>
+            <td class="py-3 px-4 text-right">
+              <div class="inline-flex items-center gap-1">
+                <button onclick="abrirModalDetalhes('${cpfDigitos}')"
+                  class="p-1.5 rounded-full text-[#6B7280] hover:text-[#111827] hover:bg-[#F0F1F3] transition-all cursor-pointer"
+                  title="Visualizar Ficha e Histórico de Pedidos">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+                <button onclick="abrirModalEdicao('${cpfDigitos}')"
+                  class="p-1.5 rounded-full text-[#6B7280] hover:text-[#111827] hover:bg-[#F0F1F3] transition-all cursor-pointer"
+                  title="Editar Dados do Cliente">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                </button>
+                <button onclick="abrirModalExclusao('${cpfDigitos}')"
+                  class="p-1.5 rounded-full text-[#6B7280] hover:text-chart-red hover:bg-[#FEF2F2] transition-all cursor-pointer"
+                  title="Excluir Cliente">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function mudarPagina(delta) {
+      state.filtrosClientes.paginaAtual += delta;
+      renderizarTabelaClientes();
+    }
+
+    function limparFiltrosClientes() {
+      state.filtrosClientes.busca = '';
+      state.filtrosClientes.bairro = 'todos';
+      state.filtrosClientes.promocoes = 'todos';
+      state.filtrosClientes.origem = 'todos';
+      state.filtrosClientes.ordenacao = 'recentes';
+      state.filtrosClientes.paginaAtual = 1;
+
+      const inputBusca = document.getElementById('clientesSearchInput');
+      const selBairro = document.getElementById('filterBairro');
+      const selPromo = document.getElementById('filterPromocoes');
+      const selOrigem = document.getElementById('filterOrigem');
+      const selOrdem = document.getElementById('filterOrdenacao');
+
+      if (inputBusca) inputBusca.value = '';
+      if (selBairro) selBairro.value = 'todos';
+      if (selPromo) selPromo.value = 'todos';
+      if (selOrigem) selOrigem.value = 'todos';
+      if (selOrdem) selOrdem.value = 'recentes';
+
+      renderizarTabelaClientes();
+    }
+
+    function abrirModalNovoCliente() {
+      state.clienteEmEdicao = null;
+      document.getElementById('modalClienteTitle').textContent = 'Cadastrar Novo Cliente';
+      document.getElementById('formCliente').reset();
+
+      const cpfInput = document.getElementById('inputCpf');
+      cpfInput.disabled = false;
+      cpfInput.classList.remove('border-status-success', 'border-status-danger');
+
+      const iconContainer = document.getElementById('cpfStatusIcon');
+      if (iconContainer) iconContainer.classList.add('hidden');
+
+      const cpfHelper = document.getElementById('cpfHelperText');
+      cpfHelper.textContent = 'Algoritmo oficial (metodos.py)';
+      cpfHelper.className = 'text-[11px] text-[#6B7280] mt-1';
+
+      document.getElementById('inputPromocoes').checked = true;
+      document.getElementById('inputFonte').value = 'salão';
+
+      abrirOverlay('modalCliente');
+    }
+
+    function abrirModalEdicao(cpf) {
+      const cpfLimpo = String(cpf || '').replace(/\D/g, '');
+      const cliente = state.clientes.find(c => String(c.cpf || '').replace(/\D/g, '') === cpfLimpo);
+      if (!cliente) return;
+
+      state.clienteEmEdicao = cliente;
+      document.getElementById('modalClienteTitle').textContent = 'Editar Dados do Cliente';
+      document.getElementById('inputNome').value = cliente.nome || '';
+
+      const cpfInput = document.getElementById('inputCpf');
+      cpfInput.value = formatarCPF(cliente.cpf);
+      cpfInput.disabled = true;
+      cpfInput.classList.remove('border-status-danger');
+      cpfInput.classList.add('border-status-success');
+
+      const iconContainer = document.getElementById('cpfStatusIcon');
+      if (iconContainer) {
+        iconContainer.classList.remove('hidden');
+        iconContainer.innerHTML = `<svg class="w-4 h-4 text-status-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+      }
+
+      const cpfHelper = document.getElementById('cpfHelperText');
+      cpfHelper.textContent = 'CPF validado no cadastro';
+      cpfHelper.className = 'text-[11px] text-status-success mt-1';
+
+      document.getElementById('inputTelefone').value = formatarTelefone(cliente.telefone || '');
+      document.getElementById('inputBairro').value = cliente.bairro || '';
+      document.getElementById('inputFonte').value = cliente.fonte || 'salão';
+      document.getElementById('inputPromocoes').checked = Boolean(cliente.aceita_promocoes);
+
+      abrirOverlay('modalCliente');
+    }
+
+    function abrirModalExclusao(cpf) {
+      const cpfLimpo = String(cpf || '').replace(/\D/g, '');
+      const cliente = state.clientes.find(c => String(c.cpf || '').replace(/\D/g, '') === cpfLimpo);
+      if (!cliente) return;
+
+      state.clienteParaExcluir = cliente;
+      document.getElementById('deleteClientName').textContent = cliente.nome;
+      document.getElementById('deleteClientCpf').textContent = formatarCPF(cliente.cpf);
+
+      abrirOverlay('modalExclusao');
+    }
+
+    function abrirModalDetalhes(cpf) {
+      const cpfLimpo = String(cpf || '').replace(/\D/g, '');
+      const cliente = state.clientes.find(c => String(c.cpf || '').replace(/\D/g, '') === cpfLimpo);
+      if (!cliente) return;
+
+      document.getElementById('detailNome').textContent = cliente.nome;
+      document.getElementById('detailIniciais').textContent = obterIniciais(cliente.nome);
+      document.getElementById('detailCpf').textContent = formatarCPF(cliente.cpf);
+      document.getElementById('detailTelefone').textContent = formatarTelefone(cliente.telefone);
+      document.getElementById('detailBairro').textContent = cliente.bairro || 'Centro';
+      document.getElementById('detailCadastro').textContent = cliente.cadastrado_em || 'N/D';
+
+      const fBadge = document.getElementById('detailFonteBadge');
+      if (fBadge) fBadge.textContent = cliente.fonte || 'salão';
+
+      const promoEl = document.getElementById('detailPromocoes');
+      if (cliente.aceita_promocoes) {
+        promoEl.innerHTML = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-status-success-bg text-[#065F46]"><span class="w-1.5 h-1.5 rounded-full bg-status-success"></span> Aceita Ofertas</span>`;
+      } else {
+        promoEl.innerHTML = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-[#F3F4F6] text-[#6B7280]"><span class="w-1.5 h-1.5 rounded-full bg-[#9CA3AF]"></span> Não Deseja Ofertas</span>`;
+      }
+
+      const telNumeros = cliente.telefone ? cliente.telefone.replace(/\D/g, '') : '';
+      const wppBtn = document.getElementById('detailWppBtn');
+      if (telNumeros.length >= 10) {
+        const msg = encodeURIComponent(`Olá ${cliente.nome}, tudo bem? Aqui é do Bistrô NeoGourmet!`);
+        wppBtn.href = `https://wa.me/55${telNumeros}?text=${msg}`;
+        wppBtn.style.display = 'inline-flex';
+      } else {
+        wppBtn.style.display = 'none';
+      }
+
+      const pedidosDoCliente = state.pedidos.filter(p => String(p.cpf_cliente || '').replace(/\D/g, '') === cpfLimpo);
+      const totalGasto = pedidosDoCliente.reduce((acc, p) => acc + (Number(p.total) || 0), 0);
+
+      const badgeCount = document.getElementById('detailPedidosCountBadge');
+      const labelGasto = document.getElementById('detailGastoTotalAcumulado');
+      const tbodyPedidos = document.getElementById('detailPedidosTableBody');
+
+      if (badgeCount) badgeCount.textContent = `${pedidosDoCliente.length} pedidos`;
+      if (labelGasto) labelGasto.textContent = `Total acumulado: ${formatarMoeda(totalGasto)}`;
+
+      if (tbodyPedidos) {
+        if (pedidosDoCliente.length === 0) {
+          tbodyPedidos.innerHTML = `<tr><td colspan="6" class="py-5 text-center text-[#9CA3AF]">Nenhum pedido registrado ainda para este cliente.</td></tr>`;
+        } else {
+          tbodyPedidos.innerHTML = pedidosDoCliente.map(p => {
+            const itensText = (p.itens || []).map(i => `${i.quantidade}x ${i.item}`).join(', ');
+            return `
+              <tr class="hover:bg-[#F9FAFB] transition-colors">
+                <td class="py-2 px-3 font-mono font-bold text-[#111827]">#${escapeHtml(p.id)}</td>
+                <td class="py-2 px-3 text-[11px] text-[#6B7280] tabular-nums">${escapeHtml(p.data_hora || '-')}</td>
+                <td class="py-2 px-3">
+                  <span class="inline-flex px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-[#F0F1F3] text-[#374151]">${escapeHtml(p.tipo || 'balcão')}</span>
+                </td>
+                <td class="py-2 px-3 text-[#4B5563]">${escapeHtml(p.unidade || 'Centro')}</td>
+                <td class="py-2 px-3 text-[#6B7280] max-w-xs truncate" title="${escapeHtml(itensText)}">${escapeHtml(itensText)}</td>
+                <td class="py-2 px-3 text-right font-extrabold text-[#111827] tabular-nums">${formatarMoeda(p.total)}</td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+
+      abrirOverlay('modalDetalhes');
+    }
+
+    function abrirOverlay(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.classList.add('opacity-100', 'pointer-events-auto');
+
+      const box = modal.querySelector('div[id$="Box"]');
+      if (box) {
+        box.classList.remove('scale-95');
+        box.classList.add('scale-100');
+      }
+    }
+
+    function fecharModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.remove('opacity-100', 'pointer-events-auto');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+
+      const box = modal.querySelector('div[id$="Box"]');
+      if (box) {
+        box.classList.remove('scale-100');
+        box.classList.add('scale-95');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['modalCliente', 'modalExclusao', 'modalDetalhes'].forEach(fecharModal);
+      }
+    });
+
+    ['modalCliente', 'modalExclusao', 'modalDetalhes'].forEach(id => {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) fecharModal(id);
+        });
+      }
+    });
+
+    async function salvarNovoCliente(dados) {
+      const cpfDigitos = String(dados.cpf || '').replace(/\D/g, '');
+      const payload = { ...dados, cpf: cpfDigitos };
+
+      const res = await fetchComTimeout(`${API_BASE_URL}/api/clientes`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        throw new Error(await lerErroApi(res, 'Erro ao cadastrar cliente na API'));
+      }
+
+      const clienteCriado = sanitizarDadosApi(await res.json());
+      await carregarDadosCompletos();
+      return clienteCriado;
+    }
+
+    async function atualizarClienteExistente(cpf, dados) {
+      const cpfDigitos = String(cpf || '').replace(/\D/g, '');
+      const clienteBase = state.clienteEmEdicao && String(state.clienteEmEdicao.cpf || '').replace(/\D/g, '') === cpfDigitos
+        ? state.clienteEmEdicao
+        : {};
+      const payload = { ...clienteBase, ...dados, cpf: cpfDigitos };
+
+      const res = await fetchComTimeout(`${API_BASE_URL}/api/clientes/${cpfDigitos}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        throw new Error(await lerErroApi(res, 'Erro ao atualizar cliente na API'));
+      }
+
+      const clienteAtualizado = sanitizarDadosApi(await res.json());
+      await carregarDadosCompletos();
+      return clienteAtualizado;
+    }
+
+    async function excluirClienteConfirmado(cpf) {
+      const cpfDigitos = String(cpf || '').replace(/\D/g, '');
+      const res = await fetchComTimeout(`${API_BASE_URL}/api/clientes/${cpfDigitos}`, {
+        method: 'DELETE'
+      });
+
+      if (!res.ok) {
+        throw new Error(await lerErroApi(res, 'Erro ao excluir cliente na API'));
+      }
+
+      await carregarDadosCompletos();
+    }
+
+    function inicializarEventos() {
+      const inputBuscaClientes = document.getElementById('clientesSearchInput');
+      if (inputBuscaClientes) {
+        inputBuscaClientes.addEventListener('input', (e) => {
+          state.filtrosClientes.busca = e.target.value;
+          state.filtrosClientes.paginaAtual = 1;
+          renderizarTabelaClientes();
+        });
+      }
+
+      const inputBuscaPedidos = document.getElementById('searchPedidosResumo');
+      if (inputBuscaPedidos) {
+        inputBuscaPedidos.addEventListener('input', (e) => {
+          state.buscaPedidosResumo = e.target.value;
+          renderizarTabelaPedidosRecentes();
+        });
+      }
+
+      const selBairro = document.getElementById('filterBairro');
+      if (selBairro) {
+        selBairro.addEventListener('change', (e) => {
+          state.filtrosClientes.bairro = e.target.value;
+          state.filtrosClientes.paginaAtual = 1;
+          renderizarTabelaClientes();
+        });
+      }
+
+      const selPromo = document.getElementById('filterPromocoes');
+      if (selPromo) {
+        selPromo.addEventListener('change', (e) => {
+          state.filtrosClientes.promocoes = e.target.value;
+          state.filtrosClientes.paginaAtual = 1;
+          renderizarTabelaClientes();
+        });
+      }
+
+      const selOrigem = document.getElementById('filterOrigem');
+      if (selOrigem) {
+        selOrigem.addEventListener('change', (e) => {
+          state.filtrosClientes.origem = e.target.value;
+          state.filtrosClientes.paginaAtual = 1;
+          renderizarTabelaClientes();
+        });
+      }
+
+      const selOrdem = document.getElementById('filterOrdenacao');
+      if (selOrdem) {
+        selOrdem.addEventListener('change', (e) => {
+          state.filtrosClientes.ordenacao = e.target.value;
+          renderizarTabelaClientes();
+        });
+      }
+
+      const selItensPagina = document.getElementById('filterItensPorPagina');
+      if (selItensPagina) {
+        selItensPagina.addEventListener('change', (e) => {
+          state.filtrosClientes.itensPorPagina = e.target.value;
+          state.filtrosClientes.paginaAtual = 1;
+          renderizarTabelaClientes();
+        });
+      }
+
+      const selectAll = document.getElementById('selectAllClientesCheckbox');
+      if (selectAll) {
+        selectAll.addEventListener('change', (e) => {
+          document.querySelectorAll('.client-checkbox').forEach(cb => cb.checked = e.target.checked);
+        });
+      }
+
+      const reloadBtn = document.getElementById('btnRecarregar');
+      if (reloadBtn) {
+        reloadBtn.addEventListener('click', async () => {
+          reloadBtn.disabled = true;
+          reloadBtn.classList.add('opacity-50');
+          const ok = await carregarDadosCompletos();
+          if (ok) mostrarToast('Dados recarregados da API!', 'info');
+          setTimeout(() => {
+            reloadBtn.disabled = false;
+            reloadBtn.classList.remove('opacity-50');
+          }, 500);
+        });
+      }
+
+      const inputCpf = document.getElementById('inputCpf');
+      const cpfHelper = document.getElementById('cpfHelperText');
+      const iconContainer = document.getElementById('cpfStatusIcon');
+
+      if (inputCpf) {
+        inputCpf.addEventListener('input', (e) => {
+          const valor = e.target.value;
+          const formatado = formatarCPF(valor);
+          e.target.value = formatado;
+
+          const digitos = valor.replace(/\D/g, '');
+          if (digitos.length === 11) {
+            const cpfValido = validarCPF(digitos);
+            if (cpfValido) {
+              if (!state.clienteEmEdicao && state.clientes.some(c => String(c.cpf || '').replace(/\D/g, '') === cpfValido)) {
+                inputCpf.classList.remove('border-status-success');
+                inputCpf.classList.add('border-status-danger');
+                if (iconContainer) {
+                  iconContainer.classList.remove('hidden');
+                  iconContainer.innerHTML = `<svg class="w-4 h-4 text-status-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+                }
+                cpfHelper.textContent = 'Este CPF já está cadastrado no sistema.';
+                cpfHelper.className = 'text-[11px] text-status-danger mt-1';
+              } else {
+                inputCpf.classList.remove('border-status-danger');
+                inputCpf.classList.add('border-status-success');
+                if (iconContainer) {
+                  iconContainer.classList.remove('hidden');
+                  iconContainer.innerHTML = `<svg class="w-4 h-4 text-status-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+                }
+                cpfHelper.textContent = 'CPF válido e verificado pelo algoritmo oficial!';
+                cpfHelper.className = 'text-[11px] text-status-success mt-1';
+              }
+            } else {
+              inputCpf.classList.remove('border-status-success');
+              inputCpf.classList.add('border-status-danger');
+              if (iconContainer) {
+                iconContainer.classList.remove('hidden');
+                iconContainer.innerHTML = `<svg class="w-4 h-4 text-status-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+              }
+              cpfHelper.textContent = 'CPF Inválido (dígitos verificadores incorretos).';
+              cpfHelper.className = 'text-[11px] text-status-danger mt-1';
+            }
+          } else if (digitos.length > 0) {
+            inputCpf.classList.remove('border-status-success', 'border-status-danger');
+            if (iconContainer) iconContainer.classList.add('hidden');
+            cpfHelper.textContent = `Informe 11 dígitos (${digitos.length}/11)`;
+            cpfHelper.className = 'text-[11px] text-[#6B7280] mt-1';
+          } else {
+            inputCpf.classList.remove('border-status-success', 'border-status-danger');
+            if (iconContainer) iconContainer.classList.add('hidden');
+            cpfHelper.textContent = 'Algoritmo oficial (metodos.py)';
+            cpfHelper.className = 'text-[11px] text-[#6B7280] mt-1';
+          }
+        });
+      }
+
+      const inputTelefone = document.getElementById('inputTelefone');
+      if (inputTelefone) {
+        inputTelefone.addEventListener('input', (e) => {
+          e.target.value = formatarTelefone(e.target.value);
+        });
+      }
+
+      const formCliente = document.getElementById('formCliente');
+      if (formCliente) {
+        formCliente.addEventListener('submit', async (e) => {
+          e.preventDefault();
+
+          const nome = document.getElementById('inputNome').value.trim();
+          const telefone = document.getElementById('inputTelefone').value.trim();
+          const bairro = document.getElementById('inputBairro').value.trim();
+          const fonte = document.getElementById('inputFonte').value;
+          const aceitaPromocoes = document.getElementById('inputPromocoes').checked;
+
+          if (!nome) {
+            mostrarToast('Por favor, informe o nome do cliente.', 'warning');
+            return;
+          }
+
+          if (state.clienteEmEdicao) {
+            try {
+              await atualizarClienteExistente(state.clienteEmEdicao.cpf, {
+                nome,
+                telefone,
+                bairro,
+                fonte,
+                aceita_promocoes: aceitaPromocoes
+              });
+              mostrarToast(`Cliente ${nome} atualizado na API!`, 'success');
+              fecharModal('modalCliente');
+            } catch (err) {
+              const msg = err && err.name === 'AbortError'
+                ? 'Tempo limite excedido (8000 ms).'
+                : sanitizarTextoApi(err?.message || 'Erro ao atualizar cliente.');
+              mostrarToast(msg, 'error');
+            }
+          } else {
+            const cpfRaw = document.getElementById('inputCpf').value;
+            const cpfValido = validarCPF(cpfRaw);
+            if (!cpfValido) {
+              mostrarToast('CPF inválido segundo a regra de cálculo do módulo 11.', 'error');
+              return;
+            }
+
+            try {
+              await salvarNovoCliente({
+                nome,
+                cpf: cpfValido,
+                telefone,
+                bairro,
+                fonte,
+                aceita_promocoes: aceitaPromocoes
+              });
+              mostrarToast(`Cliente ${nome} cadastrado na API!`, 'success');
+              fecharModal('modalCliente');
+            } catch (err) {
+              const msg = err && err.name === 'AbortError'
+                ? 'Tempo limite excedido (8000 ms).'
+                : sanitizarTextoApi(err?.message || 'Erro ao cadastrar cliente.');
+              mostrarToast(msg, 'error');
+            }
+          }
+        });
+      }
+
+      const btnConfirmDelete = document.getElementById('btnConfirmDelete');
+      if (btnConfirmDelete) {
+        btnConfirmDelete.addEventListener('click', async () => {
+          if (!state.clienteParaExcluir) return;
+          const nome = state.clienteParaExcluir.nome;
+          const cpf = state.clienteParaExcluir.cpf;
+
+          try {
+            await excluirClienteConfirmado(cpf);
+            mostrarToast(`Cliente ${nome} removido da API!`, 'info');
+            fecharModal('modalExclusao');
+          } catch (err) {
+            const msg = err && err.name === 'AbortError'
+              ? 'Tempo limite excedido (8000 ms).'
+              : sanitizarTextoApi(err?.message || 'Erro ao excluir cliente.');
+            mostrarToast(msg, 'error');
+          }
+        });
+      }
+    }
+
+    function mostrarToast(mensagem, tipo = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = 'toast-enter pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-full shadow-lg border text-xs font-semibold select-none';
+
+      let estilo = '';
+      let iconeSvg = '';
+
+      if (tipo === 'success') {
+        estilo = 'bg-[#ECFDF5] text-[#065F46] border-[#A7F3D0]';
+        iconeSvg = `<svg class="w-4 h-4 text-status-success shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+      } else if (tipo === 'error') {
+        estilo = 'bg-[#FEF2F2] text-[#991B1B] border-[#FECACA]';
+        iconeSvg = `<svg class="w-4 h-4 text-status-danger shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`;
+      } else if (tipo === 'warning') {
+        estilo = 'bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]';
+        iconeSvg = `<svg class="w-4 h-4 text-status-warning shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`;
+      } else {
+        estilo = 'bg-primary text-white border-primary/20 shadow-pill';
+        iconeSvg = `<svg class="w-4 h-4 text-accent-orange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
+      }
+
+      toast.className += ` ${estilo}`;
+      toast.innerHTML = `
+        ${iconeSvg}
+        <span class="flex-1">${escapeHtml(mensagem)}</span>
+      `;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.remove('toast-enter');
+        toast.classList.add('toast-exit');
+        setTimeout(() => toast.remove(), 250);
+      }, 3800);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      inicializarEventos();
+      carregarDadosCompletos();
+    });
+  </script>
+</body>
+</html>

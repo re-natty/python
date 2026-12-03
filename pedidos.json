@@ -1,0 +1,3852 @@
+[
+  {
+    "id": 1,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Refrigerante",
+        "quantidade": 3,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 2,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 81.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 81.0,
+    "data_hora": "01/11/2026 18:12:00",
+    "cpf_cliente": "75177992233"
+  },
+  {
+    "id": 2,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Onion Rings",
+        "quantidade": 3,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 1,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 78.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 78.0,
+    "data_hora": "01/11/2026 20:08:00",
+    "cpf_cliente": "13240183722"
+  },
+  {
+    "id": 3,
+    "taxa": 1.6,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Onion Rings",
+        "quantidade": 1,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 17.6,
+    "unidade": "Centro",
+    "subtotal": 16.0,
+    "data_hora": "01/11/2026 20:39:00",
+    "cpf_cliente": "52998224725"
+  },
+  {
+    "id": 4,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Pudim",
+        "quantidade": 3,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 1,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 136.0,
+    "unidade": "Copacabana",
+    "subtotal": 136.0,
+    "data_hora": "01/11/2026 20:58:00",
+    "cpf_cliente": "87680457190"
+  },
+  {
+    "id": 5,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Onion Rings",
+        "quantidade": 2,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 39.0,
+    "unidade": "Tijuca",
+    "subtotal": 32.0,
+    "data_hora": "01/11/2026 21:30:00",
+    "cpf_cliente": "39053344705"
+  },
+  {
+    "id": 6,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Milkshake",
+        "quantidade": 1,
+        "preco_unitario": 15.0
+      }
+    ],
+    "total": 22.0,
+    "unidade": "Tijuca",
+    "subtotal": 15.0,
+    "data_hora": "02/11/2026 18:22:00",
+    "cpf_cliente": "39053344705"
+  },
+  {
+    "id": 7,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Batata Frita",
+        "quantidade": 2,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 1,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 1,
+        "preco_unitario": 9.0
+      }
+    ],
+    "total": 57.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 57.0,
+    "data_hora": "02/11/2026 18:26:00",
+    "cpf_cliente": "86628360113"
+  },
+  {
+    "id": 8,
+    "taxa": 8.4,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 3,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 1,
+        "preco_unitario": 18.0
+      }
+    ],
+    "total": 92.4,
+    "unidade": "Tijuca",
+    "subtotal": 84.0,
+    "data_hora": "02/11/2026 18:54:00",
+    "cpf_cliente": "52998224725"
+  },
+  {
+    "id": 9,
+    "taxa": 11.7,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Brownie",
+        "quantidade": 3,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 3,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 1,
+        "preco_unitario": 15.0
+      }
+    ],
+    "total": 128.7,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 117.0,
+    "data_hora": "02/11/2026 19:36:00",
+    "cpf_cliente": "87663440005"
+  },
+  {
+    "id": 10,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Milkshake",
+        "quantidade": 1,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 105.0,
+    "unidade": "Copacabana",
+    "subtotal": 105.0,
+    "data_hora": "02/11/2026 19:43:00",
+    "cpf_cliente": "03208073712"
+  },
+  {
+    "id": 11,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Milkshake",
+        "quantidade": 3,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 1,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 2,
+        "preco_unitario": 18.0
+      }
+    ],
+    "total": 107.0,
+    "unidade": "Centro",
+    "subtotal": 107.0,
+    "data_hora": "02/11/2026 20:21:00",
+    "cpf_cliente": "87680457190"
+  },
+  {
+    "id": 12,
+    "taxa": 6.6,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 3,
+        "preco_unitario": 22.0
+      }
+    ],
+    "total": 72.6,
+    "unidade": "Copacabana",
+    "subtotal": 66.0,
+    "data_hora": "02/11/2026 20:40:00",
+    "cpf_cliente": "03208073712"
+  },
+  {
+    "id": 13,
+    "taxa": 5.0,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Onion Rings",
+        "quantidade": 2,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 2,
+        "preco_unitario": 9.0
+      }
+    ],
+    "total": 55.0,
+    "unidade": "Tijuca",
+    "subtotal": 50.0,
+    "data_hora": "02/11/2026 20:54:00",
+    "cpf_cliente": "53417715245"
+  },
+  {
+    "id": 14,
+    "taxa": 4.8,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 1,
+        "preco_unitario": 26.0
+      }
+    ],
+    "total": 52.8,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 48.0,
+    "data_hora": "02/11/2026 20:59:00",
+    "cpf_cliente": "55681518817"
+  },
+  {
+    "id": 15,
+    "taxa": 8.5,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Refrigerante",
+        "quantidade": 1,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 3,
+        "preco_unitario": 26.0
+      }
+    ],
+    "total": 93.5,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 85.0,
+    "data_hora": "02/11/2026 21:12:00",
+    "cpf_cliente": "20819672785"
+  },
+  {
+    "id": 16,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 90.0,
+    "unidade": "Tijuca",
+    "subtotal": 90.0,
+    "data_hora": "02/11/2026 22:52:00",
+    "cpf_cliente": "39053344705"
+  },
+  {
+    "id": 17,
+    "taxa": 13.2,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Brownie",
+        "quantidade": 2,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 1,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 2,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 145.2,
+    "unidade": "Centro",
+    "subtotal": 132.0,
+    "data_hora": "03/11/2026 18:12:00",
+    "cpf_cliente": "03208073712"
+  },
+  {
+    "id": 18,
+    "taxa": 6.3,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Brownie",
+        "quantidade": 3,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 3,
+        "preco_unitario": 9.0
+      }
+    ],
+    "total": 69.3,
+    "unidade": "Copacabana",
+    "subtotal": 63.0,
+    "data_hora": "03/11/2026 19:23:00",
+    "cpf_cliente": "75177992233"
+  },
+  {
+    "id": 19,
+    "taxa": 6.7,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Milkshake",
+        "quantidade": 1,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 2,
+        "preco_unitario": 26.0
+      }
+    ],
+    "total": 73.7,
+    "unidade": "Copacabana",
+    "subtotal": 67.0,
+    "data_hora": "03/11/2026 19:36:00",
+    "cpf_cliente": "87680457190"
+  },
+  {
+    "id": 20,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 2,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 1,
+        "preco_unitario": 7.0
+      }
+    ],
+    "total": 59.0,
+    "unidade": "Tijuca",
+    "subtotal": 59.0,
+    "data_hora": "03/11/2026 21:16:00",
+    "cpf_cliente": "18841330104"
+  },
+  {
+    "id": 21,
+    "taxa": 1.0,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Pudim",
+        "quantidade": 1,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 11.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 10.0,
+    "data_hora": "03/11/2026 22:59:00",
+    "cpf_cliente": "55681518817"
+  },
+  {
+    "id": 22,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Suco Natural",
+        "quantidade": 2,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 2,
+        "preco_unitario": 12.0
+      }
+    ],
+    "total": 42.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 42.0,
+    "data_hora": "04/11/2026 18:39:00",
+    "cpf_cliente": "75177992233"
+  },
+  {
+    "id": 23,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Refrigerante",
+        "quantidade": 2,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 104.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 104.0,
+    "data_hora": "04/11/2026 19:00:00",
+    "cpf_cliente": "86628360113"
+  },
+  {
+    "id": 24,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Brownie",
+        "quantidade": 2,
+        "preco_unitario": 12.0
+      }
+    ],
+    "total": 31.0,
+    "unidade": "Centro",
+    "subtotal": 24.0,
+    "data_hora": "04/11/2026 20:35:00",
+    "cpf_cliente": "39053344705"
+  },
+  {
+    "id": 25,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Pudim",
+        "quantidade": 3,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 37.0,
+    "unidade": "Copacabana",
+    "subtotal": 30.0,
+    "data_hora": "04/11/2026 20:45:00",
+    "cpf_cliente": "13240183722"
+  },
+  {
+    "id": 26,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Onion Rings",
+        "quantidade": 1,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 23.0,
+    "unidade": "Centro",
+    "subtotal": 16.0,
+    "data_hora": "04/11/2026 21:14:00",
+    "cpf_cliente": "11144477735"
+  },
+  {
+    "id": 27,
+    "taxa": 6.6,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 3,
+        "preco_unitario": 22.0
+      }
+    ],
+    "total": 72.6,
+    "unidade": "Centro",
+    "subtotal": 66.0,
+    "data_hora": "04/11/2026 21:49:00",
+    "cpf_cliente": "13240183722"
+  },
+  {
+    "id": 28,
+    "taxa": 5.0,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Pudim",
+        "quantidade": 2,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 1,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 55.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 50.0,
+    "data_hora": "04/11/2026 22:30:00",
+    "cpf_cliente": "36270107954"
+  },
+  {
+    "id": 29,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Onion Rings",
+        "quantidade": 3,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 1,
+        "preco_unitario": 12.0
+      }
+    ],
+    "total": 60.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 60.0,
+    "data_hora": "05/11/2026 20:07:00",
+    "cpf_cliente": "20819672785"
+  },
+  {
+    "id": 30,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 3,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 1,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 1,
+        "preco_unitario": 18.0
+      }
+    ],
+    "total": 108.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 108.0,
+    "data_hora": "05/11/2026 20:14:00",
+    "cpf_cliente": "20599728337"
+  },
+  {
+    "id": 31,
+    "taxa": 10.0,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Batata Frita",
+        "quantidade": 3,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 1,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 2,
+        "preco_unitario": 15.0
+      }
+    ],
+    "total": 110.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 100.0,
+    "data_hora": "05/11/2026 20:29:00",
+    "cpf_cliente": "03208073712"
+  },
+  {
+    "id": 32,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "X-Tudo",
+        "quantidade": 1,
+        "preco_unitario": 30.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 3,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 2,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 95.0,
+    "unidade": "Tijuca",
+    "subtotal": 95.0,
+    "data_hora": "05/11/2026 20:54:00",
+    "cpf_cliente": "18841330104"
+  },
+  {
+    "id": 33,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 3,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 1,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 1,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 1,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 107.0,
+    "unidade": "Centro",
+    "subtotal": 107.0,
+    "data_hora": "05/11/2026 21:28:00",
+    "cpf_cliente": "52998224725"
+  },
+  {
+    "id": 34,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 2,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 3,
+        "preco_unitario": 22.0
+      }
+    ],
+    "total": 118.0,
+    "unidade": "Tijuca",
+    "subtotal": 118.0,
+    "data_hora": "06/11/2026 18:32:00",
+    "cpf_cliente": "11144477735"
+  },
+  {
+    "id": 35,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Onion Rings",
+        "quantidade": 2,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 32.0,
+    "unidade": "Centro",
+    "subtotal": 32.0,
+    "data_hora": "06/11/2026 20:16:00",
+    "cpf_cliente": "55681518817"
+  },
+  {
+    "id": 36,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 2,
+        "preco_unitario": 22.0
+      }
+    ],
+    "total": 44.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 44.0,
+    "data_hora": "06/11/2026 21:12:00",
+    "cpf_cliente": "13240183722"
+  },
+  {
+    "id": 37,
+    "taxa": 3.9,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Suco Natural",
+        "quantidade": 1,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 3,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 42.9,
+    "unidade": "Copacabana",
+    "subtotal": 39.0,
+    "data_hora": "06/11/2026 22:01:00",
+    "cpf_cliente": "53417715245"
+  },
+  {
+    "id": 38,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Brownie",
+        "quantidade": 3,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      }
+    ],
+    "total": 58.0,
+    "unidade": "Centro",
+    "subtotal": 58.0,
+    "data_hora": "06/11/2026 22:07:00",
+    "cpf_cliente": "03208073712"
+  },
+  {
+    "id": 39,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 2,
+        "preco_unitario": 22.0
+      }
+    ],
+    "total": 51.0,
+    "unidade": "Tijuca",
+    "subtotal": 44.0,
+    "data_hora": "07/11/2026 18:40:00",
+    "cpf_cliente": "11133039642"
+  },
+  {
+    "id": 40,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Batata Frita",
+        "quantidade": 3,
+        "preco_unitario": 18.0
+      }
+    ],
+    "total": 54.0,
+    "unidade": "Centro",
+    "subtotal": 54.0,
+    "data_hora": "07/11/2026 18:48:00",
+    "cpf_cliente": "03208073712"
+  },
+  {
+    "id": 41,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Batata Frita",
+        "quantidade": 1,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 3,
+        "preco_unitario": 12.0
+      }
+    ],
+    "total": 54.0,
+    "unidade": "Centro",
+    "subtotal": 54.0,
+    "data_hora": "07/11/2026 19:31:00",
+    "cpf_cliente": "86164252415"
+  },
+  {
+    "id": 42,
+    "taxa": 18.1,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Refrigerante",
+        "quantidade": 1,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 3,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 3,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 199.1,
+    "unidade": "Tijuca",
+    "subtotal": 181.0,
+    "data_hora": "07/11/2026 19:57:00",
+    "cpf_cliente": "52998224725"
+  },
+  {
+    "id": 43,
+    "taxa": 5.8,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Pudim",
+        "quantidade": 1,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 3,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 63.8,
+    "unidade": "Centro",
+    "subtotal": 58.0,
+    "data_hora": "07/11/2026 20:07:00",
+    "cpf_cliente": "11144477735"
+  },
+  {
+    "id": 44,
+    "taxa": 8.8,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Brownie",
+        "quantidade": 3,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 2,
+        "preco_unitario": 26.0
+      }
+    ],
+    "total": 96.8,
+    "unidade": "Copacabana",
+    "subtotal": 88.0,
+    "data_hora": "07/11/2026 22:04:00",
+    "cpf_cliente": "86164252415"
+  },
+  {
+    "id": 45,
+    "taxa": 8.4,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Tudo",
+        "quantidade": 1,
+        "preco_unitario": 30.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 3,
+        "preco_unitario": 18.0
+      }
+    ],
+    "total": 92.4,
+    "unidade": "Tijuca",
+    "subtotal": 84.0,
+    "data_hora": "07/11/2026 22:48:00",
+    "cpf_cliente": "03208073712"
+  },
+  {
+    "id": 46,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Tudo",
+        "quantidade": 1,
+        "preco_unitario": 30.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 3,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 1,
+        "preco_unitario": 9.0
+      }
+    ],
+    "total": 84.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 84.0,
+    "data_hora": "07/11/2026 22:55:00",
+    "cpf_cliente": "11144477735"
+  },
+  {
+    "id": 47,
+    "taxa": 16.2,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 3,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 2,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 3,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 178.2,
+    "unidade": "Tijuca",
+    "subtotal": 162.0,
+    "data_hora": "08/11/2026 19:21:00",
+    "cpf_cliente": "87680457190"
+  },
+  {
+    "id": 48,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 2,
+        "preco_unitario": 26.0
+      }
+    ],
+    "total": 52.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 52.0,
+    "data_hora": "08/11/2026 19:28:00",
+    "cpf_cliente": "20819672785"
+  },
+  {
+    "id": 49,
+    "taxa": 1.2,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Brownie",
+        "quantidade": 1,
+        "preco_unitario": 12.0
+      }
+    ],
+    "total": 13.2,
+    "unidade": "Tijuca",
+    "subtotal": 12.0,
+    "data_hora": "08/11/2026 21:35:00",
+    "cpf_cliente": "52998224725"
+  },
+  {
+    "id": 50,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 3,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 2,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 2,
+        "preco_unitario": 7.0
+      }
+    ],
+    "total": 104.0,
+    "unidade": "Tijuca",
+    "subtotal": 104.0,
+    "data_hora": "08/11/2026 22:56:00",
+    "cpf_cliente": "86628360113"
+  },
+  {
+    "id": 51,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Refrigerante",
+        "quantidade": 1,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 1,
+        "preco_unitario": 12.0
+      }
+    ],
+    "total": 26.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 19.0,
+    "data_hora": "09/11/2026 19:05:00",
+    "cpf_cliente": "55681518817"
+  },
+  {
+    "id": 52,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Milkshake",
+        "quantidade": 1,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 2,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 2,
+        "preco_unitario": 9.0
+      }
+    ],
+    "total": 77.0,
+    "unidade": "Copacabana",
+    "subtotal": 77.0,
+    "data_hora": "09/11/2026 19:14:00",
+    "cpf_cliente": "69871689705"
+  },
+  {
+    "id": 53,
+    "taxa": 13.0,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 2,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 143.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 130.0,
+    "data_hora": "09/11/2026 19:21:00",
+    "cpf_cliente": "36270107954"
+  },
+  {
+    "id": 54,
+    "taxa": 4.0,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Brownie",
+        "quantidade": 2,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 1,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 44.0,
+    "unidade": "Centro",
+    "subtotal": 40.0,
+    "data_hora": "09/11/2026 19:59:00",
+    "cpf_cliente": "82425666745"
+  },
+  {
+    "id": 55,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Refrigerante",
+        "quantidade": 1,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 3,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 1,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 3,
+        "preco_unitario": 9.0
+      }
+    ],
+    "total": 112.0,
+    "unidade": "Copacabana",
+    "subtotal": 112.0,
+    "data_hora": "09/11/2026 20:01:00",
+    "cpf_cliente": "86628360113"
+  },
+  {
+    "id": 56,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Batata Frita",
+        "quantidade": 2,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 3,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 2,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 141.0,
+    "unidade": "Copacabana",
+    "subtotal": 141.0,
+    "data_hora": "09/11/2026 20:07:00",
+    "cpf_cliente": "69871689705"
+  },
+  {
+    "id": 57,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Suco Natural",
+        "quantidade": 1,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 1,
+        "preco_unitario": 12.0
+      }
+    ],
+    "total": 43.0,
+    "unidade": "Tijuca",
+    "subtotal": 43.0,
+    "data_hora": "10/11/2026 18:06:00",
+    "cpf_cliente": "13240183722"
+  },
+  {
+    "id": 58,
+    "taxa": 4.4,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 2,
+        "preco_unitario": 22.0
+      }
+    ],
+    "total": 48.4,
+    "unidade": "Tijuca",
+    "subtotal": 44.0,
+    "data_hora": "10/11/2026 19:08:00",
+    "cpf_cliente": "39053344705"
+  },
+  {
+    "id": 59,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Suco Natural",
+        "quantidade": 1,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 1,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 2,
+        "preco_unitario": 15.0
+      }
+    ],
+    "total": 53.0,
+    "unidade": "Copacabana",
+    "subtotal": 46.0,
+    "data_hora": "10/11/2026 19:17:00",
+    "cpf_cliente": "03208073712"
+  },
+  {
+    "id": 60,
+    "taxa": 9.6,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Tudo",
+        "quantidade": 1,
+        "preco_unitario": 30.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 2,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 3,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 105.6,
+    "unidade": "Centro",
+    "subtotal": 96.0,
+    "data_hora": "10/11/2026 19:24:00",
+    "cpf_cliente": "39053344705"
+  },
+  {
+    "id": 61,
+    "taxa": 15.6,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 3,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 171.6,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 156.0,
+    "data_hora": "10/11/2026 20:49:00",
+    "cpf_cliente": "36270107954"
+  },
+  {
+    "id": 62,
+    "taxa": 11.3,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Milkshake",
+        "quantidade": 3,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 2,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 1,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 1,
+        "preco_unitario": 18.0
+      }
+    ],
+    "total": 124.3,
+    "unidade": "Tijuca",
+    "subtotal": 113.0,
+    "data_hora": "10/11/2026 21:15:00",
+    "cpf_cliente": "82425666745"
+  },
+  {
+    "id": 63,
+    "taxa": 8.8,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Pudim",
+        "quantidade": 2,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 1,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 1,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 2,
+        "preco_unitario": 26.0
+      }
+    ],
+    "total": 96.8,
+    "unidade": "Tijuca",
+    "subtotal": 88.0,
+    "data_hora": "10/11/2026 21:55:00",
+    "cpf_cliente": "39053344705"
+  },
+  {
+    "id": 64,
+    "taxa": 12.1,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Batata Frita",
+        "quantidade": 3,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 1,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 2,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 133.1,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 121.0,
+    "data_hora": "10/11/2026 22:29:00",
+    "cpf_cliente": "55681518817"
+  },
+  {
+    "id": 65,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Onion Rings",
+        "quantidade": 3,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 2,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 2,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 2,
+        "preco_unitario": 7.0
+      }
+    ],
+    "total": 112.0,
+    "unidade": "Centro",
+    "subtotal": 112.0,
+    "data_hora": "11/11/2026 19:06:00",
+    "cpf_cliente": "55681518817"
+  },
+  {
+    "id": 66,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 1,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 2,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 160.0,
+    "unidade": "Tijuca",
+    "subtotal": 160.0,
+    "data_hora": "11/11/2026 19:16:00",
+    "cpf_cliente": "11144477735"
+  },
+  {
+    "id": 67,
+    "taxa": 3.4,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Suco Natural",
+        "quantidade": 2,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 1,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 37.4,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 34.0,
+    "data_hora": "11/11/2026 20:53:00",
+    "cpf_cliente": "11133039642"
+  },
+  {
+    "id": 68,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Suco Natural",
+        "quantidade": 1,
+        "preco_unitario": 9.0
+      }
+    ],
+    "total": 16.0,
+    "unidade": "Centro",
+    "subtotal": 9.0,
+    "data_hora": "11/11/2026 20:57:00",
+    "cpf_cliente": "75177992233"
+  },
+  {
+    "id": 69,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Batata Frita",
+        "quantidade": 2,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 3,
+        "preco_unitario": 7.0
+      }
+    ],
+    "total": 147.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 147.0,
+    "data_hora": "11/11/2026 20:58:00",
+    "cpf_cliente": "86628360113"
+  },
+  {
+    "id": 70,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Pudim",
+        "quantidade": 2,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 1,
+        "preco_unitario": 15.0
+      }
+    ],
+    "total": 42.0,
+    "unidade": "Copacabana",
+    "subtotal": 35.0,
+    "data_hora": "11/11/2026 21:38:00",
+    "cpf_cliente": "75177992233"
+  },
+  {
+    "id": 71,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 3,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 3,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 2,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 125.0,
+    "unidade": "Tijuca",
+    "subtotal": 125.0,
+    "data_hora": "11/11/2026 21:54:00",
+    "cpf_cliente": "11144477735"
+  },
+  {
+    "id": 72,
+    "taxa": 15.6,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 3,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 1,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 2,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 2,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 171.6,
+    "unidade": "Centro",
+    "subtotal": 156.0,
+    "data_hora": "11/11/2026 22:57:00",
+    "cpf_cliente": "87663440005"
+  },
+  {
+    "id": 73,
+    "taxa": 15.1,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 2,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 3,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 2,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 3,
+        "preco_unitario": 9.0
+      }
+    ],
+    "total": 166.1,
+    "unidade": "Centro",
+    "subtotal": 151.0,
+    "data_hora": "12/11/2026 18:04:00",
+    "cpf_cliente": "11144477735"
+  },
+  {
+    "id": 74,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 2,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 1,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 1,
+        "preco_unitario": 30.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 3,
+        "preco_unitario": 9.0
+      }
+    ],
+    "total": 119.0,
+    "unidade": "Tijuca",
+    "subtotal": 119.0,
+    "data_hora": "12/11/2026 18:26:00",
+    "cpf_cliente": "52998224725"
+  },
+  {
+    "id": 75,
+    "taxa": 3.0,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Tudo",
+        "quantidade": 1,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 33.0,
+    "unidade": "Tijuca",
+    "subtotal": 30.0,
+    "data_hora": "12/11/2026 19:00:00",
+    "cpf_cliente": "39053344705"
+  },
+  {
+    "id": 76,
+    "taxa": 14.9,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Batata Frita",
+        "quantidade": 2,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 3,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 2,
+        "preco_unitario": 30.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 2,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 163.9,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 149.0,
+    "data_hora": "12/11/2026 19:19:00",
+    "cpf_cliente": "86987973008"
+  },
+  {
+    "id": 77,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Suco Natural",
+        "quantidade": 2,
+        "preco_unitario": 9.0
+      }
+    ],
+    "total": 18.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 18.0,
+    "data_hora": "12/11/2026 19:38:00",
+    "cpf_cliente": "03208073712"
+  },
+  {
+    "id": 78,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Refrigerante",
+        "quantidade": 1,
+        "preco_unitario": 7.0
+      }
+    ],
+    "total": 7.0,
+    "unidade": "Copacabana",
+    "subtotal": 7.0,
+    "data_hora": "12/11/2026 20:13:00",
+    "cpf_cliente": "11144477735"
+  },
+  {
+    "id": 79,
+    "taxa": 22.2,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 3,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 2,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 2,
+        "preco_unitario": 15.0
+      }
+    ],
+    "total": 244.2,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 222.0,
+    "data_hora": "12/11/2026 20:38:00",
+    "cpf_cliente": "11144477735"
+  },
+  {
+    "id": 80,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Milkshake",
+        "quantidade": 1,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 2,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 2,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 137.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 137.0,
+    "data_hora": "12/11/2026 20:50:00",
+    "cpf_cliente": "11144477735"
+  },
+  {
+    "id": 81,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Onion Rings",
+        "quantidade": 1,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 2,
+        "preco_unitario": 15.0
+      }
+    ],
+    "total": 68.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 68.0,
+    "data_hora": "12/11/2026 20:53:00",
+    "cpf_cliente": "55681518817"
+  },
+  {
+    "id": 82,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Milkshake",
+        "quantidade": 1,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 1,
+        "preco_unitario": 18.0
+      }
+    ],
+    "total": 40.0,
+    "unidade": "Copacabana",
+    "subtotal": 33.0,
+    "data_hora": "12/11/2026 21:02:00",
+    "cpf_cliente": "11133039642"
+  },
+  {
+    "id": 83,
+    "taxa": 9.0,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Pudim",
+        "quantidade": 2,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 3,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      }
+    ],
+    "total": 99.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 90.0,
+    "data_hora": "12/11/2026 21:24:00",
+    "cpf_cliente": "82425666745"
+  },
+  {
+    "id": 84,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Refrigerante",
+        "quantidade": 3,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 3,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 3,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 123.0,
+    "unidade": "Centro",
+    "subtotal": 123.0,
+    "data_hora": "12/11/2026 21:34:00",
+    "cpf_cliente": "82425666745"
+  },
+  {
+    "id": 85,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Batata Frita",
+        "quantidade": 2,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 1,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 2,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 80.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 80.0,
+    "data_hora": "12/11/2026 21:40:00",
+    "cpf_cliente": "87680457190"
+  },
+  {
+    "id": 86,
+    "taxa": 13.0,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Suco Natural",
+        "quantidade": 2,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 143.0,
+    "unidade": "Centro",
+    "subtotal": 130.0,
+    "data_hora": "12/11/2026 21:48:00",
+    "cpf_cliente": "03208073712"
+  },
+  {
+    "id": 87,
+    "taxa": 8.1,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Milkshake",
+        "quantidade": 3,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 2,
+        "preco_unitario": 18.0
+      }
+    ],
+    "total": 89.1,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 81.0,
+    "data_hora": "12/11/2026 21:53:00",
+    "cpf_cliente": "87680457190"
+  },
+  {
+    "id": 88,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Batata Frita",
+        "quantidade": 1,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 2,
+        "preco_unitario": 30.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 1,
+        "preco_unitario": 9.0
+      }
+    ],
+    "total": 87.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 87.0,
+    "data_hora": "12/11/2026 22:44:00",
+    "cpf_cliente": "03208073712"
+  },
+  {
+    "id": 89,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Milkshake",
+        "quantidade": 2,
+        "preco_unitario": 15.0
+      }
+    ],
+    "total": 37.0,
+    "unidade": "Centro",
+    "subtotal": 30.0,
+    "data_hora": "12/11/2026 22:52:00",
+    "cpf_cliente": "55681518817"
+  },
+  {
+    "id": 90,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Pudim",
+        "quantidade": 3,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 37.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 30.0,
+    "data_hora": "13/11/2026 18:08:00",
+    "cpf_cliente": "52998224725"
+  },
+  {
+    "id": 91,
+    "taxa": 8.3,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Pudim",
+        "quantidade": 2,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 1,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 1,
+        "preco_unitario": 26.0
+      }
+    ],
+    "total": 91.3,
+    "unidade": "Tijuca",
+    "subtotal": 83.0,
+    "data_hora": "13/11/2026 18:10:00",
+    "cpf_cliente": "86164252415"
+  },
+  {
+    "id": 92,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 2,
+        "preco_unitario": 26.0
+      }
+    ],
+    "total": 52.0,
+    "unidade": "Copacabana",
+    "subtotal": 52.0,
+    "data_hora": "13/11/2026 18:15:00",
+    "cpf_cliente": "20599728337"
+  },
+  {
+    "id": 93,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 1,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 1,
+        "preco_unitario": 26.0
+      }
+    ],
+    "total": 60.0,
+    "unidade": "Tijuca",
+    "subtotal": 60.0,
+    "data_hora": "13/11/2026 18:29:00",
+    "cpf_cliente": "36270107954"
+  },
+  {
+    "id": 94,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Onion Rings",
+        "quantidade": 3,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 2,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 68.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 68.0,
+    "data_hora": "13/11/2026 18:30:00",
+    "cpf_cliente": "13240183722"
+  },
+  {
+    "id": 95,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Refrigerante",
+        "quantidade": 3,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 1,
+        "preco_unitario": 15.0
+      }
+    ],
+    "total": 43.0,
+    "unidade": "Tijuca",
+    "subtotal": 36.0,
+    "data_hora": "13/11/2026 19:32:00",
+    "cpf_cliente": "69871689705"
+  },
+  {
+    "id": 96,
+    "taxa": 3.4,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Suco Natural",
+        "quantidade": 1,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 1,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 1,
+        "preco_unitario": 7.0
+      }
+    ],
+    "total": 37.4,
+    "unidade": "Tijuca",
+    "subtotal": 34.0,
+    "data_hora": "13/11/2026 19:38:00",
+    "cpf_cliente": "11133039642"
+  },
+  {
+    "id": 97,
+    "taxa": 5.2,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Brownie",
+        "quantidade": 3,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 1,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 57.2,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 52.0,
+    "data_hora": "13/11/2026 20:37:00",
+    "cpf_cliente": "39053344705"
+  },
+  {
+    "id": 98,
+    "taxa": 5.2,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 2,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 1,
+        "preco_unitario": 12.0
+      }
+    ],
+    "total": 57.2,
+    "unidade": "Copacabana",
+    "subtotal": 52.0,
+    "data_hora": "13/11/2026 21:26:00",
+    "cpf_cliente": "20819672785"
+  },
+  {
+    "id": 99,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Refrigerante",
+        "quantidade": 1,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 2,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 3,
+        "preco_unitario": 15.0
+      }
+    ],
+    "total": 126.0,
+    "unidade": "Copacabana",
+    "subtotal": 126.0,
+    "data_hora": "13/11/2026 21:52:00",
+    "cpf_cliente": "86987973008"
+  },
+  {
+    "id": 100,
+    "taxa": 3.0,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Milkshake",
+        "quantidade": 2,
+        "preco_unitario": 15.0
+      }
+    ],
+    "total": 33.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 30.0,
+    "data_hora": "13/11/2026 22:37:00",
+    "cpf_cliente": "36270107954"
+  },
+  {
+    "id": 101,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 3,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 3,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 3,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 2,
+        "preco_unitario": 15.0
+      }
+    ],
+    "total": 204.0,
+    "unidade": "Copacabana",
+    "subtotal": 204.0,
+    "data_hora": "14/11/2026 18:01:00",
+    "cpf_cliente": "86987973008"
+  },
+  {
+    "id": 102,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Suco Natural",
+        "quantidade": 1,
+        "preco_unitario": 9.0
+      }
+    ],
+    "total": 16.0,
+    "unidade": "Copacabana",
+    "subtotal": 9.0,
+    "data_hora": "14/11/2026 18:16:00",
+    "cpf_cliente": "87663440005"
+  },
+  {
+    "id": 103,
+    "taxa": 4.8,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Onion Rings",
+        "quantidade": 3,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 52.8,
+    "unidade": "Tijuca",
+    "subtotal": 48.0,
+    "data_hora": "14/11/2026 18:30:00",
+    "cpf_cliente": "11144477735"
+  },
+  {
+    "id": 104,
+    "taxa": 5.2,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 2,
+        "preco_unitario": 26.0
+      }
+    ],
+    "total": 57.2,
+    "unidade": "Copacabana",
+    "subtotal": 52.0,
+    "data_hora": "14/11/2026 18:56:00",
+    "cpf_cliente": "69871689705"
+  },
+  {
+    "id": 105,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 1,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 38.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 38.0,
+    "data_hora": "14/11/2026 19:17:00",
+    "cpf_cliente": "20599728337"
+  },
+  {
+    "id": 106,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 1,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 116.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 116.0,
+    "data_hora": "14/11/2026 19:57:00",
+    "cpf_cliente": "87663440005"
+  },
+  {
+    "id": 107,
+    "taxa": 12.2,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 3,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 1,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 1,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 2,
+        "preco_unitario": 15.0
+      }
+    ],
+    "total": 134.2,
+    "unidade": "Tijuca",
+    "subtotal": 122.0,
+    "data_hora": "14/11/2026 20:24:00",
+    "cpf_cliente": "13240183722"
+  },
+  {
+    "id": 108,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Milkshake",
+        "quantidade": 2,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 3,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 3,
+        "preco_unitario": 26.0
+      }
+    ],
+    "total": 129.0,
+    "unidade": "Centro",
+    "subtotal": 129.0,
+    "data_hora": "14/11/2026 20:26:00",
+    "cpf_cliente": "52998224725"
+  },
+  {
+    "id": 109,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Batata Frita",
+        "quantidade": 1,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 2,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 50.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 50.0,
+    "data_hora": "14/11/2026 20:27:00",
+    "cpf_cliente": "87680457190"
+  },
+  {
+    "id": 110,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Suco Natural",
+        "quantidade": 1,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 2,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 3,
+        "preco_unitario": 18.0
+      }
+    ],
+    "total": 87.0,
+    "unidade": "Tijuca",
+    "subtotal": 87.0,
+    "data_hora": "14/11/2026 21:39:00",
+    "cpf_cliente": "18841330104"
+  },
+  {
+    "id": 111,
+    "taxa": 11.0,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Pudim",
+        "quantidade": 2,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 1,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 2,
+        "preco_unitario": 26.0
+      }
+    ],
+    "total": 121.0,
+    "unidade": "Copacabana",
+    "subtotal": 110.0,
+    "data_hora": "14/11/2026 22:15:00",
+    "cpf_cliente": "69871689705"
+  },
+  {
+    "id": 112,
+    "taxa": 3.1,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Brownie",
+        "quantidade": 2,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 1,
+        "preco_unitario": 7.0
+      }
+    ],
+    "total": 34.1,
+    "unidade": "Copacabana",
+    "subtotal": 31.0,
+    "data_hora": "15/11/2026 18:01:00",
+    "cpf_cliente": "11144477735"
+  },
+  {
+    "id": 113,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Batata Frita",
+        "quantidade": 2,
+        "preco_unitario": 18.0
+      }
+    ],
+    "total": 36.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 36.0,
+    "data_hora": "15/11/2026 18:54:00",
+    "cpf_cliente": "20599728337"
+  },
+  {
+    "id": 114,
+    "taxa": 7.4,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Brownie",
+        "quantidade": 3,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 2,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 2,
+        "preco_unitario": 9.0
+      }
+    ],
+    "total": 81.4,
+    "unidade": "Tijuca",
+    "subtotal": 74.0,
+    "data_hora": "15/11/2026 19:11:00",
+    "cpf_cliente": "03208073712"
+  },
+  {
+    "id": 115,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Brownie",
+        "quantidade": 3,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 2,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 3,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 1,
+        "preco_unitario": 26.0
+      }
+    ],
+    "total": 154.0,
+    "unidade": "Tijuca",
+    "subtotal": 154.0,
+    "data_hora": "15/11/2026 21:09:00",
+    "cpf_cliente": "36270107954"
+  },
+  {
+    "id": 116,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Pudim",
+        "quantidade": 2,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 2,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 52.0,
+    "unidade": "Centro",
+    "subtotal": 52.0,
+    "data_hora": "15/11/2026 22:48:00",
+    "cpf_cliente": "13240183722"
+  },
+  {
+    "id": 117,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Tudo",
+        "quantidade": 2,
+        "preco_unitario": 30.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 2,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 2,
+        "preco_unitario": 7.0
+      }
+    ],
+    "total": 148.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 148.0,
+    "data_hora": "16/11/2026 18:28:00",
+    "cpf_cliente": "11144477735"
+  },
+  {
+    "id": 118,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Pudim",
+        "quantidade": 1,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 10.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 10.0,
+    "data_hora": "16/11/2026 19:55:00",
+    "cpf_cliente": "13240183722"
+  },
+  {
+    "id": 119,
+    "taxa": 14.2,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Suco Natural",
+        "quantidade": 3,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 1,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 3,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 3,
+        "preco_unitario": 7.0
+      }
+    ],
+    "total": 156.2,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 142.0,
+    "data_hora": "16/11/2026 20:16:00",
+    "cpf_cliente": "55681518817"
+  },
+  {
+    "id": 120,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 2,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 3,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 74.0,
+    "unidade": "Tijuca",
+    "subtotal": 74.0,
+    "data_hora": "16/11/2026 21:16:00",
+    "cpf_cliente": "55681518817"
+  },
+  {
+    "id": 121,
+    "taxa": 17.0,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Refrigerante",
+        "quantidade": 2,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 3,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 3,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 3,
+        "preco_unitario": 22.0
+      }
+    ],
+    "total": 187.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 170.0,
+    "data_hora": "16/11/2026 21:44:00",
+    "cpf_cliente": "11144477735"
+  },
+  {
+    "id": 122,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Batata Frita",
+        "quantidade": 2,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 3,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 1,
+        "preco_unitario": 30.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 3,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 141.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 141.0,
+    "data_hora": "17/11/2026 19:06:00",
+    "cpf_cliente": "87680457190"
+  },
+  {
+    "id": 123,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 1,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 1,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 2,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 3,
+        "preco_unitario": 12.0
+      }
+    ],
+    "total": 124.0,
+    "unidade": "Copacabana",
+    "subtotal": 124.0,
+    "data_hora": "17/11/2026 19:32:00",
+    "cpf_cliente": "75177992233"
+  },
+  {
+    "id": 124,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Batata Frita",
+        "quantidade": 2,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 1,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 2,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 1,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 105.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 105.0,
+    "data_hora": "17/11/2026 20:17:00",
+    "cpf_cliente": "86628360113"
+  },
+  {
+    "id": 125,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 2,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 1,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 2,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 2,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 140.0,
+    "unidade": "Copacabana",
+    "subtotal": 140.0,
+    "data_hora": "17/11/2026 20:18:00",
+    "cpf_cliente": "03208073712"
+  },
+  {
+    "id": 126,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Tudo",
+        "quantidade": 1,
+        "preco_unitario": 30.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 3,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 60.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 60.0,
+    "data_hora": "17/11/2026 21:13:00",
+    "cpf_cliente": "11144477735"
+  },
+  {
+    "id": 127,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 1,
+        "preco_unitario": 26.0
+      }
+    ],
+    "total": 33.0,
+    "unidade": "Copacabana",
+    "subtotal": 26.0,
+    "data_hora": "17/11/2026 21:22:00",
+    "cpf_cliente": "20599728337"
+  },
+  {
+    "id": 128,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Onion Rings",
+        "quantidade": 3,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 2,
+        "preco_unitario": 26.0
+      }
+    ],
+    "total": 100.0,
+    "unidade": "Copacabana",
+    "subtotal": 100.0,
+    "data_hora": "17/11/2026 22:35:00",
+    "cpf_cliente": "11133039642"
+  },
+  {
+    "id": 129,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 3,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 1,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 3,
+        "preco_unitario": 18.0
+      }
+    ],
+    "total": 107.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 107.0,
+    "data_hora": "17/11/2026 22:42:00",
+    "cpf_cliente": "53417715245"
+  },
+  {
+    "id": 130,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Brownie",
+        "quantidade": 3,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 2,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 3,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 120.0,
+    "unidade": "Tijuca",
+    "subtotal": 120.0,
+    "data_hora": "18/11/2026 19:06:00",
+    "cpf_cliente": "11144477735"
+  },
+  {
+    "id": 131,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 2,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 3,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 3,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 165.0,
+    "unidade": "Copacabana",
+    "subtotal": 165.0,
+    "data_hora": "18/11/2026 19:09:00",
+    "cpf_cliente": "55681518817"
+  },
+  {
+    "id": 132,
+    "taxa": 6.0,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Tudo",
+        "quantidade": 2,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 66.0,
+    "unidade": "Centro",
+    "subtotal": 60.0,
+    "data_hora": "18/11/2026 19:10:00",
+    "cpf_cliente": "03208073712"
+  },
+  {
+    "id": 133,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Milkshake",
+        "quantidade": 2,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 1,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 1,
+        "preco_unitario": 12.0
+      }
+    ],
+    "total": 49.0,
+    "unidade": "Tijuca",
+    "subtotal": 49.0,
+    "data_hora": "18/11/2026 19:48:00",
+    "cpf_cliente": "86628360113"
+  },
+  {
+    "id": 134,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Onion Rings",
+        "quantidade": 2,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 32.0,
+    "unidade": "Centro",
+    "subtotal": 32.0,
+    "data_hora": "18/11/2026 20:08:00",
+    "cpf_cliente": "82425666745"
+  },
+  {
+    "id": 135,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Pudim",
+        "quantidade": 3,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 37.0,
+    "unidade": "Tijuca",
+    "subtotal": 30.0,
+    "data_hora": "18/11/2026 21:26:00",
+    "cpf_cliente": "53417715245"
+  },
+  {
+    "id": 136,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Brownie",
+        "quantidade": 2,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 1,
+        "preco_unitario": 9.0
+      }
+    ],
+    "total": 40.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 33.0,
+    "data_hora": "18/11/2026 22:16:00",
+    "cpf_cliente": "86987973008"
+  },
+  {
+    "id": 137,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Brownie",
+        "quantidade": 1,
+        "preco_unitario": 12.0
+      }
+    ],
+    "total": 19.0,
+    "unidade": "Copacabana",
+    "subtotal": 12.0,
+    "data_hora": "18/11/2026 22:37:00",
+    "cpf_cliente": "86628360113"
+  },
+  {
+    "id": 138,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 2,
+        "preco_unitario": 7.0
+      }
+    ],
+    "total": 43.0,
+    "unidade": "Copacabana",
+    "subtotal": 36.0,
+    "data_hora": "18/11/2026 22:50:00",
+    "cpf_cliente": "03208073712"
+  },
+  {
+    "id": 139,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Onion Rings",
+        "quantidade": 2,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 122.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 122.0,
+    "data_hora": "19/11/2026 19:28:00",
+    "cpf_cliente": "82425666745"
+  },
+  {
+    "id": 140,
+    "taxa": 5.2,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 2,
+        "preco_unitario": 26.0
+      }
+    ],
+    "total": 57.2,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 52.0,
+    "data_hora": "19/11/2026 21:52:00",
+    "cpf_cliente": "18841330104"
+  },
+  {
+    "id": 141,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Suco Natural",
+        "quantidade": 2,
+        "preco_unitario": 9.0
+      }
+    ],
+    "total": 25.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 18.0,
+    "data_hora": "20/11/2026 19:38:00",
+    "cpf_cliente": "20819672785"
+  },
+  {
+    "id": 142,
+    "taxa": 5.2,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Refrigerante",
+        "quantidade": 1,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 3,
+        "preco_unitario": 15.0
+      }
+    ],
+    "total": 57.2,
+    "unidade": "Tijuca",
+    "subtotal": 52.0,
+    "data_hora": "20/11/2026 19:39:00",
+    "cpf_cliente": "87663440005"
+  },
+  {
+    "id": 143,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 3,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 1,
+        "preco_unitario": 18.0
+      }
+    ],
+    "total": 135.0,
+    "unidade": "Tijuca",
+    "subtotal": 135.0,
+    "data_hora": "20/11/2026 21:27:00",
+    "cpf_cliente": "69871689705"
+  },
+  {
+    "id": 144,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Refrigerante",
+        "quantidade": 2,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 3,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 2,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 112.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 112.0,
+    "data_hora": "20/11/2026 21:38:00",
+    "cpf_cliente": "13240183722"
+  },
+  {
+    "id": 145,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Tudo",
+        "quantidade": 1,
+        "preco_unitario": 30.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 2,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 2,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 2,
+        "preco_unitario": 16.0
+      }
+    ],
+    "total": 134.0,
+    "unidade": "Tijuca",
+    "subtotal": 134.0,
+    "data_hora": "20/11/2026 22:03:00",
+    "cpf_cliente": "55681518817"
+  },
+  {
+    "id": 146,
+    "taxa": 8.1,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Milkshake",
+        "quantidade": 2,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 2,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 1,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 1,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 89.1,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 81.0,
+    "data_hora": "21/11/2026 19:07:00",
+    "cpf_cliente": "11133039642"
+  },
+  {
+    "id": 147,
+    "taxa": 6.8,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 1,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "Onion Rings",
+        "quantidade": 2,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 1,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 74.8,
+    "unidade": "Copacabana",
+    "subtotal": 68.0,
+    "data_hora": "21/11/2026 19:17:00",
+    "cpf_cliente": "87680457190"
+  },
+  {
+    "id": 148,
+    "taxa": 6.3,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "X-Bacon",
+        "quantidade": 1,
+        "preco_unitario": 26.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 1,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      }
+    ],
+    "total": 69.3,
+    "unidade": "Copacabana",
+    "subtotal": 63.0,
+    "data_hora": "21/11/2026 19:21:00",
+    "cpf_cliente": "13240183722"
+  },
+  {
+    "id": 149,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Pudim",
+        "quantidade": 2,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 3,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 3,
+        "preco_unitario": 9.0
+      }
+    ],
+    "total": 113.0,
+    "unidade": "Centro",
+    "subtotal": 113.0,
+    "data_hora": "21/11/2026 19:32:00",
+    "cpf_cliente": "13240183722"
+  },
+  {
+    "id": 150,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Suco Natural",
+        "quantidade": 3,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 3,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "Brownie",
+        "quantidade": 3,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      }
+    ],
+    "total": 106.0,
+    "unidade": "Centro",
+    "subtotal": 106.0,
+    "data_hora": "21/11/2026 20:15:00",
+    "cpf_cliente": "52998224725"
+  },
+  {
+    "id": 151,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Batata Frita",
+        "quantidade": 3,
+        "preco_unitario": 18.0
+      }
+    ],
+    "total": 54.0,
+    "unidade": "Tijuca",
+    "subtotal": 54.0,
+    "data_hora": "21/11/2026 21:03:00",
+    "cpf_cliente": "75177992233"
+  },
+  {
+    "id": 152,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 1,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Milkshake",
+        "quantidade": 1,
+        "preco_unitario": 15.0
+      }
+    ],
+    "total": 44.0,
+    "unidade": "Copacabana",
+    "subtotal": 37.0,
+    "data_hora": "21/11/2026 21:39:00",
+    "cpf_cliente": "75177992233"
+  },
+  {
+    "id": 153,
+    "taxa": 11.9,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Suco Natural",
+        "quantidade": 3,
+        "preco_unitario": 9.0
+      },
+      {
+        "item": "Refrigerante",
+        "quantidade": 2,
+        "preco_unitario": 7.0
+      },
+      {
+        "item": "X-Bacon",
+        "quantidade": 3,
+        "preco_unitario": 26.0
+      }
+    ],
+    "total": 130.9,
+    "unidade": "Copacabana",
+    "subtotal": 119.0,
+    "data_hora": "21/11/2026 22:33:00",
+    "cpf_cliente": "87680457190"
+  },
+  {
+    "id": 154,
+    "taxa": 14.3,
+    "tipo": "mesa",
+    "itens": [
+      {
+        "item": "Onion Rings",
+        "quantidade": 2,
+        "preco_unitario": 16.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 1,
+        "preco_unitario": 18.0
+      },
+      {
+        "item": "X-Salada",
+        "quantidade": 3,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Suco Natural",
+        "quantidade": 3,
+        "preco_unitario": 9.0
+      }
+    ],
+    "total": 157.3,
+    "unidade": "Tijuca",
+    "subtotal": 143.0,
+    "data_hora": "21/11/2026 22:43:00",
+    "cpf_cliente": "11133039642"
+  },
+  {
+    "id": 155,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Milkshake",
+        "quantidade": 3,
+        "preco_unitario": 15.0
+      }
+    ],
+    "total": 52.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 45.0,
+    "data_hora": "22/11/2026 18:22:00",
+    "cpf_cliente": "11133039642"
+  },
+  {
+    "id": 156,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Refrigerante",
+        "quantidade": 3,
+        "preco_unitario": 7.0
+      }
+    ],
+    "total": 28.0,
+    "unidade": "Tijuca",
+    "subtotal": 21.0,
+    "data_hora": "22/11/2026 20:24:00",
+    "cpf_cliente": "36270107954"
+  },
+  {
+    "id": 157,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "Milkshake",
+        "quantidade": 3,
+        "preco_unitario": 15.0
+      },
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      }
+    ],
+    "total": 135.0,
+    "unidade": "Centro",
+    "subtotal": 135.0,
+    "data_hora": "22/11/2026 21:07:00",
+    "cpf_cliente": "20599728337"
+  },
+  {
+    "id": 158,
+    "taxa": 7.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "Brownie",
+        "quantidade": 1,
+        "preco_unitario": 12.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 2,
+        "preco_unitario": 18.0
+      }
+    ],
+    "total": 55.0,
+    "unidade": "Copacabana",
+    "subtotal": 48.0,
+    "data_hora": "22/11/2026 21:12:00",
+    "cpf_cliente": "20819672785"
+  },
+  {
+    "id": 159,
+    "taxa": 0.0,
+    "tipo": "delivery",
+    "itens": [
+      {
+        "item": "X-Tudo",
+        "quantidade": 3,
+        "preco_unitario": 30.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 1,
+        "preco_unitario": 10.0
+      }
+    ],
+    "total": 100.0,
+    "unidade": "Barra da Tijuca",
+    "subtotal": 100.0,
+    "data_hora": "22/11/2026 22:43:00",
+    "cpf_cliente": "86987973008"
+  },
+  {
+    "id": 160,
+    "taxa": 0.0,
+    "tipo": "balcão",
+    "itens": [
+      {
+        "item": "X-Salada",
+        "quantidade": 2,
+        "preco_unitario": 22.0
+      },
+      {
+        "item": "Pudim",
+        "quantidade": 1,
+        "preco_unitario": 10.0
+      },
+      {
+        "item": "Batata Frita",
+        "quantidade": 1,
+        "preco_unitario": 18.0
+      }
+    ],
+    "total": 72.0,
+    "unidade": "Copacabana",
+    "subtotal": 72.0,
+    "data_hora": "22/11/2026 22:55:00",
+    "cpf_cliente": "20819672785"
+  }
+]

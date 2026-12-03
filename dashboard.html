@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics &amp; Gestão de Clientes — Dashboard</title>
+
+  <!-- Google Fonts: Inter (DESIGN.md Section 6.1) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v4 Browser CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Design System Tokens & Custom Styles (DESIGN.md Section 14) -->
+  <style>
+    :root {
+      /* COLORS */
+      --color-primary: #F65396;
+      --color-primary-light: #FF79AD;
+      --color-primary-dark: #D9367B;
+
+      --color-secondary: #111F29;
+      --color-secondary-light: #263744;
+
+      --color-background: #F3F4F6;
+      --color-surface: #FFFFFF;
+      --color-surface-alt: #F8F8FA;
+
+      --color-canvas-pink: #F95699;
+
+      --color-text-primary: #202126;
+      --color-text-secondary: #777B83;
+      --color-text-muted: #A7A9AF;
+
+      --color-border: #E6E7EB;
+      --color-divider: #EEEEF1;
+
+      --color-success: #48B98A;
+      --color-warning: #F0B84A;
+      --color-error: #E66C78;
+      --color-info: #4A8FE7;
+
+      --color-chart-blue: #188FDB;
+      --color-chart-purple: #9874D8;
+      --color-chart-pink: #F65396;
+
+      /* TYPOGRAPHY */
+      --font-family-primary: 'Inter', Arial, sans-serif;
+
+      /* SIZING */
+      --sidebar-width: 72px;
+      --sidebar-width-expanded: 240px;
+      --header-height: 68px;
+
+      /* RADIUS */
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 6px;
+      --radius-xl: 8px;
+      --radius-full: 999px;
+
+      /* SHADOWS */
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 3px 8px rgba(0, 0, 0, 0.10);
+      --shadow-lg: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      font-family: var(--font-family-primary);
+      background-color: var(--color-background);
+      color: var(--color-text-primary);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ds-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .ds-card-elevated {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      min-width: 0;
+    }
+
+    .ds-shadow-lg {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .ds-btn-primary {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border: 1px solid var(--color-primary);
+      border-radius: var(--radius-md);
+      min-height: 38px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .ds-btn-primary:hover {
+      background-color: var(--color-primary-dark);
+      border-color: var(--color-primary-dark);
+    }
+
+    .ds-btn-secondary {
+      background-color: var(--color-surface);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      min-height: 38px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .ds-btn-secondary:hover {
+      background-color: var(--color-surface-alt);
+      border-color: #D5D7DD;
+    }
+
+    .ds-input {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      min-height: 38px;
+      font-size: 13px;
+      color: var(--color-text-primary);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .ds-input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 2px rgba(246, 83, 150, 0.16);
+    }
+
+    .ds-sidebar {
+      background-color: var(--color-secondary);
+      width: var(--sidebar-width);
+      transition: width 200ms ease, transform 200ms ease;
+    }
+
+    .ds-sidebar.expanded {
+      width: var(--sidebar-width-expanded);
+    }
+
+    .ds-sidebar.theme-pink {
+      background-color: var(--color-primary);
+    }
+
+    .ds-sidebar-item {
+      height: 46px;
+      border-radius: var(--radius-md);
+      color: rgba(255, 255, 255, 0.72);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .ds-sidebar-item:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+
+    .ds-sidebar-item.active {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    .ds-sidebar.theme-pink .ds-sidebar-item.active {
+      background-color: #FFFFFF;
+      color: var(--color-primary);
+    }
+
+    .ds-sidebar.theme-pink .ds-sidebar-item {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .ds-sidebar.theme-pink .ds-sidebar-item:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5D7DD;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A7A9AF;
+    }
+
+    /* Focus visibility (DESIGN.md Section 15.5) */
+    button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex bg-[#F3F4F6] text-[#202126]">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobileBackdrop" class="fixed inset-0 bg-black/40 z-40 hidden md:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+  <!-- SIDEBAR (DESIGN.md Section 3.2 & 12.2) -->
+  <aside id="sidebar" aria-label="Navegação principal"
+    class="ds-sidebar fixed md:sticky top-0 left-0 h-screen z-50 flex flex-col justify-between shrink-0 -translate-x-full md:translate-x-0 select-none">
+    <div>
+      <!-- Brand Logo -->
+      <div class="h-[68px] flex items-center justify-center px-3 border-b border-white/10">
+        <div class="flex items-center gap-3 overflow-hidden w-full justify-center sidebar-brand-wrap">
+          <div class="w-9 h-9 rounded-[4px] bg-[#F65396] text-white flex items-center justify-center shrink-0 font-medium text-[15px] shadow-xs" id="brandBadge">
+            C
+          </div>
+          <div class="sidebar-label hidden min-w-0">
+            <p class="text-[14px] font-medium text-white leading-tight truncate">ClientesOS</p>
+            <p class="text-[10px] text-white/60 leading-tight truncate">metodos.py UI</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Items -->
+      <nav class="p-3 flex flex-col gap-1.5" id="sidebarNav">
+        <button type="button" data-section="overview" onclick="navigateTo('overview', this)"
+          title="Visão Geral"
+          class="ds-sidebar-item active flex items-center justify-center gap-3 px-3 w-full cursor-pointer">
+          <!-- Lucide: layout-dashboard -->
+          <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+          </svg>
+          <span class="sidebar-label hidden text-[13px] font-medium truncate">Visão Geral</span>
+        </button>
+
+        <button type="button" data-section="clientes" onclick="navigateTo('clientes', this)"
+          title="Lista de Clientes"
+          class="ds-sidebar-item flex items-center justify-center gap-3 px-3 w-full cursor-pointer">
+          <!-- Lucide: users -->
+          <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span class="sidebar-label hidden text-[13px] font-medium truncate">Clientes</span>
+        </button>
+
+        <button type="button" data-section="analises" onclick="navigateTo('analises', this)"
+          title="Análises e Gráficos"
+          class="ds-sidebar-item flex items-center justify-center gap-3 px-3 w-full cursor-pointer">
+          <!-- Lucide: bar-chart-3 -->
+          <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
+          </svg>
+          <span class="sidebar-label hidden text-[13px] font-medium truncate">Análises</span>
+        </button>
+
+        <button type="button" onclick="openCpfModal()"
+          title="Validar & Buscar CPF (busca_cpf)"
+          class="ds-sidebar-item flex items-center justify-center gap-3 px-3 w-full cursor-pointer">
+          <!-- Lucide: shield-check -->
+          <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span class="sidebar-label hidden text-[13px] font-medium truncate">Validar CPF</span>
+        </button>
+
+        <button type="button" onclick="openClientModal()"
+          title="Cadastrar Cliente (cadastrar_cliente)"
+          class="ds-sidebar-item flex items-center justify-center gap-3 px-3 w-full cursor-pointer">
+          <!-- Lucide: user-plus -->
+          <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>
+          </svg>
+          <span class="sidebar-label hidden text-[13px] font-medium truncate">Novo Cadastro</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom Sidebar Controls -->
+    <div class="p-3 border-t border-white/10 flex flex-col gap-1.5">
+      <button type="button" onclick="toggleSidebarTheme()" title="Alternar cor da sidebar (Azul-marinho / Rosa)"
+        class="ds-sidebar-item flex items-center justify-center gap-3 px-3 w-full cursor-pointer">
+        <!-- Lucide: palette -->
+        <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+        </svg>
+        <span class="sidebar-label hidden text-[13px] font-medium truncate">Tema Sidebar</span>
+      </button>
+
+      <button type="button" onclick="resetDemoData()" title="Restaurar dados iniciais de exemplo"
+        class="ds-sidebar-item flex items-center justify-center gap-3 px-3 w-full cursor-pointer">
+        <!-- Lucide: rotate-ccw -->
+        <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+        </svg>
+        <span class="sidebar-label hidden text-[13px] font-medium truncate">Restaurar Base</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- HEADER (DESIGN.md Section 3.3 & 12.1) -->
+    <header class="h-[68px] bg-white border-b border-[#EEEEF1] px-4 md:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Hamburger Toggle -->
+        <button type="button" onclick="handleHamburger()" aria-label="Alternar menu lateral"
+          class="w-9 h-9 rounded-[4px] flex items-center justify-center text-[#777B83] hover:text-[#202126] hover:bg-[#F8F8FA] cursor-pointer shrink-0">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+
+        <div class="min-w-0">
+          <h1 class="text-[16px] md:text-[18px] font-normal text-[#202126] leading-tight truncate">
+            Dashboard de Clientes
+          </h1>
+          <p class="text-[11px] text-[#777B83] leading-tight truncate hidden sm:block">
+            Integração estrutural com <code class="text-[#F65396] font-medium">clientes.json</code> &amp; <code class="text-[#777B83]">metodos.py</code>
+          </p>
+        </div>
+      </div>
+
+      <!-- Search + Actions + Avatar -->
+      <div class="flex items-center gap-2.5 md:gap-3">
+        <!-- Search Box -->
+        <div class="relative hidden sm:block w-52 lg:w-72">
+          <svg class="w-4 h-4 text-[#A7A9AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="globalSearch" type="text" placeholder="Buscar nome, CPF ou bairro..."
+            oninput="applyFilters()"
+            class="ds-input w-full pl-9 pr-3 text-[13px] placeholder-[#A7A9AF]" />
+        </div>
+
+        <!-- Import clientes.json -->
+        <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" onchange="importClientesJson(event)" />
+        <button type="button" onclick="document.getElementById('jsonFileInput').click()"
+          title="Importar arquivo clientes.json"
+          class="ds-btn-secondary px-3 hidden lg:inline-flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4 text-[#777B83]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>
+          </svg>
+          <span>Importar JSON</span>
+        </button>
+
+        <!-- Export clientes.json -->
+        <button type="button" onclick="exportClientesJson()"
+          title="Exportar clientes.json compatível com metodos.py"
+          class="ds-btn-secondary px-3 hidden md:inline-flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4 text-[#777B83]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+          </svg>
+          <span>Exportar JSON</span>
+        </button>
+
+        <!-- Primary CTA: Novo Cliente -->
+        <button type="button" onclick="openClientModal()"
+          class="ds-btn-primary px-3.5 inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="M12 5v14"/>
+          </svg>
+          <span>Novo Cliente</span>
+        </button>
+
+        <!-- Avatar (32px circular) -->
+        <div class="flex items-center gap-2 pl-2 border-l border-[#EEEEF1]">
+          <div class="w-8 h-8 rounded-full bg-[#F65396]/12 text-[#F65396] border border-[#F65396]/25 flex items-center justify-center text-[12px] font-medium shrink-0" title="Operador do Sistema">
+            AD
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT (DESIGN.md Section 3.4 & 4) -->
+    <main class="flex-1 min-w-0 p-4 md:p-6 max-w-[1440px] w-full mx-auto">
+
+      <!-- Mobile search bar -->
+      <div class="mb-4 sm:hidden">
+        <div class="relative">
+          <svg class="w-4 h-4 text-[#A7A9AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="mobileSearch" type="text" placeholder="Buscar nome, CPF ou bairro..."
+            oninput="document.getElementById('globalSearch').value = this.value; applyFilters();"
+            class="ds-input w-full pl-9 pr-3 text-[13px] placeholder-[#A7A9AF]" />
+        </div>
+      </div>
+
+      <!-- 12-Column Dashboard Grid (gap: 20px desktop, 16px mobile) -->
+      <div class="grid grid-cols-1 md:grid-cols-6 xl:grid-cols-12 gap-4 md:gap-5">
+
+        <!-- ==========================================================
+             ROW 1: 4 KPI CARDS (3 cols each on xl, 3 cols on md, 1 on mobile)
+             ========================================================== -->
+
+        <!-- KPI 1: Total de Clientes -->
+        <section id="sec-overview" class="ds-card p-5 md:col-span-3 xl:col-span-3 min-h-[148px] flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-medium uppercase tracking-wider text-[#777B83]">Total de Clientes</span>
+            <span class="w-7 h-7 rounded-[4px] bg-[#F65396]/10 text-[#F65396] flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              </svg>
+            </span>
+          </div>
+          <div class="my-2 flex items-baseline gap-2.5">
+            <span id="kpiTotal" class="text-[30px] font-light leading-[1.2] text-[#202126] tabular-nums">0</span>
+            <span class="inline-flex items-center gap-1 text-[11px] font-medium px-1.5 py-0.5 rounded-[2px] bg-[#48B98A]/12 text-[#2E8F67]">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              Ativos
+            </span>
+          </div>
+          <p class="text-[12px] text-[#777B83]">CPFs validados por <span class="text-[#202126] font-medium">validar_cpf()</span></p>
+        </section>
+
+        <!-- KPI 2: Aceitam Promoções (with Circular Progress - Section 8.2 & 12.6) -->
+        <section class="ds-card p-5 md:col-span-3 xl:col-span-3 min-h-[148px] flex items-center justify-between gap-3">
+          <div class="flex flex-col justify-between h-full min-w-0">
+            <span class="text-[11px] font-medium uppercase tracking-wider text-[#777B83]">Aceitam Promoções</span>
+            <div class="my-2">
+              <span id="kpiPromoCount" class="text-[30px] font-light leading-[1.2] text-[#202126] tabular-nums">0</span>
+              <span id="kpiPromoSub" class="text-[12px] text-[#777B83] ml-1">de 0</span>
+            </div>
+            <p class="text-[12px] text-[#777B83] truncate">Campanhas &amp; ofertas (s/n)</p>
+          </div>
+          <!-- Circular Progress SVG -->
+          <div class="relative w-[72px] h-[72px] shrink-0 flex items-center justify-center" aria-label="Percentual que aceita promoções">
+            <svg class="w-[72px] h-[72px] -rotate-90" viewBox="0 0 72 72">
+              <circle cx="36" cy="36" r="29" fill="none" stroke="#EEEEF1" stroke-width="6"></circle>
+              <circle id="kpiPromoArc" cx="36" cy="36" r="29" fill="none" stroke="#F65396" stroke-width="6"
+                stroke-linecap="round" stroke-dasharray="182.21" stroke-dashoffset="182.21"
+                style="transition: stroke-dashoffset 400ms ease;"></circle>
+            </svg>
+            <span id="kpiPromoPct" class="absolute text-[13px] font-medium text-[#202126] tabular-nums">0%</span>
+          </div>
+        </section>
+
+        <!-- KPI 3: Bairros Atendidos -->
+        <section class="ds-card p-5 md:col-span-3 xl:col-span-3 min-h-[148px] flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-medium uppercase tracking-wider text-[#777B83]">Bairros Atendidos</span>
+            <span class="w-7 h-7 rounded-[4px] bg-[#188FDB]/10 text-[#188FDB] flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
+          </div>
+          <div class="my-2 flex items-baseline gap-2.5">
+            <span id="kpiBairros" class="text-[30px] font-light leading-[1.2] text-[#202126] tabular-nums">0</span>
+            <span id="kpiTopBairro" class="text-[11px] font-medium px-1.5 py-0.5 rounded-[2px] bg-[#F8F8FA] border border-[#E6E7EB] text-[#777B83] truncate max-w-[130px]">—</span>
+          </div>
+          <p class="text-[12px] text-[#777B83]">Regiões únicas cadastradas</p>
+        </section>
+
+        <!-- KPI 4: Cadastros no Mês + Progress Bar (Section 12.8) -->
+        <section class="ds-card p-5 md:col-span-3 xl:col-span-3 min-h-[148px] flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-medium uppercase tracking-wider text-[#777B83]">Cadastros em Novembro</span>
+            <span class="w-7 h-7 rounded-[4px] bg-[#48B98A]/12 text-[#48B98A] flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+              </svg>
+            </span>
+          </div>
+          <div class="my-1.5 flex items-baseline justify-between">
+            <span id="kpiMesAtual" class="text-[30px] font-light leading-[1.2] text-[#202126] tabular-nums">0</span>
+            <span id="kpiMetaLabel" class="text-[11px] text-[#777B83] tabular-nums">Meta: 15</span>
+          </div>
+          <div>
+            <div class="w-full h-1.5 bg-[#EEEEF1] rounded-[2px] overflow-hidden">
+              <div id="kpiMetaBar" class="h-full bg-[#F65396] rounded-[2px] transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="kpiUltimoCadastro" class="text-[11px] text-[#777B83] mt-1.5 truncate">Último: —</p>
+          </div>
+        </section>
+
+        <!-- ==========================================================
+             ROW 2: ANALYTICS LINE CHART (8 cols) + DONUT CHART (4 cols)
+             ========================================================== -->
+
+        <!-- Analytics Line Chart (DESIGN.md Section 4.2, 11.5, 12.4) -->
+        <section id="sec-analises" class="ds-card p-6 md:col-span-6 xl:col-span-8 flex flex-col justify-between min-h-[300px]">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-[16px] font-medium text-[#202126]">Evolução de Cadastros</h2>
+              <p class="text-[12px] text-[#777B83]">Volume de clientes registrados por data de cadastro</p>
+            </div>
+            <div class="flex items-center gap-4 text-[12px] text-[#777B83]">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F65396]"></span>
+                Total de cadastros
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#188FDB]"></span>
+                Aceitam promoções
+              </span>
+            </div>
+          </div>
+
+          <div class="relative w-full h-[215px]" id="lineChartContainer">
+            <!-- Rendered dynamically via JS -->
+          </div>
+        </section>
+
+        <!-- Donut Chart: Opt-in & Fontes (DESIGN.md Section 12.5) -->
+        <section class="ds-card p-6 md:col-span-6 xl:col-span-4 flex flex-col justify-between min-h-[300px]">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-[16px] font-medium text-[#202126]">Perfil de Promoções</h2>
+              <p class="text-[12px] text-[#777B83]">Distribuição por preferência &amp; fonte</p>
+            </div>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-[2px] bg-[#F65396]/10 text-[#F65396]">Opt-in</span>
+          </div>
+
+          <div class="flex items-center justify-center gap-5 my-2" id="donutChartContainer">
+            <!-- SVG Donut rendered via JS -->
+          </div>
+
+          <!-- Progress breakdown by fonte -->
+          <div class="pt-3 border-t border-[#EEEEF1] space-y-2.5" id="fonteBreakdown">
+            <!-- Rendered via JS -->
+          </div>
+        </section>
+
+        <!-- ==========================================================
+             ROW 3: BAR CHART (5 cols) + ACTIVITY LIST (4 cols) + CALENDAR (3 cols)
+             ========================================================== -->
+
+        <!-- Bar Chart: Clientes por Bairro (DESIGN.md Section 12.7) -->
+        <section class="ds-card p-6 md:col-span-6 xl:col-span-5 flex flex-col justify-between min-h-[285px]">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-[16px] font-medium text-[#202126]">Clientes por Bairro</h2>
+              <p class="text-[12px] text-[#777B83]">Concentração geográfica dos cadastros</p>
+            </div>
+            <span id="bairroCountLabel" class="text-[11px] text-[#777B83] tabular-nums">Top 6</span>
+          </div>
+          <div id="barChartContainer" class="w-full h-[195px]">
+            <!-- Rendered via JS -->
+          </div>
+        </section>
+
+        <!-- Activity List (DESIGN.md Section 12.9) -->
+        <section class="ds-card p-6 md:col-span-3 xl:col-span-4 flex flex-col min-h-[285px]">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-[16px] font-medium text-[#202126]">Atividades Recentes</h2>
+              <p class="text-[12px] text-[#777B83]">Últimas operações e cadastros</p>
+            </div>
+            <span class="text-[11px] text-[#A7A9AF]">Tempo real</span>
+          </div>
+          <ul id="activityList" class="divide-y divide-[#EEEEF1] flex-1 overflow-y-auto max-h-[210px] pr-1">
+            <!-- Rendered via JS -->
+          </ul>
+        </section>
+
+        <!-- Compact Calendar Widget (DESIGN.md Section 12.11) -->
+        <section class="ds-card overflow-hidden md:col-span-3 xl:col-span-3 flex flex-col min-h-[285px]">
+          <div class="bg-[#F65396] text-white px-4 py-3 flex items-center justify-between">
+            <button type="button" onclick="changeCalendarMonth(-1)" aria-label="Mês anterior"
+              class="w-6 h-6 rounded-[2px] hover:bg-white/20 flex items-center justify-center cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <span id="calendarMonthLabel" class="text-[13px] font-medium tracking-wide">Novembro 2026</span>
+            <button type="button" onclick="changeCalendarMonth(1)" aria-label="Próximo mês"
+              class="w-6 h-6 rounded-[2px] hover:bg-white/20 flex items-center justify-center cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+          <!-- Weekday header strip in primary pink -->
+          <div class="bg-[#F65396] text-white grid grid-cols-7 text-center text-[10px] font-medium pb-2 px-3">
+            <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+          </div>
+          <div id="calendarGrid" class="p-3 grid grid-cols-7 gap-1 text-center text-[12px] flex-1 items-center tabular-nums">
+            <!-- Rendered via JS -->
+          </div>
+          <div class="px-3 py-2 border-t border-[#EEEEF1] flex items-center justify-between text-[11px] text-[#777B83]">
+            <span id="calendarFilterStatus">Clique em um dia para filtrar</span>
+            <button type="button" id="clearDateBtn" onclick="clearCalendarFilter()" class="hidden text-[#F65396] font-medium hover:underline cursor-pointer">Limpar</button>
+          </div>
+        </section>
+
+        <!-- ==========================================================
+             ROW 4: CLIENT DATA TABLE (12 cols - listar_clientes, atualizar_cliente, excluir_cliente)
+             ========================================================== -->
+        <section id="sec-clientes" class="ds-card md:col-span-6 xl:col-span-12 overflow-hidden">
+          <!-- Table Toolbar -->
+          <div class="p-5 md:px-6 border-b border-[#EEEEF1] flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h2 class="text-[16px] font-medium text-[#202126]">Base de Clientes</h2>
+                <span id="tableCountBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-[2px] bg-[#F8F8FA] border border-[#E6E7EB] text-[#777B83] tabular-nums">0 registros</span>
+              </div>
+              <p class="text-[12px] text-[#777B83] mt-0.5">Gerenciamento equivalente às funções <code class="text-[#202126]">listar_clientes()</code>, <code class="text-[#202126]">atualizar_cliente()</code> e <code class="text-[#202126]">excluir_cliente()</code></p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Promo Filter Pills -->
+              <div class="inline-flex rounded-[4px] border border-[#E6E7EB] bg-[#F8F8FA] p-0.5 text-[12px]">
+                <button type="button" data-promo="all" onclick="setPromoFilter('all', this)"
+                  class="promo-pill px-2.5 py-1 rounded-[2px] font-medium bg-white text-[#202126] shadow-xs cursor-pointer">Todos</button>
+                <button type="button" data-promo="yes" onclick="setPromoFilter('yes', this)"
+                  class="promo-pill px-2.5 py-1 rounded-[2px] font-normal text-[#777B83] hover:text-[#202126] cursor-pointer">Aceita Promo</button>
+                <button type="button" data-promo="no" onclick="setPromoFilter('no', this)"
+                  class="promo-pill px-2.5 py-1 rounded-[2px] font-normal text-[#777B83] hover:text-[#202126] cursor-pointer">Não Aceita</button>
+              </div>
+
+              <!-- Bairro Select -->
+              <select id="bairroFilter" onchange="applyFilters()" aria-label="Filtrar por bairro"
+                class="ds-input px-2.5 text-[12px] min-h-[34px] text-[#202126] cursor-pointer">
+                <option value="all">Todos os bairros</option>
+              </select>
+
+              <!-- Buscar por CPF Button -->
+              <button type="button" onclick="openCpfModal()"
+                class="ds-btn-secondary px-3 min-h-[34px] inline-flex items-center gap-1.5 text-[12px] cursor-pointer">
+                <svg class="w-3.5 h-3.5 text-[#F65396]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <span>Busca CPF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Responsive Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#F8F8FA] border-b border-[#EEEEF1] text-[11px] font-medium uppercase tracking-wider text-[#777B83]">
+                  <th class="py-3 pl-6 pr-3 w-12">#</th>
+                  <th class="py-3 px-3">Cliente</th>
+                  <th class="py-3 px-3">CPF</th>
+                  <th class="py-3 px-3">Telefone</th>
+                  <th class="py-3 px-3">Bairro</th>
+                  <th class="py-3 px-3">Promoções</th>
+                  <th class="py-3 px-3">Fonte</th>
+                  <th class="py-3 px-3">Cadastrado em</th>
+                  <th class="py-3 pl-3 pr-6 text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="clientsTableBody" class="divide-y divide-[#EEEEF1] text-[13px]">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div id="tableEmptyState" class="hidden py-12 px-6 text-center">
+            <div class="w-10 h-10 rounded-[4px] bg-[#F8F8FA] border border-[#E6E7EB] text-[#A7A9AF] flex items-center justify-center mx-auto mb-3">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <p class="text-[14px] font-medium text-[#202126]">Nenhum cliente encontrado</p>
+            <p class="text-[12px] text-[#777B83] mt-1">Ajuste os filtros aplicados ou cadastre um novo cliente.</p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================================================================
+       MODAL: CADASTRAR / ATUALIZAR CLIENTE (cadastrar_cliente / atualizar_cliente)
+       ================================================================== -->
+  <div id="clientModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/40" role="dialog" aria-modal="true" aria-labelledby="clientModalTitle">
+    <div class="bg-white border border-[#E6E7EB] rounded-[6px] ds-shadow-lg w-full max-w-md overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#EEEEF1] flex items-center justify-between">
+        <div>
+          <h3 id="clientModalTitle" class="text-[16px] font-medium text-[#202126]">Cadastrar Cliente</h3>
+          <p id="clientModalSubtitle" class="text-[12px] text-[#777B83]">Validação automática de CPF via algoritmo de dígitos verificadores</p>
+        </div>
+        <button type="button" onclick="closeClientModal()" aria-label="Fechar modal"
+          class="w-8 h-8 rounded-[4px] text-[#777B83] hover:text-[#202126] hover:bg-[#F8F8FA] flex items-center justify-center cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="clientForm" onsubmit="saveClientForm(event)" class="p-6 space-y-4">
+        <input type="hidden" id="editingCpf" value="" />
+
+        <div>
+          <label for="inputNome" class="block text-[12px] font-medium text-[#202126] mb-1">Nome completo <span class="text-[#E66C78]">*</span></label>
+          <input id="inputNome" type="text" required placeholder="Ex: Maria Clara Oliveira"
+            class="ds-input w-full px-3" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="inputCpf" class="block text-[12px] font-medium text-[#202126] mb-1">CPF <span class="text-[#E66C78]">*</span></label>
+            <input id="inputCpf" type="text" required maxlength="14" placeholder="000.000.000-00"
+              oninput="handleCpfFieldInput(this)"
+              class="ds-input w-full px-3 tabular-nums" />
+            <p id="cpfFieldFeedback" class="text-[11px] mt-1 text-[#777B83]">11 dígitos numéricos</p>
+          </div>
+
+          <div>
+            <label for="inputTelefone" class="block text-[12px] font-medium text-[#202126] mb-1">Telefone <span class="text-[#E66C78]">*</span></label>
+            <input id="inputTelefone" type="text" required maxlength="15" placeholder="(21) 99999-9999"
+              oninput="formatPhoneInput(this)"
+              class="ds-input w-full px-3 tabular-nums" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="inputBairro" class="block text-[12px] font-medium text-[#202126] mb-1">Bairro <span class="text-[#E66C78]">*</span></label>
+            <input id="inputBairro" type="text" required list="bairrosDatalist" placeholder="Ex: Centro"
+              class="ds-input w-full px-3" />
+            <datalist id="bairrosDatalist"></datalist>
+          </div>
+
+          <div>
+            <label for="inputFonte" class="block text-[12px] font-medium text-[#202126] mb-1">Fonte</label>
+            <select id="inputFonte" class="ds-input w-full px-3 cursor-pointer">
+              <option value="sistema">sistema</option>
+              <option value="web">web</option>
+              <option value="indicacao">indicacao</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-[4px] bg-[#F8F8FA] border border-[#EEEEF1] flex items-center justify-between gap-3">
+          <div>
+            <label for="inputPromocoes" class="text-[13px] font-medium text-[#202126] cursor-pointer">Quer receber promoções?</label>
+            <p class="text-[11px] text-[#777B83]">Equivale ao campo booleano <code class="text-[#202126]">aceita_promocoes</code></p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input id="inputPromocoes" type="checkbox" checked class="sr-only peer" />
+            <div class="w-10 h-5 bg-[#E6E7EB] rounded-full peer peer-checked:bg-[#F65396] transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+          </label>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-[#EEEEF1]">
+          <button type="button" onclick="closeClientModal()" class="ds-btn-secondary px-4 cursor-pointer">Cancelar</button>
+          <button type="submit" id="clientSubmitBtn" class="ds-btn-primary px-4 cursor-pointer">Salvar Cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================================================================
+       MODAL: VALIDADOR E BUSCA POR CPF (busca_cpf + validar_cpf)
+       ================================================================== -->
+  <div id="cpfModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/40" role="dialog" aria-modal="true" aria-labelledby="cpfModalTitle">
+    <div class="bg-white border border-[#E6E7EB] rounded-[6px] ds-shadow-lg w-full max-w-md overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#EEEEF1] flex items-center justify-between">
+        <div>
+          <h3 id="cpfModalTitle" class="text-[16px] font-medium text-[#202126]">Validador &amp; Busca por CPF</h3>
+          <p class="text-[12px] text-[#777B83]">Executa <code class="text-[#F65396]">validar_cpf()</code> e <code class="text-[#F65396]">busca_cpf()</code></p>
+        </div>
+        <button type="button" onclick="closeCpfModal()" aria-label="Fechar validador"
+          class="w-8 h-8 rounded-[4px] text-[#777B83] hover:text-[#202126] hover:bg-[#F8F8FA] flex items-center justify-center cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div>
+          <label for="cpfLookupInput" class="block text-[12px] font-medium text-[#202126] mb-1">Informe o CPF para validar e consultar</label>
+          <div class="flex gap-2">
+            <input id="cpfLookupInput" type="text" maxlength="14" placeholder="824.256.667-45"
+              oninput="formatCpfMaskInput(this); runCpfLookup();"
+              class="ds-input flex-1 px-3 tabular-nums" />
+            <button type="button" onclick="generateValidSampleCpf()"
+              title="Gerar um CPF válido para teste"
+              class="ds-btn-secondary px-3 text-[12px] cursor-pointer shrink-0">Gerar teste</button>
+          </div>
+        </div>
+
+        <div id="cpfLookupResult" class="p-4 rounded-[4px] bg-[#F8F8FA] border border-[#E6E7EB] text-[13px]">
+          <p class="text-[#777B83] text-[12px]">Digite 11 dígitos para validar os dígitos verificadores e verificar se o cliente já existe em <code>clientes.json</code>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================================
+       MODAL: CONFIRMAR EXCLUSÃO (excluir_cliente)
+       ================================================================== -->
+  <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/40" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="bg-white border border-[#E6E7EB] rounded-[6px] ds-shadow-lg w-full max-w-sm overflow-hidden">
+      <div class="p-6">
+        <div class="w-10 h-10 rounded-[4px] bg-[#E66C78]/12 text-[#E66C78] flex items-center justify-center mb-3">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+          </svg>
+        </div>
+        <h3 id="deleteModalTitle" class="text-[16px] font-medium text-[#202126]">Excluir Cliente</h3>
+        <p id="deleteModalMessage" class="text-[13px] text-[#777B83] mt-1.5">Deseja remover este registro permanentemente?</p>
+        <div class="mt-5 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeDeleteModal()" class="ds-btn-secondary px-4 cursor-pointer">Cancelar</button>
+          <button type="button" onclick="confirmDeleteClient()" class="min-h-[38px] px-4 rounded-[4px] bg-[#E66C78] hover:bg-[#D55562] text-white text-[13px] font-medium cursor-pointer">Excluir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================================================================
+       APPLICATION SCRIPT (metodos.py + validarCPF.py + Analytics)
+       ================================================================== -->
+  <script>
+    const STORAGE_KEY = 'clientes_dashboard_json_v1';
+    const ACTIVITY_KEY = 'clientes_dashboard_activity_v1';
+
+    // Dados iniciais com CPFs validados por validarCPF.py
+    const INITIAL_CLIENTS = [
+      {
+        nome: 'Ana Beatriz Souza',
+        telefone: '(21) 99812-4401',
+        bairro: 'Copacabana',
+        cpf: '10433218100',
+        fonte: 'sistema',
+        aceita_promocoes: true,
+        cadastrado_em: '04/11/2026 09:15:20'
+      },
+      {
+        nome: 'Lucas Henrique Almeida',
+        telefone: '(21) 98745-1290',
+        bairro: 'Botafogo',
+        cpf: '96001338914',
+        fonte: 'sistema',
+        aceita_promocoes: true,
+        cadastrado_em: '07/11/2026 14:22:10'
+      },
+      {
+        nome: 'Mariana Costa Ferreira',
+        telefone: '(21) 99103-7782',
+        bairro: 'Tijuca',
+        cpf: '08386379499',
+        fonte: 'web',
+        aceita_promocoes: false,
+        cadastrado_em: '10/11/2026 11:05:44'
+      },
+      {
+        nome: 'Rafael Mendes Rocha',
+        telefone: '(21) 97654-3318',
+        bairro: 'Copacabana',
+        cpf: '02654235114',
+        fonte: 'sistema',
+        aceita_promocoes: true,
+        cadastrado_em: '12/11/2026 16:40:09'
+      },
+      {
+        nome: 'Camila Duarte Lima',
+        telefone: '(21) 99421-8854',
+        bairro: 'Barra da Tijuca',
+        cpf: '16155940789',
+        fonte: 'indicacao',
+        aceita_promocoes: true,
+        cadastrado_em: '15/11/2026 10:18:33'
+      },
+      {
+        nome: 'Bruno Carvalho Santos',
+        telefone: '(21) 98234-5501',
+        bairro: 'Centro',
+        cpf: '81618495950',
+        fonte: 'sistema',
+        aceita_promocoes: false,
+        cadastrado_em: '18/11/2026 17:50:12'
+      },
+      {
+        nome: 'Juliana Ribeiro Martins',
+        telefone: '(21) 99601-2247',
+        bairro: 'Botafogo',
+        cpf: '31034131656',
+        fonte: 'web',
+        aceita_promocoes: true,
+        cadastrado_em: '20/11/2026 13:12:05'
+      },
+      {
+        nome: 'Pedro Augusto Nogueira',
+        telefone: '(21) 98512-9034',
+        bairro: 'Ipanema',
+        cpf: '47525534144',
+        fonte: 'sistema',
+        aceita_promocoes: true,
+        cadastrado_em: '22/11/2026 15:27:49'
+      },
+      {
+        nome: 'Fernanda Gomes Teixeira',
+        telefone: '(21) 99345-6120',
+        bairro: 'Tijuca',
+        cpf: '92832764851',
+        fonte: 'indicacao',
+        aceita_promocoes: true,
+        cadastrado_em: '24/11/2026 10:04:18'
+      },
+      {
+        nome: 'Thiago Moreira Barbosa',
+        telefone: '(21) 97998-4411',
+        bairro: 'Flamengo',
+        cpf: '35030564160',
+        fonte: 'sistema',
+        aceita_promocoes: false,
+        cadastrado_em: '25/11/2026 18:45:02'
+      }
+    ];
+
+    // Estado da aplicação
+    let clientes = [];
+    let activities = [];
+    let promoFilter = 'all';
+    let selectedDateFilter = null; // 'DD/MM/YYYY'
+    let calendarMonth = 10; // 0-indexed (10 = Novembro)
+    let calendarYear = 2026;
+    let pendingDeleteCpf = null;
+    let isSidebarExpanded = false;
+
+    /* ================================================================
+       VALIDAÇÃO E FORMATAÇÃO (espelho de validarCPF.py & metodos.py)
+       ================================================================ */
+    function validar_cpf(cpf) {
+      const numeros = String(cpf || '').replace(/\D/g, '');
+      if (numeros.length !== 11) return null;
+      if (/^(\d)\1{10}$/.test(numeros)) return null;
+
+      for (const posicao of [9, 10]) {
+        let soma = 0;
+        for (let i = 0; i < posicao; i++) {
+          soma += parseInt(numeros[i], 10) * (posicao + 1 - i);
+        }
+        const digito = ((soma * 10) % 11) % 10;
+        if (digito !== parseInt(numeros[posicao], 10)) return null;
+      }
+      return numeros;
+    }
+
+    function formatCpfDisplay(cpf) {
+      const n = String(cpf || '').replace(/\D/g, '');
+      if (n.length !== 11) return cpf;
+      return n.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+    }
+
+    function formatCpfMaskInput(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 11);
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+      input.value = v;
+    }
+
+    function formatPhoneInput(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 10) {
+        v = v.replace(/^(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+      } else if (v.length > 6) {
+        v = v.replace(/^(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+      } else if (v.length > 2) {
+        v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+      }
+      input.value = v;
+    }
+
+    function nowFormatted() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function extractDatePart(cadastradoEm) {
+      return String(cadastradoEm || '').split(' ')[0] || '';
+    }
+
+    /* ================================================================
+       PERSISTÊNCIA (espelho de carregar_clientes / gravar_cliente)
+       ================================================================ */
+    function carregar_clientes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {
+        console.error('Erro ao ler localStorage:', e);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_CLIENTS));
+      return JSON.parse(JSON.stringify(INITIAL_CLIENTS));
+    }
+
+    function salvar_clientes(lista) {
+      clientes = lista;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(clientes));
+    }
+
+    function loadActivities() {
+      try {
+        const raw = localStorage.getItem(ACTIVITY_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const initialActs = INITIAL_CLIENTS.slice(-5).reverse().map((c) => ({
+        type: 'create',
+        title: `${c.nome} cadastrado(a)`,
+        detail: `${c.bairro} • ${c.aceita_promocoes ? 'Aceita promoções' : 'Sem promoções'}`,
+        time: c.cadastrado_em
+      }));
+      localStorage.setItem(ACTIVITY_KEY, JSON.stringify(initialActs));
+      return initialActs;
+    }
+
+    function pushActivity(type, title, detail) {
+      activities.unshift({ type, title, detail, time: nowFormatted() });
+      activities = activities.slice(0, 15);
+      localStorage.setItem(ACTIVITY_KEY, JSON.stringify(activities));
+    }
+
+    function busca_cpf(cpf) {
+      const validado = validar_cpf(cpf);
+      if (!validado) return { valid: false, cliente: null };
+      const found = clientes.find((c) => validar_cpf(c.cpf) === validado) || null;
+      return { valid: true, cpfLimpo: validado, cliente: found };
+    }
+
+    /* ================================================================
+       RENDERIZAÇÃO GERAL
+       ================================================================ */
+    function renderAll() {
+      renderKPIs();
+      renderLineChart();
+      renderDonutChart();
+      renderBarChart();
+      renderActivities();
+      renderCalendar();
+      populateBairroFilter();
+      applyFilters();
+    }
+
+    function renderKPIs() {
+      const total = clientes.length;
+      const promoCount = clientes.filter((c) => Boolean(c.aceita_promocoes)).length;
+      const promoPct = total > 0 ? Math.round((promoCount / total) * 100) : 0;
+
+      // KPI 1
+      document.getElementById('kpiTotal').textContent = total;
+
+      // KPI 2 (Circular Progress)
+      document.getElementById('kpiPromoCount').textContent = promoCount;
+      document.getElementById('kpiPromoSub').textContent = `de ${total}`;
+      document.getElementById('kpiPromoPct').textContent = `${promoPct}%`;
+      const circumference = 2 * Math.PI * 29; // ~182.21
+      const offset = circumference - (promoPct / 100) * circumference;
+      document.getElementById('kpiPromoArc').style.strokeDashoffset = offset.toFixed(2);
+
+      // KPI 3 (Bairros)
+      const bairroCounts = {};
+      clientes.forEach((c) => {
+        const b = (c.bairro || 'Não informado').trim();
+        bairroCounts[b] = (bairroCounts[b] || 0) + 1;
+      });
+      const bairrosOrdenados = Object.entries(bairroCounts).sort((a, b) => b[1] - a[1]);
+      document.getElementById('kpiBairros').textContent = bairrosOrdenados.length;
+      document.getElementById('kpiTopBairro').textContent = bairrosOrdenados.length
+        ? `Top: ${bairrosOrdenados[0][0]} (${bairrosOrdenados[0][1]})`
+        : '—';
+
+      // KPI 4 (Cadastros em 11/2026 ou mês atual do calendário)
+      const mesAlvo = `${String(calendarMonth + 1).padStart(2, '0')}/${calendarYear}`;
+      const doMes = clientes.filter((c) => extractDatePart(c.cadastrado_em).endsWith(mesAlvo));
+      const meta = 15;
+      const pctMeta = Math.min(100, Math.round((doMes.length / meta) * 100));
+      document.getElementById('kpiMesAtual').textContent = doMes.length;
+      document.getElementById('kpiMetaBar').style.width = `${pctMeta}%`;
+      const ultimo = clientes[clientes.length - 1];
+      document.getElementById('kpiUltimoCadastro').textContent = ultimo
+        ? `Último: ${ultimo.nome.split(' ')[0]} (${extractDatePart(ultimo.cadastrado_em)})`
+        : 'Último: —';
+    }
+
+    function renderLineChart() {
+      const container = document.getElementById('lineChartContainer');
+      const byDate = {};
+
+      clientes.forEach((c) => {
+        const d = extractDatePart(c.cadastrado_em);
+        if (!d) return;
+        if (!byDate[d]) byDate[d] = { total: 0, promo: 0 };
+        byDate[d].total += 1;
+        if (c.aceita_promocoes) byDate[d].promo += 1;
+      });
+
+      const dates = Object.keys(byDate).sort((a, b) => {
+        const [da, ma, ya] = a.split('/').map(Number);
+        const [db, mb, yb] = b.split('/').map(Number);
+        return new Date(ya, ma - 1, da) - new Date(yb, mb - 1, db);
+      });
+
+      if (dates.length === 0) {
+        container.innerHTML = `<div class="h-full flex items-center justify-center text-[12px] text-[#777B83]">Sem dados de período para exibir.</div>`;
+        return;
+      }
+
+      // Acumulado ou diário: mostramos contagem diária acumulada para leitura analítica clara
+      let accTotal = 0;
+      let accPromo = 0;
+      const points = dates.map((d) => {
+        accTotal += byDate[d].total;
+        accPromo += byDate[d].promo;
+        return {
+          label: d.slice(0, 5),
+          fullDate: d,
+          daily: byDate[d].total,
+          total: accTotal,
+          promo: accPromo
+        };
+      });
+
+      const W = 680;
+      const H = 210;
+      const padL = 36;
+      const padR = 16;
+      const padT = 16;
+      const padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxVal = Math.max(4, ...points.map((p) => p.total));
+      const yStep = Math.ceil(maxVal / 4);
+      const yMax = yStep * 4;
+
+      const xFor = (i) => points.length === 1 ? padL + plotW / 2 : padL + (i / (points.length - 1)) * plotW;
+      const yFor = (val) => padT + plotH - (val / yMax) * plotH;
+
+      // Smooth curve helper (Catmull-Rom / cubic bezier)
+      function buildPath(coords) {
+        if (coords.length === 1) return `M ${coords[0].x} ${coords[0].y}`;
+        let d = `M ${coords[0].x.toFixed(1)} ${coords[0].y.toFixed(1)}`;
+        for (let i = 0; i < coords.length - 1; i++) {
+          const p0 = coords[i];
+          const p1 = coords[i + 1];
+          const cx = (p0.x + p1.x) / 2;
+          d += ` C ${cx.toFixed(1)} ${p0.y.toFixed(1)}, ${cx.toFixed(1)} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+        }
+        return d;
+      }
+
+      const totalCoords = points.map((p, i) => ({ x: xFor(i), y: yFor(p.total), data: p }));
+      const promoCoords = points.map((p, i) => ({ x: xFor(i), y: yFor(p.promo), data: p }));
+
+      const totalPath = buildPath(totalCoords);
+      const promoPath = buildPath(promoCoords);
+      const areaPath = totalCoords.length > 1
+        ? `${totalPath} L ${totalCoords[totalCoords.length - 1].x.toFixed(1)} ${padT + plotH} L ${totalCoords[0].x.toFixed(1)} ${padT + plotH} Z`
+        : '';
+
+      let gridHtml = '';
+      for (let step = 0; step <= 4; step++) {
+        const val = step * yStep;
+        const y = yFor(val);
+        gridHtml += `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#EEEEF1" stroke-width="1" />
+          <text x="${padL - 8}" y="${y + 3}" text-anchor="end" fill="#A7A9AF" font-size="10">${val}</text>
+        `;
+      }
+
+      const xLabelsHtml = points.map((p, i) => {
+        if (points.length > 8 && i % 2 !== 0 && i !== points.length - 1) return '';
+        return `<text x="${xFor(i)}" y="${H - 6}" text-anchor="middle" fill="#777B83" font-size="10">${p.label}</text>`;
+      }).join('');
+
+      const dotsHtml = totalCoords.map((c, idx) => `
+        <g class="group cursor-pointer">
+          <circle cx="${c.x}" cy="${c.y}" r="4" fill="#FFFFFF" stroke="#F65396" stroke-width="2">
+            <title>${c.data.fullDate}: ${c.data.total} clientes acumulados (+${c.data.daily} no dia) | ${c.data.promo} aceitam promoções</title>
+          </circle>
+          <circle cx="${promoCoords[idx].x}" cy="${promoCoords[idx].y}" r="3.5" fill="#FFFFFF" stroke="#188FDB" stroke-width="1.75">
+            <title>${c.data.fullDate}: ${c.data.promo} aceitam promoções</title>
+          </circle>
+        </g>
+      `).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-full overflow-visible" role="img" aria-label="Gráfico de linha da evolução de cadastros">
+          ${gridHtml}
+          ${areaPath ? `<path d="${areaPath}" fill="rgba(246, 83, 150, 0.10)" />` : ''}
+          <path d="${promoPath}" fill="none" stroke="#188FDB" stroke-width="2" stroke-linecap="round" />
+          <path d="${totalPath}" fill="none" stroke="#F65396" stroke-width="2.25" stroke-linecap="round" />
+          ${dotsHtml}
+          ${xLabelsHtml}
+        </svg>
+      `;
+    }
+
+    function renderDonutChart() {
+      const total = clientes.length;
+      const sim = clientes.filter((c) => c.aceita_promocoes).length;
+      const nao = total - sim;
+      const simPct = total > 0 ? Math.round((sim / total) * 100) : 0;
+      const naoPct = total > 0 ? 100 - simPct : 0;
+
+      const r = 42;
+      const circ = 2 * Math.PI * r; // ~263.89
+      const simDash = total > 0 ? (sim / total) * circ : 0;
+      const naoDash = total > 0 ? (nao / total) * circ : 0;
+
+      document.getElementById('donutChartContainer').innerHTML = `
+        <div class="relative w-[112px] h-[112px] shrink-0 flex items-center justify-center">
+          <svg class="w-[112px] h-[112px] -rotate-90" viewBox="0 0 112 112" role="img" aria-label="Gráfico donut de aceitação de promoções">
+            <circle cx="56" cy="56" r="${r}" fill="none" stroke="#EEEEF1" stroke-width="14"></circle>
+            <circle cx="56" cy="56" r="${r}" fill="none" stroke="#188FDB" stroke-width="14"
+              stroke-dasharray="${naoDash.toFixed(2)} ${circ.toFixed(2)}"
+              stroke-dashoffset="${(-simDash).toFixed(2)}"></circle>
+            <circle cx="56" cy="56" r="${r}" fill="none" stroke="#F65396" stroke-width="14"
+              stroke-dasharray="${simDash.toFixed(2)} ${circ.toFixed(2)}"
+              stroke-dashoffset="0"></circle>
+          </svg>
+          <div class="absolute text-center">
+            <div class="text-[20px] font-light text-[#202126] leading-none tabular-nums">${simPct}%</div>
+            <div class="text-[10px] text-[#777B83] mt-0.5">Aceitam</div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 text-[12px] flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-[#202126]">
+              <span class="w-2.5 h-2.5 rounded-[2px] bg-[#F65396] shrink-0"></span>
+              Aceita
+            </span>
+            <span class="font-medium text-[#202126] tabular-nums">${sim} (${simPct}%)</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-[#202126]">
+              <span class="w-2.5 h-2.5 rounded-[2px] bg-[#188FDB] shrink-0"></span>
+              Não aceita
+            </span>
+            <span class="font-medium text-[#202126] tabular-nums">${nao} (${naoPct}%)</span>
+          </div>
+        </div>
+      `;
+
+      // Origem / Fonte breakdown
+      const fontes = {};
+      clientes.forEach((c) => {
+        const f = c.fonte || 'sistema';
+        fontes[f] = (fontes[f] || 0) + 1;
+      });
+      const colorMap = {
+        sistema: '#F65396',
+        web: '#48B98A',
+        indicacao: '#9874D8'
+      };
+      const entries = Object.entries(fontes).sort((a, b) => b[1] - a[1]);
+      document.getElementById('fonteBreakdown').innerHTML = entries.map(([nome, qtd]) => {
+        const pct = total > 0 ? Math.round((qtd / total) * 100) : 0;
+        const barColor = colorMap[nome] || '#4A8FE7';
+        return `
+          <div>
+            <div class="flex items-center justify-between text-[11px] mb-1">
+              <span class="text-[#777B83] capitalize">Fonte: <strong class="font-medium text-[#202126]">${escapeHtml(nome)}</strong></span>
+              <span class="text-[#202126] tabular-nums">${qtd} (${pct}%)</span>
+            </div>
+            <div class="w-full h-1.5 bg-[#EEEEF1] rounded-[2px] overflow-hidden">
+              <div class="h-full rounded-[2px]" style="width:${pct}%; background-color:${barColor};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBarChart() {
+      const container = document.getElementById('barChartContainer');
+      const counts = {};
+      clientes.forEach((c) => {
+        const b = (c.bairro || 'Outro').trim();
+        counts[b] = (counts[b] || 0) + 1;
+      });
+
+      const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      document.getElementById('bairroCountLabel').textContent = `${Object.keys(counts).length} bairros`;
+
+      if (top.length === 0) {
+        container.innerHTML = `<div class="h-full flex items-center justify-center text-[12px] text-[#777B83]">Nenhum bairro cadastrado.</div>`;
+        return;
+      }
+
+      const maxVal = Math.max(2, ...top.map(([, v]) => v));
+      const W = 440;
+      const H = 190;
+      const padL = 26;
+      const padR = 10;
+      const padT = 16;
+      const padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const slotW = plotW / top.length;
+      const barW = Math.min(34, slotW * 0.56);
+
+      let grid = '';
+      for (let i = 0; i <= 2; i++) {
+        const val = Math.round((maxVal / 2) * i);
+        const y = padT + plotH - (val / maxVal) * plotH;
+        grid += `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#EEEEF1" stroke-width="1" />
+          <text x="${padL - 6}" y="${y + 3}" text-anchor="end" fill="#A7A9AF" font-size="10">${val}</text>
+        `;
+      }
+
+      const bars = top.map(([name, val], idx) => {
+        const h = (val / maxVal) * plotH;
+        const x = padL + idx * slotW + (slotW - barW) / 2;
+        const y = padT + plotH - h;
+        const shortName = name.length > 10 ? name.slice(0, 9) + '…' : name;
+        const fill = idx === 0 ? '#F65396' : '#FF79AD';
+        return `
+          <g class="cursor-pointer">
+            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${fill}">
+              <title>${name}: ${val} cliente(s)</title>
+            </rect>
+            <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" fill="#202126" font-size="10" font-weight="500">${val}</text>
+            <text x="${(x + barW / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#777B83" font-size="10">${escapeHtml(shortName)}</text>
+          </g>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-full" role="img" aria-label="Gráfico de barras de clientes por bairro">
+          ${grid}
+          ${bars}
+        </svg>
+      `;
+    }
+
+    function renderActivities() {
+      const list = document.getElementById('activityList');
+      if (activities.length === 0) {
+        list.innerHTML = `<li class="py-8 text-center text-[12px] text-[#777B83]">Nenhuma atividade registrada.</li>`;
+        return;
+      }
+
+      const badgeMap = {
+        create: { bg: 'bg-[#48B98A]/12 text-[#2E8F67]', symbol: '+' },
+        update: { bg: 'bg-[#4A8FE7]/12 text-[#2C6EC7]', symbol: '↻' },
+        delete: { bg: 'bg-[#E66C78]/12 text-[#C44552]', symbol: '×' },
+        import: { bg: 'bg-[#F65396]/12 text-[#D9367B]', symbol: '↑' }
+      };
+
+      list.innerHTML = activities.slice(0, 6).map((act) => {
+        const st = badgeMap[act.type] || badgeMap.create;
+        return `
+          <li class="py-2.5 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full ${st.bg} flex items-center justify-center text-[12px] font-medium shrink-0 mt-0.5">${st.symbol}</span>
+            <div class="min-w-0 flex-1">
+              <p class="text-[13px] text-[#202126] font-normal truncate">${escapeHtml(act.title)}</p>
+              <p class="text-[11px] text-[#777B83] truncate">${escapeHtml(act.detail)}</p>
+            </div>
+            <span class="text-[10px] text-[#A7A9AF] shrink-0 tabular-nums mt-0.5">${escapeHtml(act.time.slice(0, 16))}</span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    /* ================================================================
+       CALENDAR WIDGET (DESIGN.md Section 12.11)
+       ================================================================ */
+    const MONTH_NAMES = [
+      'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+      'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+    ];
+
+    function changeCalendarMonth(delta) {
+      calendarMonth += delta;
+      if (calendarMonth < 0) {
+        calendarMonth = 11;
+        calendarYear -= 1;
+      } else if (calendarMonth > 11) {
+        calendarMonth = 0;
+        calendarYear += 1;
+      }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      document.getElementById('calendarMonthLabel').textContent = `${MONTH_NAMES[calendarMonth]} ${calendarYear}`;
+
+      const firstDay = new Date(calendarYear, calendarMonth, 1).getDay();
+      const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+
+      const regDates = new Set(clientes.map((c) => extractDatePart(c.cadastrado_em)));
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) {
+        html += `<span class="h-7"></span>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dd = String(day).padStart(2, '0');
+        const mm = String(calendarMonth + 1).padStart(2, '0');
+        const fullDate = `${dd}/${mm}/${calendarYear}`;
+        const hasEvent = regDates.has(fullDate);
+        const isSelected = selectedDateFilter === fullDate;
+
+        const cls = isSelected
+          ? 'bg-[#111F29] text-white font-medium'
+          : hasEvent
+            ? 'bg-[#F65396]/12 text-[#D9367B] font-medium hover:bg-[#F65396]/20'
+            : 'text-[#202126] hover:bg-[#F8F8FA]';
+
+        html += `
+          <button type="button" onclick="toggleDateFilter('${fullDate}')"
+            class="h-7 w-7 mx-auto rounded-[4px] flex flex-col items-center justify-center relative cursor-pointer ${cls}">
+            <span>${day}</span>
+            ${hasEvent && !isSelected ? '<span class="w-1 h-1 rounded-full bg-[#F65396] absolute bottom-0.5"></span>' : ''}
+          </button>
+        `;
+      }
+
+      document.getElementById('calendarGrid').innerHTML = html;
+
+      const statusEl = document.getElementById('calendarFilterStatus');
+      const clearBtn = document.getElementById('clearDateBtn');
+      if (selectedDateFilter) {
+        statusEl.textContent = `Filtrando: ${selectedDateFilter}`;
+        clearBtn.classList.remove('hidden');
+      } else {
+        statusEl.textContent = 'Dias destacados têm cadastros';
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    function toggleDateFilter(dateStr) {
+      selectedDateFilter = selectedDateFilter === dateStr ? null : dateStr;
+      renderCalendar();
+      applyFilters();
+    }
+
+    function clearCalendarFilter() {
+      selectedDateFilter = null;
+      renderCalendar();
+      applyFilters();
+    }
+
+    /* ================================================================
+       FILTROS & TABELA (listar_clientes)
+       ================================================================ */
+    function populateBairroFilter() {
+      const select = document.getElementById('bairroFilter');
+      const current = select.value;
+      const bairros = [...new Set(clientes.map((c) => c.bairro).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+      select.innerHTML = `<option value="all">Todos os bairros</option>` +
+        bairros.map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+      if (bairros.includes(current)) select.value = current;
+
+      const datalist = document.getElementById('bairrosDatalist');
+      datalist.innerHTML = bairros.map((b) => `<option value="${escapeHtml(b)}"></option>`).join('');
+    }
+
+    function setPromoFilter(val, btn) {
+      promoFilter = val;
+      document.querySelectorAll('.promo-pill').forEach((el) => {
+        el.className = 'promo-pill px-2.5 py-1 rounded-[2px] font-normal text-[#777B83] hover:text-[#202126] cursor-pointer';
+      });
+      btn.className = 'promo-pill px-2.5 py-1 rounded-[2px] font-medium bg-white text-[#202126] shadow-xs cursor-pointer';
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const term = (document.getElementById('globalSearch').value || '').trim().toLowerCase();
+      const termDigits = term.replace(/\D/g, '');
+      const bairroVal = document.getElementById('bairroFilter').value;
+
+      const filtered = clientes.filter((c) => {
+        if (promoFilter === 'yes' && !c.aceita_promocoes) return false;
+        if (promoFilter === 'no' && c.aceita_promocoes) return false;
+        if (bairroVal !== 'all' && c.bairro !== bairroVal) return false;
+        if (selectedDateFilter && extractDatePart(c.cadastrado_em) !== selectedDateFilter) return false;
+
+        if (term) {
+          const matchText =
+            (c.nome || '').toLowerCase().includes(term) ||
+            (c.bairro || '').toLowerCase().includes(term) ||
+            (c.telefone || '').toLowerCase().includes(term) ||
+            (c.fonte || '').toLowerCase().includes(term);
+          const matchCpf = termDigits && (c.cpf || '').includes(termDigits);
+          if (!matchText && !matchCpf) return false;
+        }
+        return true;
+      });
+
+      renderTable(filtered);
+    }
+
+    function renderTable(list) {
+      const tbody = document.getElementById('clientsTableBody');
+      const empty = document.getElementById('tableEmptyState');
+      document.getElementById('tableCountBadge').textContent = `${list.length} registro${list.length === 1 ? '' : 's'}`;
+
+      if (list.length === 0) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      tbody.innerHTML = list.map((c, idx) => {
+        const initials = (c.nome || 'CL').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+        const promoBadge = c.aceita_promocoes
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] text-[11px] font-medium bg-[#48B98A]/12 text-[#2E8F67]">
+               <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+               Sim
+             </span>`
+          : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] text-[11px] font-medium bg-[#F8F8FA] border border-[#E6E7EB] text-[#777B83]">
+               Não
+             </span>`;
+
+        return `
+          <tr class="hover:bg-[#F8F8FA] transition-colors">
+            <td class="py-3 pl-6 pr-3 text-[12px] text-[#A7A9AF] tabular-nums">${idx + 1}</td>
+            <td class="py-3 px-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-full bg-[#F65396]/12 text-[#F65396] flex items-center justify-center text-[11px] font-medium shrink-0">${escapeHtml(initials)}</div>
+                <span class="font-medium text-[#202126]">${escapeHtml(c.nome)}</span>
+              </div>
+            </td>
+            <td class="py-3 px-3 text-[#202126] tabular-nums font-normal">${formatCpfDisplay(c.cpf)}</td>
+            <td class="py-3 px-3 text-[#777B83] tabular-nums">${escapeHtml(c.telefone)}</td>
+            <td class="py-3 px-3 text-[#202126]">${escapeHtml(c.bairro)}</td>
+            <td class="py-3 px-3">${promoBadge}</td>
+            <td class="py-3 px-3">
+              <span class="px-2 py-0.5 rounded-[2px] text-[11px] bg-[#F8F8FA] border border-[#E6E7EB] text-[#777B83]">${escapeHtml(c.fonte || 'sistema')}</span>
+            </td>
+            <td class="py-3 px-3 text-[12px] text-[#777B83] tabular-nums">${escapeHtml(c.cadastrado_em)}</td>
+            <td class="py-3 pl-3 pr-6 text-right">
+              <div class="inline-flex items-center justify-end gap-1">
+                <button type="button" onclick="openClientModal('${c.cpf}')" title="Editar cliente"
+                  class="p-1.5 rounded-[4px] text-[#777B83] hover:text-[#F65396] hover:bg-[#F65396]/10 cursor-pointer">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                  </svg>
+                </button>
+                <button type="button" onclick="openDeleteModal('${c.cpf}')" title="Excluir cliente"
+                  class="p-1.5 rounded-[4px] text-[#777B83] hover:text-[#E66C78] hover:bg-[#E66C78]/10 cursor-pointer">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /* ================================================================
+       MODAL CRUD: CADASTRAR & ATUALIZAR CLIENTE
+       ================================================================ */
+    function openClientModal(cpfToEdit = null) {
+      const modal = document.getElementById('clientModal');
+      const form = document.getElementById('clientForm');
+      form.reset();
+
+      const cpfInput = document.getElementById('inputCpf');
+      const editingInput = document.getElementById('editingCpf');
+      const feedback = document.getElementById('cpfFieldFeedback');
+
+      if (cpfToEdit) {
+        const cliente = clientes.find((c) => c.cpf === cpfToEdit);
+        if (!cliente) return;
+        document.getElementById('clientModalTitle').textContent = 'Atualizar Cliente';
+        document.getElementById('clientModalSubtitle').textContent = 'Equivale à função atualizar_cliente() do metodos.py';
+        document.getElementById('clientSubmitBtn').textContent = 'Salvar Alterações';
+
+        editingInput.value = cliente.cpf;
+        document.getElementById('inputNome').value = cliente.nome;
+        cpfInput.value = formatCpfDisplay(cliente.cpf);
+        cpfInput.disabled = true;
+        cpfInput.classList.add('bg-[#F8F8FA]', 'text-[#777B83]');
+        feedback.textContent = 'CPF vinculado ao cadastro (chave de busca)';
+        feedback.className = 'text-[11px] mt-1 text-[#777B83]';
+
+        document.getElementById('inputTelefone').value = cliente.telefone;
+        document.getElementById('inputBairro').value = cliente.bairro;
+        document.getElementById('inputFonte').value = cliente.fonte || 'sistema';
+        document.getElementById('inputPromocoes').checked = Boolean(cliente.aceita_promocoes);
+      } else {
+        document.getElementById('clientModalTitle').textContent = 'Cadastrar Cliente';
+        document.getElementById('clientModalSubtitle').textContent = 'Equivale à função cadastrar_cliente() do metodos.py';
+        document.getElementById('clientSubmitBtn').textContent = 'Cadastrar Cliente';
+
+        editingInput.value = '';
+        cpfInput.disabled = false;
+        cpfInput.classList.remove('bg-[#F8F8FA]', 'text-[#777B83]');
+        feedback.textContent = '11 dígitos numéricos';
+        feedback.className = 'text-[11px] mt-1 text-[#777B83]';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('inputNome').focus();
+    }
+
+    function closeClientModal() {
+      const modal = document.getElementById('clientModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleCpfFieldInput(input) {
+      formatCpfMaskInput(input);
+      const feedback = document.getElementById('cpfFieldFeedback');
+      const digits = input.value.replace(/\D/g, '');
+      if (digits.length < 11) {
+        feedback.textContent = `${digits.length}/11 dígitos`;
+        feedback.className = 'text-[11px] mt-1 text-[#777B83]';
+        return;
+      }
+      const valid = validar_cpf(digits);
+      if (!valid) {
+        feedback.textContent = 'CPF inválido pelos dígitos verificadores';
+        feedback.className = 'text-[11px] mt-1 text-[#E66C78] font-medium';
+      } else if (clientes.some((c) => c.cpf === valid)) {
+        feedback.textContent = 'CPF já cadastrado na base';
+        feedback.className = 'text-[11px] mt-1 text-[#F0B84A] font-medium';
+      } else {
+        feedback.textContent = 'CPF válido';
+        feedback.className = 'text-[11px] mt-1 text-[#2E8F67] font-medium';
+      }
+    }
+
+    function saveClientForm(event) {
+      event.preventDefault();
+      const editingCpf = document.getElementById('editingCpf').value;
+      const nome = document.getElementById('inputNome').value.trim();
+      const telefone = document.getElementById('inputTelefone').value.trim();
+      const bairro = document.getElementById('inputBairro').value.trim();
+      const fonte = document.getElementById('inputFonte').value;
+      const aceita_promocoes = document.getElementById('inputPromocoes').checked;
+
+      if (!nome || !telefone || !bairro) {
+        showToast('Preencha todos os campos obrigatórios.', 'error');
+        return;
+      }
+
+      if (editingCpf) {
+        const idx = clientes.findIndex((c) => c.cpf === editingCpf);
+        if (idx === -1) return;
+        clientes[idx] = {
+          ...clientes[idx],
+          nome,
+          telefone,
+          bairro,
+          fonte,
+          aceita_promocoes
+        };
+        salvar_clientes(clientes);
+        pushActivity('update', `${nome} atualizado(a)`, `${bairro} • ${aceita_promocoes ? 'Aceita promoções' : 'Sem promoções'}`);
+        closeClientModal();
+        renderAll();
+        showToast(`Cliente ${nome} atualizado com sucesso!`, 'success');
+      } else {
+        const cpfValidado = validar_cpf(document.getElementById('inputCpf').value);
+        if (!cpfValidado) {
+          showToast('CPF inválido. Verifique os dígitos informados.', 'error');
+          return;
+        }
+        if (clientes.some((c) => c.cpf === cpfValidado)) {
+          showToast('Este CPF já está cadastrado em clientes.json.', 'warning');
+          return;
+        }
+        const novoCliente = {
+          nome,
+          telefone,
+          bairro,
+          cpf: cpfValidado,
+          fonte,
+          aceita_promocoes,
+          cadastrado_em: nowFormatted()
+        };
+        clientes.push(novoCliente);
+        salvar_clientes(clientes);
+        pushActivity('create', `${nome} cadastrado(a)`, `${bairro} • ${aceita_promocoes ? 'Aceita promoções' : 'Sem promoções'}`);
+        closeClientModal();
+        renderAll();
+        showToast(`O cliente ${nome} foi gravado com sucesso!`, 'success');
+      }
+    }
+
+    /* ================================================================
+       MODAL EXCLUSÃO (excluir_cliente)
+       ================================================================ */
+    function openDeleteModal(cpf) {
+      const c = clientes.find((item) => item.cpf === cpf);
+      if (!c) return;
+      pendingDeleteCpf = cpf;
+      document.getElementById('deleteModalMessage').innerHTML =
+        `Deseja excluir <strong class="text-[#202126]">${escapeHtml(c.nome)}</strong> (${formatCpfDisplay(c.cpf)}) da base <code>clientes.json</code>?`;
+      const modal = document.getElementById('deleteModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteCpf = null;
+      const modal = document.getElementById('deleteModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmDeleteClient() {
+      if (!pendingDeleteCpf) return;
+      const idx = clientes.findIndex((c) => c.cpf === pendingDeleteCpf);
+      if (idx !== -1) {
+        const [removed] = clientes.splice(idx, 1);
+        salvar_clientes(clientes);
+        pushActivity('delete', `${removed.nome} removido(a)`, `CPF ${formatCpfDisplay(removed.cpf)}`);
+        renderAll();
+        showToast(`Cliente ${removed.nome} excluído com sucesso!`, 'success');
+      }
+      closeDeleteModal();
+    }
+
+    /* ================================================================
+       MODAL VALIDADOR & BUSCA POR CPF (validar_cpf + busca_cpf)
+       ================================================================ */
+    function openCpfModal() {
+      const modal = document.getElementById('cpfModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('cpfLookupInput').focus();
+    }
+
+    function closeCpfModal() {
+      const modal = document.getElementById('cpfModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function runCpfLookup() {
+      const raw = document.getElementById('cpfLookupInput').value;
+      const digits = raw.replace(/\D/g, '');
+      const box = document.getElementById('cpfLookupResult');
+
+      if (digits.length < 11) {
+        box.innerHTML = `<p class="text-[#777B83] text-[12px]">Digitados <strong>${digits.length}</strong> de 11 dígitos...</p>`;
+        return;
+      }
+
+      const res = busca_cpf(digits);
+      if (!res.valid) {
+        box.innerHTML = `
+          <div class="flex items-start gap-2.5 text-[#C44552]">
+            <span class="font-medium text-[12px]">CPF Inválido</span>
+          </div>
+          <p class="text-[12px] text-[#777B83] mt-1">Os dígitos verificadores não conferem segundo <code>validarCPF.py</code>.</p>
+        `;
+        return;
+      }
+
+      if (res.cliente) {
+        const c = res.cliente;
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-medium bg-[#48B98A]/12 text-[#2E8F67]">CPF Válido • Cliente Encontrado</span>
+            <button type="button" onclick="closeCpfModal(); openClientModal('${c.cpf}')" class="text-[12px] font-medium text-[#F65396] hover:underline cursor-pointer">Editar cadastro</button>
+          </div>
+          <div class="space-y-1 text-[12px]">
+            <p><span class="text-[#777B83]">Nome:</span> <strong class="text-[#202126]">${escapeHtml(c.nome)}</strong></p>
+            <p><span class="text-[#777B83]">Telefone:</span> ${escapeHtml(c.telefone)} • <span class="text-[#777B83]">Bairro:</span> ${escapeHtml(c.bairro)}</p>
+            <p><span class="text-[#777B83]">Promoções:</span> ${c.aceita_promocoes ? 'Sim' : 'Não'} • <span class="text-[#777B83]">Cadastrado em:</span> ${escapeHtml(c.cadastrado_em)}</p>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-medium bg-[#4A8FE7]/12 text-[#2C6EC7]">CPF Válido • Não cadastrado</span>
+          </div>
+          <p class="text-[12px] text-[#777B83]">O CPF <strong>${formatCpfDisplay(res.cpfLimpo)}</strong> é matematicamente válido, mas não está em <code>clientes.json</code>.</p>
+          <button type="button" onclick="prefillNewClientWithCpf('${res.cpfLimpo}')" class="mt-2.5 ds-btn-primary px-3 min-h-[32px] text-[12px] cursor-pointer">Cadastrar com este CPF</button>
+        `;
+      }
+    }
+
+    function prefillNewClientWithCpf(cpf) {
+      closeCpfModal();
+      openClientModal();
+      const input = document.getElementById('inputCpf');
+      input.value = formatCpfDisplay(cpf);
+      handleCpfFieldInput(input);
+    }
+
+    function generateValidSampleCpf() {
+      const d = Array.from({ length: 9 }, () => Math.floor(Math.random() * 10));
+      for (const pos of [9, 10]) {
+        let sum = 0;
+        for (let i = 0; i < pos; i++) sum += d[i] * (pos + 1 - i);
+        d.push(((sum * 10) % 11) % 10);
+      }
+      const cpf = d.join('');
+      const input = document.getElementById('cpfLookupInput');
+      input.value = formatCpfDisplay(cpf);
+      runCpfLookup();
+    }
+
+    /* ================================================================
+       IMPORTAR / EXPORTAR clientes.json
+       ================================================================ */
+    function exportClientesJson() {
+      const blob = new Blob([JSON.stringify(clientes, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'clientes.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Arquivo clientes.json exportado com sucesso!', 'success');
+    }
+
+    function importClientesJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data)) throw new Error('O JSON deve conter uma lista de clientes.');
+          const normalized = data.filter((item) => item && item.nome && item.cpf).map((item) => ({
+            nome: String(item.nome),
+            telefone: String(item.telefone || ''),
+            bairro: String(item.bairro || 'Não informado'),
+            cpf: String(item.cpf).replace(/\D/g, ''),
+            fonte: String(item.fonte || 'sistema'),
+            aceita_promocoes: Boolean(item.aceita_promocoes),
+            cadastrado_em: String(item.cadastrado_em || nowFormatted())
+          }));
+          salvar_clientes(normalized);
+          pushActivity('import', `Importação de ${file.name}`, `${normalized.length} registro(s) carregado(s)`);
+          renderAll();
+          showToast(`${normalized.length} clientes importados de ${file.name}.`, 'success');
+        } catch (err) {
+          showToast(`Erro ao importar JSON: ${err.message}`, 'error');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(ACTIVITY_KEY);
+      clientes = carregar_clientes();
+      activities = loadActivities();
+      selectedDateFilter = null;
+      promoFilter = 'all';
+      document.getElementById('globalSearch').value = '';
+      renderAll();
+      showToast('Base de exemplo restaurada.', 'info');
+    }
+
+    /* ================================================================
+       NAVEGAÇÃO, SIDEBAR & TOASTS
+       ================================================================ */
+    function handleHamburger() {
+      if (window.innerWidth < 768) {
+        const sidebar = document.getElementById('sidebar');
+        const isOpen = !sidebar.classList.contains('-translate-x-full');
+        toggleMobileSidebar(!isOpen);
+      } else {
+        isSidebarExpanded = !isSidebarExpanded;
+        const sidebar = document.getElementById('sidebar');
+        sidebar.classList.toggle('expanded', isSidebarExpanded);
+        document.querySelectorAll('.sidebar-label').forEach((el) => {
+          el.classList.toggle('hidden', !isSidebarExpanded);
+        });
+        document.querySelectorAll('.ds-sidebar-item').forEach((el) => {
+          el.classList.toggle('justify-center', !isSidebarExpanded);
+          el.classList.toggle('justify-start', isSidebarExpanded);
+        });
+        document.querySelector('.sidebar-brand-wrap').classList.toggle('justify-center', !isSidebarExpanded);
+        document.querySelector('.sidebar-brand-wrap').classList.toggle('justify-start', isSidebarExpanded);
+      }
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('mobileBackdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        sidebar.classList.add('expanded');
+        document.querySelectorAll('.sidebar-label').forEach((el) => el.classList.remove('hidden'));
+        document.querySelectorAll('.ds-sidebar-item').forEach((el) => {
+          el.classList.remove('justify-center');
+          el.classList.add('justify-start');
+        });
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function toggleSidebarTheme() {
+      const sidebar = document.getElementById('sidebar');
+      const badge = document.getElementById('brandBadge');
+      const isPink = sidebar.classList.toggle('theme-pink');
+      if (isPink) {
+        badge.classList.remove('bg-[#F65396]', 'text-white');
+        badge.classList.add('bg-white', 'text-[#F65396]');
+      } else {
+        badge.classList.add('bg-[#F65396]', 'text-white');
+        badge.classList.remove('bg-white', 'text-[#F65396]');
+      }
+    }
+
+    function navigateTo(section, btn) {
+      document.querySelectorAll('#sidebarNav .ds-sidebar-item').forEach((el) => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const target = document.getElementById(`sec-${section}`);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.innerWidth < 768) toggleMobileSidebar(false);
+    }
+
+    function showToast(message, type = 'info') {
+      const colors = {
+        success: 'border-l-[#48B98A]',
+        error: 'border-l-[#E66C78]',
+        warning: 'border-l-[#F0B84A]',
+        info: 'border-l-[#F65396]'
+      };
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto bg-white border border-[#E6E7EB] border-l-4 ${colors[type] || colors.info} rounded-[4px] ds-shadow-lg px-4 py-3 text-[13px] text-[#202126] max-w-xs`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Fechar modais com ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeClientModal();
+        closeCpfModal();
+        closeDeleteModal();
+      }
+    });
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', () => {
+      clientes = carregar_clientes();
+      activities = loadActivities();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
