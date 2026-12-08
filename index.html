@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS v4 -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -16,38 +16,269 @@
   <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
 
   <style type="text/tailwindcss">
+    :root {
+      /* Confirmed from the UI Kit reference (design-system.md) */
+      --color-primary: #CC498F;
+      --color-primary-soft: #F4D4E6;
+      --color-text-primary: #202020;
+
+      /* Visual estimates & product tokens */
+      --color-background: #FFFFFF;
+      --color-page-tint: #F9EAF2;
+      --color-surface-subtle: #F7F5F8;
+      --color-border-subtle: #E9E3E9;
+      --color-text-secondary: #77717A;
+      --color-purple: #7650B8;
+      --color-cyan: #43B9D5;
+      --color-yellow: #F2BE39;
+      --color-orange: #F39A35;
+      --color-success: #55C96B;
+      --color-danger: #D94F91;
+
+      --font-family-primary: "Urbanist", system-ui, sans-serif;
+
+      /* Spacing & Radii */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+    }
+
     @theme {
-      --font-sans: 'Inter', system-ui, sans-serif;
-      --color-primary: #18181B;
-      --color-accent-orange: #F65E35;
-      --color-accent-orange-light: #FFF0EB;
-      --color-chart-blue: #0030D6;
-      --color-chart-red: #DC2626;
-      --color-status-success: #10B981;
-      --color-status-success-bg: #ECFDF5;
-      --color-status-danger: #EF4444;
-      --color-status-warning: #F59E0B;
+      --font-sans: 'Urbanist', system-ui, sans-serif;
+      --color-primary: #202020;
+      --color-accent-orange: #CC498F;
+      --color-accent-orange-light: #F4D4E6;
+      --color-chart-blue: #7650B8;
+      --color-chart-red: #D94F91;
+      --color-status-success: #55C96B;
+      --color-status-success-bg: #EEFBF1;
+      --color-status-danger: #D94F91;
+      --color-status-warning: #F2BE39;
     }
 
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background-color: #F6F7F9;
-      color: #111827;
+      font-family: var(--font-family-primary);
+      background-color: var(--color-page-tint);
+      color: var(--color-text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      background-color: var(--color-background);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 24px 64px rgba(204, 73, 143, 0.14), 0 6px 20px rgba(32, 32, 32, 0.04);
     }
 
     .shadow-pill {
-      box-shadow: 0 2px 6px rgba(24, 24, 27, 0.16);
+      box-shadow: 0 8px 20px rgba(204, 73, 143, 0.25);
+    }
+
+    .card-surface {
+      background: var(--color-background);
+      border: 1px solid rgba(233, 227, 233, 0.85);
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(204, 73, 143, 0.055), 0 2px 10px rgba(32, 32, 32, 0.025);
+    }
+
+    .grad-pink {
+      background: linear-gradient(135deg, #B9327A 0%, #DA4D96 100%);
+      border-radius: 22px;
+    }
+    .grad-purple {
+      background: linear-gradient(135deg, #7650B8 0%, #9873D8 100%);
+      border-radius: 22px;
+    }
+    .grad-blue {
+      background: linear-gradient(135deg, #43B9D5 0%, #6ED0E6 100%);
+      border-radius: 22px;
+    }
+    .grad-amber {
+      background: linear-gradient(135deg, #F2BE39 0%, #F39A35 100%);
+      border-radius: 22px;
     }
 
     .striped-bar-orange {
-      background-color: #F65E35;
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(255, 255, 255, 0.18),
-        rgba(255, 255, 255, 0.18) 6px,
-        transparent 6px,
-        transparent 12px
-      );
+      background: linear-gradient(90deg, #B9327A 0%, #DA4D96 100%);
+    }
+
+    /* Pill Buttons with Default / Hover / Pressed / Focus / Disabled */
+    .btn-primary {
+      background: linear-gradient(90deg, #B9327A 0%, #DA4D96 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 20px rgba(204, 73, 143, 0.24);
+      transition: filter 150ms ease, transform 120ms ease, box-shadow 150ms ease, opacity 150ms ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.05);
+      box-shadow: 0 10px 24px rgba(204, 73, 143, 0.30);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .btn-primary:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--color-primary-soft), 0 8px 20px rgba(204, 73, 143, 0.26);
+    }
+    .btn-primary:disabled {
+      background: #E9E3E9;
+      color: #77717A;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: var(--color-background);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-pill);
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--color-primary);
+      background-color: #FDF7FA;
+      color: var(--color-primary);
+    }
+    .btn-secondary:active:not(:disabled) {
+      background-color: var(--color-primary-soft);
+      transform: scale(0.98);
+    }
+    .btn-secondary:focus-visible {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px var(--color-primary-soft);
+    }
+    .btn-secondary:disabled {
+      background-color: var(--color-surface-subtle);
+      color: var(--color-text-secondary);
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Inputs with Default / Hover / Focused / Filled / Disabled / Error */
+    .ui-input {
+      border: 1px solid var(--color-border-subtle);
+      background-color: var(--color-background);
+      color: var(--color-text-primary);
+      transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+    }
+    .ui-input::placeholder {
+      color: var(--color-text-secondary);
+    }
+    .ui-input:hover:not(:disabled):not(:focus) {
+      border-color: #D5C8D7;
+    }
+    .ui-input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      background-color: #FDF7FA;
+      box-shadow: 0 0 0 3px var(--color-primary-soft);
+    }
+    .ui-input:disabled {
+      background-color: var(--color-surface-subtle);
+      color: var(--color-text-secondary);
+      border-color: var(--color-border-subtle);
+      cursor: not-allowed;
+    }
+    .ui-input-error {
+      border-color: var(--color-danger) !important;
+      background-color: #FDF2F8 !important;
+      box-shadow: 0 0 0 3px rgba(217, 79, 145, 0.16);
+    }
+    .ui-input-success {
+      border-color: var(--color-success) !important;
+      box-shadow: 0 0 0 3px rgba(85, 201, 107, 0.16);
+    }
+
+    /* Custom Checkboxes matching UI Kit */
+    .ui-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      border: 1.5px solid #D3C8D6;
+      background-color: #FFFFFF;
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      transition: all 140ms ease;
+      flex-shrink: 0;
+    }
+    .ui-checkbox:hover:not(:disabled) {
+      border-color: var(--color-primary);
+    }
+    .ui-checkbox:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--color-primary-soft);
+    }
+    .ui-checkbox:checked {
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+    .ui-checkbox:checked::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+    .ui-checkbox:disabled {
+      background-color: var(--color-surface-subtle);
+      border-color: var(--color-border-subtle);
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Sidebar collapsed state */
+    .sidebar-collapsed .sidebar-label {
+      display: none;
+    }
+    .sidebar-collapsed .sidebar-nav-btn {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .sidebar-collapsed .sidebar-brand-text {
+      display: none;
+    }
+
+    /* Login view ambient backdrop & preview */
+    .login-backdrop {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(244, 212, 230, 0.9) 0%, rgba(249, 234, 242, 0.4) 38%, transparent 65%),
+        radial-gradient(circle at 86% 24%, rgba(243, 154, 53, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 75% 82%, rgba(204, 73, 143, 0.22) 0%, transparent 45%),
+        linear-gradient(135deg, #FBF2F7 0%, #F4DCE9 55%, #EED5E2 100%);
+    }
+    .login-cta-grad {
+      background: linear-gradient(90deg, #B9327A 0%, #DA4D96 100%);
+      box-shadow: 0 10px 24px rgba(204, 73, 143, 0.28);
+      transition: transform 120ms ease, box-shadow 150ms ease, filter 150ms ease;
+    }
+    .login-cta-grad:hover:not(:disabled) {
+      filter: brightness(1.04);
+      box-shadow: 0 12px 28px rgba(204, 73, 143, 0.34);
+    }
+    .login-cta-grad:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+    .login-cta-grad:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--color-primary-soft), 0 10px 24px rgba(204, 73, 143, 0.28);
     }
 
     @keyframes toastIn {
@@ -62,96 +293,411 @@
     .toast-exit { animation: toastOut 250ms ease forwards; }
   </style>
 </head>
-<body class="min-h-screen flex bg-[#F6F7F9] text-[#111827]">
+<body class="min-h-screen bg-[#F9EAF2] text-[#202020]">
 
-  <!-- MINI-SIDEBAR -->
-  <aside class="hidden md:flex flex-col items-center justify-between w-[72px] bg-white border-r border-[#E5E7EB] py-5 sticky top-0 h-screen shrink-0 z-30">
-    <div class="flex flex-col items-center gap-6">
-      <div class="w-11 h-11 rounded-2xl bg-[#18181B] text-white flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm">
-        NG
+  <!-- ====================================================================
+       TELA DE LOGIN (viewLogin)
+       ==================================================================== -->
+  <section id="viewLogin" class="login-backdrop min-h-screen w-full relative overflow-hidden flex items-center justify-center p-4 sm:p-8 lg:p-12">
+    <!-- Formas orgânicas decorativas -->
+    <div class="pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full bg-[#F4D4E6]/80 blur-2xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-12 w-64 h-64 rounded-full bg-[#CC498F]/15 blur-2xl"></div>
+    <div class="pointer-events-none absolute -bottom-20 -right-16 w-80 h-80 rounded-full bg-[#CC498F]/20 blur-3xl"></div>
+
+    <div class="relative z-10 max-w-[1160px] w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- COLUNA ESQUERDA: CARD DE LOGIN -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-[430px] bg-white rounded-[28px] border border-white/90 shadow-[0_24px_64px_rgba(204,73,143,0.14),0_6px_20px_rgba(32,32,32,0.05)] p-7 sm:p-9">
+          <!-- Marca -->
+          <div class="flex items-center gap-3 mb-7">
+            <div class="w-11 h-11 rounded-2xl bg-[#F4D4E6]/60 text-[#CC498F] flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/>
+                <path d="M6 17h12"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-[#77717A] leading-none">Bistrô</p>
+              <p class="text-xl font-bold tracking-tight text-[#202020] leading-tight">
+                Neo<span class="text-[#CC498F]">Gourmet</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Boas-vindas -->
+          <div class="mb-6">
+            <h1 id="loginTitle" class="text-2xl sm:text-[28px] font-bold text-[#202020] tracking-tight leading-tight">Bem-vindo de volta!</h1>
+            <p id="loginSubtitle" class="text-xs sm:text-[13px] text-[#77717A] mt-1.5">Entre com suas credenciais para acessar seu painel.</p>
+          </div>
+
+          <!-- Formulário -->
+          <form id="formLogin" class="space-y-3.5" novalidate>
+            <div id="loginNomeWrapper" class="hidden">
+              <div class="relative flex items-center">
+                <svg class="w-4 h-4 text-[#77717A] absolute left-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                </svg>
+                <input id="loginNome" type="text" placeholder="Seu nome completo" autocomplete="name"
+                  class="w-full h-11 pl-11 pr-4 rounded-full ui-input text-xs sm:text-[13px]" />
+              </div>
+            </div>
+
+            <div>
+              <div class="relative flex items-center">
+                <svg class="w-4 h-4 text-[#77717A] absolute left-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+                <input id="loginEmail" type="email" required placeholder="E-mail" autocomplete="email"
+                  class="w-full h-11 pl-11 pr-4 rounded-full ui-input text-xs sm:text-[13px]" />
+              </div>
+            </div>
+
+            <div>
+              <div class="relative flex items-center">
+                <svg class="w-4 h-4 text-[#77717A] absolute left-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <input id="loginPassword" type="password" required placeholder="Senha" autocomplete="current-password"
+                  class="w-full h-11 pl-11 pr-11 rounded-full ui-input text-xs sm:text-[13px]" />
+                <button id="btnTogglePassword" type="button" onclick="alternarVisibilidadeSenha()" title="Mostrar/ocultar senha"
+                  class="absolute right-3.5 text-[#77717A] hover:text-[#CC498F] p-1 rounded-full transition-colors cursor-pointer">
+                  <svg id="iconEyePassword" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                    <line x1="2" x2="22" y1="2" y2="22"/>
+                  </svg>
+                </button>
+              </div>
+              <p id="loginErrorMsg" class="hidden text-[11px] font-medium text-[#D94F91] mt-1.5 pl-3"></p>
+            </div>
+
+            <div class="flex items-center justify-between pt-0.5 text-xs">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none text-[#202020]">
+                <input id="loginRemember" type="checkbox" checked class="ui-checkbox" />
+                <span>Lembrar de mim</span>
+              </label>
+              <button type="button" onclick="solicitarRecuperacaoSenha()" class="text-[#CC498F] hover:underline font-medium cursor-pointer">
+                Esqueceu sua senha?
+              </button>
+            </div>
+
+            <button id="btnLoginSubmit" type="submit"
+              class="login-cta-grad w-full h-11 rounded-full text-white text-sm font-semibold flex items-center justify-center gap-2 mt-2 cursor-pointer">
+              <span id="loginSubmitText">Entrar</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <!-- Divisor -->
+          <div class="flex items-center gap-3 my-5">
+            <span class="flex-1 h-px bg-[#E9E3E9]"></span>
+            <span class="text-[11px] text-[#77717A] font-medium">Ou continue com</span>
+            <span class="flex-1 h-px bg-[#E9E3E9]"></span>
+          </div>
+
+          <!-- Login Social -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="entrarComProvedor('Google')"
+              class="btn-secondary h-10 px-3 text-[11px] sm:text-xs font-medium flex items-center justify-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+              </svg>
+              <span class="truncate">Continuar com Google</span>
+            </button>
+            <button type="button" onclick="entrarComProvedor('Apple')"
+              class="btn-secondary h-10 px-3 text-[11px] sm:text-xs font-medium flex items-center justify-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 shrink-0 text-[#202020]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+              </svg>
+              <span class="truncate">Continuar com Apple</span>
+            </button>
+          </div>
+
+          <!-- Rodapé -->
+          <p class="text-center text-xs text-[#77717A] mt-6">
+            <span id="loginFooterQuestion">Ainda não tem uma conta?</span>
+            <button id="btnAlternarModoLogin" type="button" onclick="alternarModoLogin()" class="text-[#CC498F] font-semibold hover:underline ml-1 cursor-pointer">
+              Criar conta
+            </button>
+          </p>
+        </div>
       </div>
 
-      <nav class="flex flex-col items-center gap-2.5" aria-label="Navegação lateral">
+      <!-- COLUNA DIREITA: DESTAQUE E PREVIEW DO PAINEL -->
+      <div class="lg:col-span-7 flex flex-col gap-6">
+        <div class="space-y-3 text-center lg:text-left">
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#202020] leading-[1.15] tracking-tight">
+            Painel Analítico &amp;<br />
+            Gestão de <span class="text-[#CC498F]">Clientes</span>
+          </h2>
+          <p class="text-sm sm:text-base text-[#5E5761] max-w-md mx-auto lg:mx-0">
+            Transforme dados em experiências inesquecíveis no seu bistrô.
+          </p>
+          <div class="w-10 h-1 rounded-full bg-[#CC498F] mx-auto lg:mx-0"></div>
+        </div>
+
+        <!-- 3 Pilares -->
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0">
+          <div class="flex flex-col items-center lg:items-start gap-1.5">
+            <div class="w-11 h-11 rounded-xl bg-white/80 border border-white shadow-xs flex items-center justify-center text-[#CC498F]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="4" y="13" width="4" height="7" rx="1"/><rect x="10" y="9" width="4" height="11" rx="1"/><rect x="16" y="5" width="4" height="15" rx="1"/>
+              </svg>
+            </div>
+            <p class="text-[11px] font-medium text-[#202020] leading-snug text-center lg:text-left">Acompanhe seu desempenho</p>
+          </div>
+          <div class="flex flex-col items-center lg:items-start gap-1.5">
+            <div class="w-11 h-11 rounded-xl bg-white/80 border border-white shadow-xs flex items-center justify-center text-[#CC498F]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+              </svg>
+            </div>
+            <p class="text-[11px] font-medium text-[#202020] leading-snug text-center lg:text-left">Conheça seus clientes</p>
+          </div>
+          <div class="flex flex-col items-center lg:items-start gap-1.5">
+            <div class="w-11 h-11 rounded-xl bg-white/80 border border-white shadow-xs flex items-center justify-center text-[#CC498F]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </div>
+            <p class="text-[11px] font-medium text-[#202020] leading-snug text-center lg:text-left">Maximize seus resultados</p>
+          </div>
+        </div>
+
+        <!-- Mini Preview do Dashboard -->
+        <div class="hidden sm:block pt-2">
+          <div class="bg-white/95 backdrop-blur rounded-[20px] border border-white shadow-[0_24px_60px_rgba(32,32,32,0.14)] p-4 lg:-rotate-2 hover:rotate-0 transition-transform duration-500 max-w-[600px] mx-auto lg:mx-0">
+            <!-- Header do preview -->
+            <div class="flex items-center justify-between pb-3 border-b border-[#E9E3E9]/70">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-[#F4D4E6] text-[#CC498F] flex items-center justify-center">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg>
+                </span>
+                <span class="text-xs font-bold text-[#202020]">Bistrô <span class="text-[#CC498F]">NeoGourmet</span></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[#F7F5F8] text-[#77717A] flex items-center justify-center text-[10px]">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                </span>
+                <span class="w-6 h-6 rounded-full bg-[#202020] text-white text-[9px] font-semibold flex items-center justify-center">NG</span>
+              </div>
+            </div>
+
+            <!-- Corpo do preview -->
+            <div class="grid grid-cols-12 gap-3 pt-3">
+              <!-- Mini Sidebar -->
+              <div class="col-span-3 space-y-1 text-[10px] text-[#77717A]">
+                <div class="px-2 py-1.5 rounded-lg bg-[#F4D4E6]/70 text-[#CC498F] font-semibold">Dashboard</div>
+                <div class="px-2 py-1 rounded-lg">Clientes</div>
+                <div class="px-2 py-1 rounded-lg">Pedidos</div>
+                <div class="px-2 py-1 rounded-lg">Cardápio</div>
+                <div class="px-2 py-1 rounded-lg">Relatórios</div>
+              </div>
+
+              <!-- Mini Conteúdo -->
+              <div class="col-span-9 space-y-2.5">
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="p-2 rounded-xl bg-[#F7F5F8] border border-[#E9E3E9]/60">
+                    <p class="text-[9px] text-[#77717A]">Pedidos Hoje</p>
+                    <p class="text-sm font-bold text-[#202020] tabular-nums">248</p>
+                    <p class="text-[9px] text-[#55C96B] font-semibold">↗ +12%</p>
+                  </div>
+                  <div class="p-2 rounded-xl bg-[#F7F5F8] border border-[#E9E3E9]/60">
+                    <p class="text-[9px] text-[#77717A]">Faturamento</p>
+                    <p class="text-sm font-bold text-[#202020] tabular-nums">R$ 12.540</p>
+                    <p class="text-[9px] text-[#55C96B] font-semibold">↗ +18%</p>
+                  </div>
+                  <div class="p-2 rounded-xl bg-[#F7F5F8] border border-[#E9E3E9]/60">
+                    <p class="text-[9px] text-[#77717A]">Clientes Ativos</p>
+                    <p class="text-sm font-bold text-[#202020] tabular-nums">3.280</p>
+                    <p class="text-[9px] text-[#55C96B] font-semibold">↗ +8%</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-2">
+                  <!-- Mini Gráfico Área -->
+                  <div class="col-span-7 p-2.5 rounded-xl bg-[#F7F5F8]/70 border border-[#E9E3E9]/60 relative">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-[9px] font-semibold text-[#202020]">Vendas dos Últimos 30 Dias</span>
+                      <span class="px-1.5 py-0.5 rounded-full bg-[#CC498F] text-white text-[8px] font-semibold">R$ 12.540</span>
+                    </div>
+                    <svg class="w-full h-14" viewBox="0 0 180 54" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="loginPreviewGrad" x1="0" x2="0" y1="0" y2="1">
+                          <stop offset="0%" stop-color="#CC498F" stop-opacity="0.32"/>
+                          <stop offset="100%" stop-color="#CC498F" stop-opacity="0.02"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M0 44 C20 40, 35 28, 52 32 C70 36, 82 18, 98 24 C115 30, 128 12, 146 18 C160 22, 170 10, 180 14 L180 54 L0 54 Z" fill="url(#loginPreviewGrad)"/>
+                      <path d="M0 44 C20 40, 35 28, 52 32 C70 36, 82 18, 98 24 C115 30, 128 12, 146 18 C160 22, 170 10, 180 14" fill="none" stroke="#CC498F" stroke-width="2"/>
+                    </svg>
+                  </div>
+                  <!-- Mini Donut -->
+                  <div class="col-span-5 p-2.5 rounded-xl bg-[#F7F5F8]/70 border border-[#E9E3E9]/60 flex flex-col justify-between">
+                    <span class="text-[9px] font-semibold text-[#202020]">Perfil dos Clientes</span>
+                    <div class="flex items-center justify-between gap-2 mt-1">
+                      <svg class="w-12 h-12 shrink-0" viewBox="0 0 36 36">
+                        <circle cx="18" cy="18" r="13" fill="none" stroke="#F4D4E6" stroke-width="5"/>
+                        <circle cx="18" cy="18" r="13" fill="none" stroke="#CC498F" stroke-width="5" stroke-dasharray="42 40" stroke-dashoffset="0"/>
+                        <circle cx="18" cy="18" r="13" fill="none" stroke="#7650B8" stroke-width="5" stroke-dasharray="24 58" stroke-dashoffset="-42"/>
+                        <circle cx="18" cy="18" r="13" fill="none" stroke="#43B9D5" stroke-width="5" stroke-dasharray="14 68" stroke-dashoffset="-66"/>
+                      </svg>
+                      <div class="text-[8px] space-y-0.5 text-[#77717A]">
+                        <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#CC498F]"></span> VIP 45%</div>
+                        <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#7650B8]"></span> Freq 32%</div>
+                        <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#43B9D5]"></span> Novos 23%</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       PAINEL PRINCIPAL (appShell)
+       ==================================================================== -->
+  <div id="appShell" class="hidden login-backdrop min-h-screen relative lg:p-5">
+  <div class="pointer-events-none fixed -top-24 -left-20 w-80 h-80 rounded-full bg-[#F4D4E6]/75 blur-3xl"></div>
+  <div class="pointer-events-none fixed -bottom-24 -right-16 w-96 h-96 rounded-full bg-[#CC498F]/15 blur-3xl"></div>
+  <div class="app-shell relative z-10 max-w-[1480px] w-full mx-auto min-h-screen lg:min-h-[calc(100vh-2.5rem)] lg:rounded-[28px] flex overflow-x-clip">
+
+  <!-- SIDEBAR PERSISTENTE -->
+  <aside id="appSidebar" class="hidden md:flex flex-col justify-between w-[204px] bg-white border-r border-[#E9E3E9]/80 pb-5 sticky top-0 h-screen lg:h-[calc(100vh-2.5rem)] lg:rounded-l-[28px] shrink-0 z-30 transition-all duration-200">
+    <div class="flex flex-col gap-5 w-full">
+      <div class="w-full h-[70px] lg:rounded-tl-[27px] bg-white border-b border-[#E9E3E9]/70 flex items-center gap-2.5 px-4">
+        <span class="w-9 h-9 rounded-xl bg-[#F4D4E6]/70 text-[#CC498F] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/>
+            <path d="M6 17h12"/>
+          </svg>
+        </span>
+        <div class="sidebar-brand-text min-w-0">
+          <p class="text-[10px] font-medium text-[#77717A] leading-none">Bistrô</p>
+          <p class="text-sm font-bold tracking-tight text-[#202020] leading-tight truncate">
+            Neo<span class="text-[#CC498F]">Gourmet</span>
+          </p>
+        </div>
+      </div>
+
+      <nav class="flex flex-col gap-1.5 px-3" aria-label="Navegação lateral">
         <button id="sideBtnResumo" type="button" onclick="navegarTela('resumo')" title="Resumo &amp; Análises"
-          class="w-11 h-11 rounded-2xl bg-primary text-white flex items-center justify-center shadow-sm relative group transition-all cursor-pointer">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          class="sidebar-nav-btn relative w-full h-11 px-3.5 rounded-full bg-[#F4D4E6]/75 text-[#CC498F] font-semibold text-xs flex items-center gap-3 transition-all cursor-pointer">
+          <span class="sidebar-active-bar absolute -left-3 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#CC498F]"></span>
+          <svg class="w-4.5 h-4.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
           </svg>
+          <span class="sidebar-label truncate">Resumo</span>
         </button>
 
         <button id="sideBtnClientes" type="button" onclick="navegarTela('clientes')" title="Gestão de Clientes"
-          class="w-11 h-11 rounded-2xl text-[#6B7280] hover:bg-[#F0F1F3] hover:text-[#111827] flex items-center justify-center transition-all relative cursor-pointer">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
-          <span id="sidebarClientBadge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-accent-orange text-white text-[10px] font-bold flex items-center justify-center tabular-nums">0</span>
+          class="sidebar-nav-btn relative w-full h-11 px-3.5 rounded-full text-[#77717A] hover:bg-[#F9EAF2]/60 hover:text-[#202020] font-medium text-xs flex items-center justify-between gap-2 transition-all cursor-pointer">
+          <span class="sidebar-active-bar hidden absolute -left-3 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#CC498F]"></span>
+          <span class="flex items-center gap-3 min-w-0">
+            <svg class="w-4.5 h-4.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span class="sidebar-label truncate">Clientes</span>
+          </span>
+          <span id="sidebarClientBadge" class="sidebar-label min-w-[20px] h-[20px] px-1.5 rounded-full bg-[#F4D4E6] text-[#CC498F] text-[10px] font-semibold flex items-center justify-center tabular-nums">0</span>
         </button>
       </nav>
     </div>
 
-    <div class="flex flex-col items-center gap-2">
+    <div class="px-3 flex flex-col gap-2">
       <button type="button" onclick="abrirModalNovoCliente()" title="Cadastrar Novo Cliente"
-        class="w-10 h-10 rounded-xl bg-accent-orange-light text-accent-orange hover:bg-accent-orange hover:text-white flex items-center justify-center transition-all cursor-pointer">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        class="sidebar-nav-btn login-cta-grad w-full h-10 px-3 rounded-full text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        <span class="sidebar-label truncate">Novo Cliente</span>
       </button>
     </div>
   </aside>
 
   <!-- CONTEÚDO PRINCIPAL -->
-  <div class="flex-1 min-w-0 flex flex-col">
+  <div class="flex-1 min-w-0 flex flex-col bg-[#FBF6F9]/85 lg:rounded-r-[28px]">
 
     <!-- TOPBAR -->
-    <header class="bg-white/95 backdrop-blur border-b border-[#E5E7EB] sticky top-0 z-20 px-4 sm:px-6 py-3.5">
-      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-4">
+    <header class="bg-white/90 backdrop-blur border-b border-[#E9E3E9]/80 sticky top-0 z-20 px-4 sm:px-6 h-[70px] lg:rounded-tr-[28px] flex items-center">
+      <div class="w-full flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <button id="btnToggleSidebar" type="button" onclick="alternarSidebar()" title="Recolher/expandir menu lateral"
+            class="hidden md:flex w-9 h-9 rounded-full border border-[#E9E3E9] bg-[#FBF6F9] text-[#77717A] hover:text-[#CC498F] hover:border-[#CC498F] hover:bg-[#F4D4E6]/50 items-center justify-center transition-all cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="14" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
+          </button>
+
           <div>
-            <h1 class="text-base sm:text-lg font-bold text-[#111827] leading-tight">Bistrô NeoGourmet</h1>
-            <p class="text-[11px] text-[#6B7280]">Painel Analítico &amp; Gestão de Clientes</p>
+            <h1 class="text-base sm:text-lg font-bold text-[#202020] leading-tight tracking-tight">
+              Painel Analítico &amp; <span class="text-[#CC498F]">Clientes</span>
+            </h1>
+            <p class="text-[11px] text-[#77717A] font-normal">Transforme dados em experiências inesquecíveis no seu bistrô.</p>
           </div>
 
           <!-- Tabs de Navegação (2 telas) -->
-          <div class="inline-flex items-center bg-[#F3F4F6] p-1 rounded-full border border-[#E5E7EB]">
+          <div class="inline-flex items-center bg-[#F9EAF2]/65 p-1 rounded-full border border-[#E9E3E9]">
             <button id="tabResumoBtn" type="button" onclick="navegarTela('resumo')"
-              class="flex items-center gap-1.5 px-3.5 sm:px-5 py-2 rounded-full text-xs font-bold transition-all bg-primary text-white shadow-pill cursor-pointer">
+              class="login-cta-grad flex items-center gap-1.5 px-4 sm:px-5 py-1.5 rounded-full text-xs font-semibold transition-all text-white cursor-pointer">
               Resumo
             </button>
             <button id="tabClientesBtn" type="button" onclick="navegarTela('clientes')"
-              class="flex items-center gap-1.5 px-3.5 sm:px-5 py-2 rounded-full text-xs font-semibold text-[#6B7280] hover:text-[#111827] transition-all cursor-pointer">
+              class="flex items-center gap-1.5 px-4 sm:px-5 py-1.5 rounded-full text-xs font-medium text-[#77717A] hover:text-[#202020] transition-all cursor-pointer">
               <span>Clientes</span>
-              <span id="tabClientesCountBadge" class="px-1.5 py-0.5 rounded-full bg-white/80 text-[#111827] text-[10px] font-bold tabular-nums">0</span>
+              <span id="tabClientesCountBadge" class="px-1.5 py-0.5 rounded-full bg-[#F4D4E6] text-[#CC498F] text-[10px] font-semibold tabular-nums">0</span>
             </button>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 flex-wrap">
+        <div class="flex items-center gap-2.5 flex-wrap">
           <!-- Pill de Status da API -->
           <div id="connectionPill"
-            class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] shadow-sm select-none">
-            <span id="statusDot" class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>
+            class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#FEF6E0] text-[#9A6B00] border border-[#F2BE39]/45 select-none">
+            <span id="statusDot" class="w-2 h-2 rounded-full bg-[#F2BE39]"></span>
             <span id="statusText">Conectando à API...</span>
           </div>
 
           <button id="btnRecarregar" type="button" title="Recarregar dados"
-            class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E5E7EB] text-[#374151] hover:bg-[#F9FAFB] transition-all cursor-pointer">
+            class="btn-secondary px-4 py-1.5 text-xs font-medium cursor-pointer">
             Recarregar
           </button>
 
           <button type="button" onclick="abrirModalNovoCliente()"
-            class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-accent-orange text-white hover:opacity-95 shadow-sm transition-all cursor-pointer">
-            + Novo Cliente
+            class="btn-primary inline-flex items-center gap-2 pl-4 pr-2 py-1.5 text-xs font-semibold cursor-pointer">
+            <span>Novo Cliente</span>
+            <span class="w-5 h-5 rounded-full bg-white/25 flex items-center justify-center text-[11px]">+</span>
+          </button>
+
+          <div class="hidden sm:flex w-8 h-8 rounded-full bg-gradient-to-br from-[#CC498F] to-[#7650B8] text-white text-[11px] font-semibold items-center justify-center select-none" title="Gestão Bistrô NeoGourmet" id="topbarUserAvatar">
+            NG
+          </div>
+
+          <button type="button" onclick="sairDoPainel()" title="Voltar para a tela de login"
+            class="btn-secondary px-3 py-1.5 text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>
+            </svg>
+            <span class="hidden sm:inline">Sair</span>
           </button>
         </div>
       </div>
     </header>
 
     <!-- Banner API Indisponível -->
-    <div id="offlineWarningBanner" class="hidden bg-[#FFFBEB] border-b border-[#FDE68A] px-6 py-2 text-xs text-[#92400E]">
-      <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-2">
+    <div id="offlineWarningBanner" class="hidden bg-[#FEF6E0] border-b border-[#F2BE39]/40 px-6 py-2 text-xs text-[#9A6B00]">
+      <div class="w-full flex items-center justify-between gap-2">
         <span>Não foi possível conectar à API no momento. Verifique sua conexão e recarregue os dados.</span>
       </div>
     </div>
 
-    <main class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto space-y-6">
+    <main class="flex-1 p-4 sm:p-6 w-full space-y-5">
 
       <!-- ================================================================
            TELA 1: RESUMO & ANÁLISES (viewResumo)
@@ -160,95 +706,146 @@
 
         <!-- KPIs Hero -->
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Faturamento Total</p>
-            <p id="resumoFaturamentoTotal" class="text-2xl font-extrabold text-[#111827] mt-2 tabular-nums">R$ 0,00</p>
-            <p class="text-[11px] text-[#6B7280] mt-1">Soma dos pedidos</p>
+          <div class="card-surface p-5 flex items-start justify-between gap-3 hover:shadow-[0_14px_34px_rgba(204,73,143,0.10)] transition-shadow">
+            <div>
+              <p class="text-[11px] font-medium uppercase tracking-wider text-[#77717A]">Faturamento Total</p>
+              <p id="resumoFaturamentoTotal" class="text-2xl font-bold text-[#202020] mt-2 tabular-nums leading-none">R$ 0,00</p>
+              <p class="text-[11px] text-[#77717A] mt-2">Soma dos pedidos</p>
+            </div>
+            <span class="w-11 h-11 rounded-2xl bg-[#F4D4E6]/80 text-[#CC498F] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </span>
           </div>
 
-          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Total de Pedidos</p>
-            <p id="resumoTotalPedidos" class="text-2xl font-extrabold text-[#111827] mt-2 tabular-nums">0</p>
-            <p class="text-[11px] text-[#6B7280] mt-1 flex flex-wrap gap-x-2">
-              <span id="resumoPedidosDelivery">0 delivery</span> •
-              <span id="resumoPedidosMesa">0 mesa</span> •
-              <span id="resumoPedidosBalcao">0 balcão</span>
-            </p>
+          <div class="card-surface p-5 flex items-start justify-between gap-3 hover:shadow-[0_14px_34px_rgba(204,73,143,0.10)] transition-shadow">
+            <div>
+              <p class="text-[11px] font-medium uppercase tracking-wider text-[#77717A]">Total de Pedidos</p>
+              <p id="resumoTotalPedidos" class="text-2xl font-bold text-[#202020] mt-2 tabular-nums leading-none">0</p>
+              <p class="text-[11px] text-[#77717A] mt-2 flex flex-wrap gap-x-2">
+                <span id="resumoPedidosDelivery">0 delivery</span> •
+                <span id="resumoPedidosMesa">0 mesa</span> •
+                <span id="resumoPedidosBalcao">0 balcão</span>
+              </p>
+            </div>
+            <span class="w-11 h-11 rounded-2xl bg-[#EDE6F8] text-[#7650B8] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </span>
           </div>
 
-          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Ticket Médio</p>
-            <p id="resumoTicketMedio" class="text-2xl font-extrabold text-accent-orange mt-2 tabular-nums">R$ 0,00</p>
-            <p class="text-[11px] text-[#6B7280] mt-1">Valor médio por pedido</p>
+          <div class="card-surface p-5 flex items-start justify-between gap-3 hover:shadow-[0_14px_34px_rgba(204,73,143,0.10)] transition-shadow">
+            <div>
+              <p class="text-[11px] font-medium uppercase tracking-wider text-[#77717A]">Ticket Médio</p>
+              <p id="resumoTicketMedio" class="text-2xl font-bold text-[#CC498F] mt-2 tabular-nums leading-none">R$ 0,00</p>
+              <p class="text-[11px] text-[#77717A] mt-2">Valor médio por pedido</p>
+            </div>
+            <span class="w-11 h-11 rounded-2xl bg-[#E4F6FA] text-[#2898B5] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </span>
           </div>
 
-          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Clientes Cadastrados</p>
-            <p id="resumoTotalClientes" class="text-2xl font-extrabold text-[#111827] mt-2 tabular-nums">0</p>
-            <p class="text-[11px] text-[#6B7280] mt-1">Base da API</p>
+          <div class="card-surface p-5 flex items-start justify-between gap-3 hover:shadow-[0_14px_34px_rgba(204,73,143,0.10)] transition-shadow">
+            <div>
+              <p class="text-[11px] font-medium uppercase tracking-wider text-[#77717A]">Clientes Cadastrados</p>
+              <p id="resumoTotalClientes" class="text-2xl font-bold text-[#202020] mt-2 tabular-nums leading-none">0</p>
+              <p class="text-[11px] text-[#77717A] mt-2">Base da API</p>
+            </div>
+            <span class="w-11 h-11 rounded-2xl bg-[#FEF6E0] text-[#D48A17] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </span>
           </div>
 
-          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Aceitam Promoções</p>
-            <p id="resumoTaxaPromo" class="text-2xl font-extrabold text-chart-blue mt-2 tabular-nums">0%</p>
-            <p class="text-[11px] text-[#6B7280] mt-1">Adesão a ofertas</p>
+          <div class="card-surface p-5 flex items-start justify-between gap-3 hover:shadow-[0_14px_34px_rgba(204,73,143,0.10)] transition-shadow">
+            <div>
+              <p class="text-[11px] font-medium uppercase tracking-wider text-[#77717A]">Aceitam Promoções</p>
+              <p id="resumoTaxaPromo" class="text-2xl font-bold text-[#7650B8] mt-2 tabular-nums leading-none">0%</p>
+              <p class="text-[11px] text-[#77717A] mt-2">Adesão a ofertas</p>
+            </div>
+            <span class="w-11 h-11 rounded-2xl bg-[#EEFBF1] text-[#35A64B] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/></svg>
+            </span>
           </div>
         </section>
 
-        <!-- Faixa de Estatísticas dos Pedidos (GET /api/vendas/resumo) -->
+        <!-- Faixa de Estatísticas dos Pedidos (4 Cards Gradiente do Design System) -->
         <section id="faixaEstatisticasPedidos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Ticket médio</p>
-            <p id="estatTicketMedio" class="text-2xl font-extrabold text-[#111827] mt-2 tabular-nums">—</p>
-            <p class="text-[11px] text-[#6B7280] mt-1">Valor médio gasto em cada pedido.</p>
+          <div class="grad-pink p-5 text-white relative overflow-hidden shadow-[0_10px_24px_rgba(204,73,143,0.24)]">
+            <div class="relative z-10 flex items-end justify-between gap-3">
+              <div>
+                <p class="text-xs font-medium text-white/90">Ticket médio</p>
+                <p id="estatTicketMedio" class="text-2xl font-semibold mt-2 tabular-nums leading-tight">—</p>
+                <p class="text-[11px] text-white/80 mt-1">Valor médio por pedido</p>
+              </div>
+              <svg class="w-16 h-11 opacity-75 shrink-0" viewBox="0 0 64 44" fill="currentColor">
+                <rect x="4" y="24" width="6" height="18" rx="2"/><rect x="14" y="14" width="6" height="28" rx="2"/><rect x="24" y="20" width="6" height="22" rx="2"/><rect x="34" y="8" width="6" height="34" rx="2"/><rect x="44" y="16" width="6" height="26" rx="2"/><rect x="54" y="4" width="6" height="38" rx="2"/>
+              </svg>
+            </div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Pedido típico (mediana)</p>
-            <p id="estatMediana" class="text-2xl font-extrabold text-[#111827] mt-2 tabular-nums">—</p>
-            <p class="text-[11px] text-[#6B7280] mt-1">Valor central que divide os pedidos ao meio.</p>
+          <div class="grad-purple p-5 text-white relative overflow-hidden shadow-[0_10px_24px_rgba(118,80,184,0.24)]">
+            <div class="relative z-10">
+              <p class="text-xs font-medium text-white/90">Pedido típico (mediana)</p>
+              <p id="estatMediana" class="text-2xl font-semibold mt-2 tabular-nums leading-tight">—</p>
+              <p class="text-[11px] text-white/80 mt-1">Valor central dos pedidos</p>
+            </div>
+            <svg class="w-full h-10 mt-1 opacity-30" viewBox="0 0 200 40" preserveAspectRatio="none" fill="currentColor">
+              <path d="M0 32 Q35 10 70 24 T140 16 T200 22 L200 40 L0 40 Z"/>
+            </svg>
           </div>
 
-          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Pedido grande (percentil 90)</p>
-            <p id="estatP90" class="text-2xl font-extrabold text-accent-orange mt-2 tabular-nums">—</p>
-            <p class="text-[11px] text-[#6B7280] mt-1">90% dos pedidos custam até este valor.</p>
+          <div class="grad-blue p-5 text-white relative overflow-hidden shadow-[0_10px_24px_rgba(67,185,213,0.24)]">
+            <div class="relative z-10 flex items-end justify-between gap-3">
+              <div>
+                <p class="text-xs font-medium text-white/90">Pedido grande (P90)</p>
+                <p id="estatP90" class="text-2xl font-semibold mt-2 tabular-nums leading-tight">—</p>
+                <p class="text-[11px] text-white/80 mt-1">90% dos pedidos até este valor</p>
+              </div>
+              <svg class="w-20 h-11 opacity-85 shrink-0" viewBox="0 0 80 44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <path d="M4 32 C16 14, 24 14, 34 26 S52 12, 62 24 S74 16, 78 10"/>
+              </svg>
+            </div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Variação (desvio padrão)</p>
-            <p id="estatDesvioPadrao" class="text-2xl font-extrabold text-chart-blue mt-2 tabular-nums">—</p>
-            <p class="text-[11px] text-[#6B7280] mt-1">Quanto os valores costumam variar da média.</p>
+          <div class="grad-amber p-5 text-white relative overflow-hidden shadow-[0_10px_24px_rgba(243,154,53,0.24)]">
+            <div class="relative z-10 flex items-end justify-between gap-3">
+              <div>
+                <p class="text-xs font-medium text-white/90">Variação (desvio padrão)</p>
+                <p id="estatDesvioPadrao" class="text-2xl font-semibold mt-2 tabular-nums leading-tight">—</p>
+                <p class="text-[11px] text-white/80 mt-1">Dispersão em torno da média</p>
+              </div>
+              <svg class="w-16 h-11 opacity-75 shrink-0" viewBox="0 0 64 44" fill="currentColor">
+                <rect x="4" y="20" width="6" height="22" rx="2"/><rect x="14" y="28" width="6" height="14" rx="2"/><rect x="24" y="12" width="6" height="30" rx="2"/><rect x="34" y="22" width="6" height="20" rx="2"/><rect x="44" y="8" width="6" height="34" rx="2"/><rect x="54" y="16" width="6" height="26" rx="2"/>
+              </svg>
+            </div>
           </div>
         </section>
 
         <!-- Card Top 10 Clientes (GET /api/vendas/ranking) -->
-        <section id="cardTop10Clientes" class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <section id="cardTop10Clientes" class="card-surface p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
-              <h2 class="text-sm font-bold text-[#111827]">Top 10 Clientes</h2>
-              <p class="text-xs text-[#6B7280]">Ranking de clientes por gasto total</p>
+              <h2 class="text-base font-semibold text-[#202020]">Top 10 Clientes</h2>
+              <p class="text-xs text-[#77717A]">Ranking de clientes por gasto total</p>
             </div>
-            <span id="top10ClientesStatus" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F3F4F6] text-[#4B5563]">
+            <span id="top10ClientesStatus" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#F4D4E6] text-[#CC498F]">
               Carregando...
             </span>
           </div>
 
-          <div class="overflow-x-auto">
+          <div class="overflow-x-auto rounded-xl border border-[#E9E3E9]">
             <table class="w-full text-left text-xs">
               <thead>
-                <tr class="border-b border-[#E5E7EB] text-[10px] uppercase tracking-wider text-[#6B7280]">
-                  <th class="py-2 px-3">Posição</th>
-                  <th class="py-2 px-3">Nome</th>
-                  <th class="py-2 px-3">Bairro</th>
-                  <th class="py-2 px-3 text-right">Pedidos</th>
-                  <th class="py-2 px-3 text-right">Gasto Total (R$)</th>
-                  <th class="py-2 px-3 text-right">Nível</th>
+                <tr class="bg-[#202020] text-[10px] font-medium uppercase tracking-wider text-white">
+                  <th class="py-3 px-4">Posição</th>
+                  <th class="py-3 px-4">Nome</th>
+                  <th class="py-3 px-4">Bairro</th>
+                  <th class="py-3 px-4 text-right">Pedidos</th>
+                  <th class="py-3 px-4 text-right">Gasto Total (R$)</th>
+                  <th class="py-3 px-4 text-right">Nível</th>
                 </tr>
               </thead>
-              <tbody id="tabelaTop10ClientesBody" class="divide-y divide-[#F3F4F6]">
+              <tbody id="tabelaTop10ClientesBody" class="divide-y divide-[#E9E3E9]/70 bg-white">
                 <tr>
-                  <td colspan="6" class="py-4 text-center text-xs text-[#9CA3AF]">Carregando ranking de clientes...</td>
+                  <td colspan="6" class="py-4 text-center text-xs text-[#77717A]">Carregando ranking de clientes...</td>
                 </tr>
               </tbody>
             </table>
@@ -256,33 +853,33 @@
         </section>
 
         <!-- Card Clientes Inativos (GET /api/vendas/inativos) -->
-        <section id="cardClientesInativos" class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <section id="cardClientesInativos" class="card-surface p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
-              <h2 class="text-sm font-bold text-[#111827]">Clientes Inativos</h2>
-              <p class="text-xs text-[#6B7280]">Quem não pede há 15+ dias e merece uma campanha</p>
+              <h2 class="text-base font-semibold text-[#202020]">Clientes Inativos</h2>
+              <p class="text-xs text-[#77717A]">Quem não pede há 15+ dias e merece uma campanha</p>
             </div>
-            <span id="clientesInativosStatus" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F3F4F6] text-[#4B5563]">
+            <span id="clientesInativosStatus" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#F4D4E6] text-[#CC498F]">
               Carregando...
             </span>
           </div>
 
-          <div class="overflow-x-auto max-h-[340px] overflow-y-auto">
+          <div class="overflow-x-auto max-h-[340px] overflow-y-auto rounded-xl border border-[#E9E3E9]">
             <table class="w-full text-left text-xs">
-              <thead class="sticky top-0 bg-white">
-                <tr class="border-b border-[#E5E7EB] text-[10px] uppercase tracking-wider text-[#6B7280]">
-                  <th class="py-2 px-3">Cliente</th>
-                  <th class="py-2 px-3">Bairro</th>
-                  <th class="py-2 px-3">Último Pedido</th>
-                  <th class="py-2 px-3 text-right">Dias s/ Pedir</th>
-                  <th class="py-2 px-3 text-right">Gasto Total (R$)</th>
-                  <th class="py-2 px-3 text-center">Prioridade</th>
-                  <th class="py-2 px-3 text-right">Campanha</th>
+              <thead class="sticky top-0 z-10">
+                <tr class="bg-[#202020] text-[10px] font-medium uppercase tracking-wider text-white">
+                  <th class="py-3 px-4">Cliente</th>
+                  <th class="py-3 px-4">Bairro</th>
+                  <th class="py-3 px-4">Último Pedido</th>
+                  <th class="py-3 px-4 text-right">Dias s/ Pedir</th>
+                  <th class="py-3 px-4 text-right">Gasto Total (R$)</th>
+                  <th class="py-3 px-4 text-center">Prioridade</th>
+                  <th class="py-3 px-4 text-right">Campanha</th>
                 </tr>
               </thead>
-              <tbody id="tabelaClientesInativosBody" class="divide-y divide-[#F3F4F6]">
+              <tbody id="tabelaClientesInativosBody" class="divide-y divide-[#E9E3E9]/70 bg-white">
                 <tr>
-                  <td colspan="7" class="py-4 text-center text-xs text-[#9CA3AF]">Carregando clientes inativos...</td>
+                  <td colspan="7" class="py-4 text-center text-xs text-[#77717A]">Carregando clientes inativos...</td>
                 </tr>
               </tbody>
             </table>
@@ -291,42 +888,42 @@
 
         <!-- GRÁFICOS PLOTLY (graficos.py via /api/graficos/{nome}) -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+          <div class="lg:col-span-4 card-surface p-5">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h2 class="text-sm font-bold text-[#111827]">Faturamento por Unidade</h2>
-                <p class="text-xs text-[#6B7280]">Gerado por <code>faturamento_por_unidade()</code></p>
+                <h2 class="text-base font-semibold text-[#202020]">Faturamento por Unidade</h2>
+                <p class="text-xs text-[#77717A]">Gerado por <code>faturamento_por_unidade()</code></p>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] text-chart-blue">Plotly</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#EDE6F8] text-[#7650B8]">Plotly</span>
             </div>
             <div id="graficoFaturamentoPorUnidade" class="w-full h-[290px]">
-              <div class="h-full flex items-center justify-center text-xs text-[#9CA3AF]">Carregando gráfico...</div>
+              <div class="h-full flex items-center justify-center text-xs text-[#77717A]">Carregando gráfico...</div>
             </div>
           </div>
 
-          <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+          <div class="lg:col-span-4 card-surface p-5">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h2 class="text-sm font-bold text-[#111827]">Faturamento Diário &amp; Média Móvel (7d)</h2>
-                <p class="text-xs text-[#6B7280]">Gerado em Python por <code>graficos.py</code></p>
+                <h2 class="text-base font-semibold text-[#202020]">Faturamento Diário &amp; Média Móvel (7d)</h2>
+                <p class="text-xs text-[#77717A]">Gerado em Python por <code>graficos.py</code></p>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] text-chart-blue">Plotly</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#EDE6F8] text-[#7650B8]">Plotly</span>
             </div>
             <div id="graficoFaturamentoDiario" class="w-full h-[290px]">
-              <div class="h-full flex items-center justify-center text-xs text-[#9CA3AF]">Carregando gráfico...</div>
+              <div class="h-full flex items-center justify-center text-xs text-[#77717A]">Carregando gráfico...</div>
             </div>
           </div>
 
-          <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+          <div class="lg:col-span-4 card-surface p-5">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h2 class="text-sm font-bold text-[#111827]">Faturamento por Unidade e Canal</h2>
-                <p class="text-xs text-[#6B7280]">Comparativo delivery, mesa e balcão</p>
+                <h2 class="text-base font-semibold text-[#202020]">Faturamento por Unidade e Canal</h2>
+                <p class="text-xs text-[#77717A]">Comparativo delivery, mesa e balcão</p>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-accent-orange-light text-accent-orange">Plotly</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#F4D4E6] text-[#CC498F]">Plotly</span>
             </div>
             <div id="graficoUnidadeTipo" class="w-full h-[290px]">
-              <div class="h-full flex items-center justify-center text-xs text-[#9CA3AF]">Carregando gráfico...</div>
+              <div class="h-full flex items-center justify-center text-xs text-[#77717A]">Carregando gráfico...</div>
             </div>
           </div>
         </section>
@@ -334,83 +931,83 @@
         <!-- ANÁLISES ESTATÍSTICAS DO analise.py (Pandas + NumPy via /api/analises) -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <!-- Bloco 1: resumo_vendas() -->
-          <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs flex flex-col justify-between">
+          <div class="lg:col-span-4 card-surface p-5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
                 <div>
-                  <h2 class="text-sm font-bold text-[#111827]">Estatísticas dos Pedidos</h2>
-                  <p class="text-xs text-[#6B7280]"><code>analise.py</code> → <code>resumo_vendas()</code></p>
+                  <h2 class="text-base font-semibold text-[#202020]">Estatísticas dos Pedidos</h2>
+                  <p class="text-xs text-[#77717A]"><code>analise.py</code> → <code>resumo_vendas()</code></p>
                 </div>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F3F4F6] text-[#374151]">NumPy</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#F4D4E6] text-[#CC498F]">NumPy</span>
               </div>
 
               <div class="grid grid-cols-3 gap-2.5 my-3">
-                <div class="p-3 rounded-xl bg-[#F9FAFB] border border-[#F3F4F6]">
-                  <p class="text-[10px] font-semibold uppercase text-[#6B7280]">Mediana</p>
-                  <p id="analiseMediana" class="text-sm font-extrabold text-[#111827] mt-1 tabular-nums">--</p>
+                <div class="p-3 rounded-xl bg-[#F7F5F8] border border-[#E9E3E9]">
+                  <p class="text-[10px] font-medium uppercase text-[#77717A]">Mediana</p>
+                  <p id="analiseMediana" class="text-sm font-semibold text-[#202020] mt-1 tabular-nums">--</p>
                 </div>
-                <div class="p-3 rounded-xl bg-[#F9FAFB] border border-[#F3F4F6]">
-                  <p class="text-[10px] font-semibold uppercase text-[#6B7280]">Desvio Padrão</p>
-                  <p id="analiseDesvioPadrao" class="text-sm font-extrabold text-[#111827] mt-1 tabular-nums">--</p>
+                <div class="p-3 rounded-xl bg-[#F7F5F8] border border-[#E9E3E9]">
+                  <p class="text-[10px] font-medium uppercase text-[#77717A]">Desvio Padrão</p>
+                  <p id="analiseDesvioPadrao" class="text-sm font-semibold text-[#202020] mt-1 tabular-nums">--</p>
                 </div>
-                <div class="p-3 rounded-xl bg-[#F9FAFB] border border-[#F3F4F6]">
-                  <p class="text-[10px] font-semibold uppercase text-[#6B7280]">Percentil 90</p>
-                  <p id="analiseP90" class="text-sm font-extrabold text-accent-orange mt-1 tabular-nums">--</p>
+                <div class="p-3 rounded-xl bg-[#FDF5FA] border border-[#F4D4E6]">
+                  <p class="text-[10px] font-medium uppercase text-[#77717A]">Percentil 90</p>
+                  <p id="analiseP90" class="text-sm font-semibold text-[#CC498F] mt-1 tabular-nums">--</p>
                 </div>
               </div>
             </div>
 
-            <div class="pt-3 border-t border-[#F3F4F6]">
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280] mb-1.5">Faturamento por Canal</p>
+            <div class="pt-3 border-t border-[#E9E3E9]">
+              <p class="text-[11px] font-medium uppercase tracking-wider text-[#77717A] mb-1.5">Faturamento por Canal</p>
               <div id="analisePorTipo" class="space-y-0.5"></div>
             </div>
           </div>
 
           <!-- Bloco 2: vendas_por_unidade() -->
-          <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+          <div class="lg:col-span-4 card-surface p-5">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h2 class="text-sm font-bold text-[#111827]">Vendas por Unidade</h2>
-                <p class="text-xs text-[#6B7280]"><code>analise.py</code> → <code>vendas_por_unidade()</code></p>
+                <h2 class="text-base font-semibold text-[#202020]">Vendas por Unidade</h2>
+                <p class="text-xs text-[#77717A]"><code>analise.py</code> → <code>vendas_por_unidade()</code></p>
               </div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] text-chart-blue">Pandas</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#EDE6F8] text-[#7650B8]">Pandas</span>
             </div>
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto rounded-xl border border-[#E9E3E9]">
               <table class="w-full text-left text-xs">
                 <thead>
-                  <tr class="border-b border-[#E5E7EB] text-[10px] uppercase text-[#6B7280]">
-                    <th class="py-2 px-3">Unidade</th>
-                    <th class="py-2 px-3 text-right">Faturamento</th>
-                    <th class="py-2 px-3 text-right">Pedidos</th>
-                    <th class="py-2 px-3 text-right">Ticket</th>
+                  <tr class="bg-[#202020] text-[10px] font-medium uppercase text-white">
+                    <th class="py-2.5 px-3">Unidade</th>
+                    <th class="py-2.5 px-3 text-right">Faturamento</th>
+                    <th class="py-2.5 px-3 text-right">Pedidos</th>
+                    <th class="py-2.5 px-3 text-right">Ticket</th>
                   </tr>
                 </thead>
-                <tbody id="tabelaAnaliseUnidadesBody" class="divide-y divide-[#F3F4F6]"></tbody>
+                <tbody id="tabelaAnaliseUnidadesBody" class="divide-y divide-[#E9E3E9]/70 bg-white"></tbody>
               </table>
             </div>
           </div>
 
           <!-- Bloco 3: ranking_clientes() -->
-          <div class="lg:col-span-4 bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+          <div class="lg:col-span-4 card-surface p-5">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h2 class="text-sm font-bold text-[#111827]">Top 10 Clientes (VIP)</h2>
-                <p class="text-xs text-[#6B7280]"><code>analise.py</code> → <code>ranking_clientes()</code></p>
+                <h2 class="text-base font-semibold text-[#202020]">Top 10 Clientes (VIP)</h2>
+                <p class="text-xs text-[#77717A]"><code>analise.py</code> → <code>ranking_clientes()</code></p>
               </div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-accent-orange-light text-accent-orange">Merge + np.where</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#F4D4E6] text-[#CC498F]">Merge + np.where</span>
             </div>
-            <div class="overflow-x-auto max-h-[250px] overflow-y-auto">
+            <div class="overflow-x-auto max-h-[250px] overflow-y-auto rounded-xl border border-[#E9E3E9]">
               <table class="w-full text-left text-xs">
-                <thead class="sticky top-0 bg-white">
-                  <tr class="border-b border-[#E5E7EB] text-[10px] uppercase text-[#6B7280]">
-                    <th class="py-2 px-3">#</th>
-                    <th class="py-2 px-3">Cliente</th>
-                    <th class="py-2 px-3 text-right">Ped.</th>
-                    <th class="py-2 px-3 text-right">Gasto</th>
-                    <th class="py-2 px-3 text-right">Nível</th>
+                <thead class="sticky top-0">
+                  <tr class="bg-[#202020] text-[10px] font-medium uppercase text-white">
+                    <th class="py-2.5 px-3">#</th>
+                    <th class="py-2.5 px-3">Cliente</th>
+                    <th class="py-2.5 px-3 text-right">Ped.</th>
+                    <th class="py-2.5 px-3 text-right">Gasto</th>
+                    <th class="py-2.5 px-3 text-right">Nível</th>
                   </tr>
                 </thead>
-                <tbody id="tabelaRankingClientesBody" class="divide-y divide-[#F3F4F6]"></tbody>
+                <tbody id="tabelaRankingClientesBody" class="divide-y divide-[#E9E3E9]/70 bg-white"></tbody>
               </table>
             </div>
           </div>
@@ -418,53 +1015,56 @@
 
         <!-- DISTRIBUIÇÃO POR CANAL, UNIDADE E TOP 5 ITENS -->
         <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+          <div class="card-surface p-5">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="text-sm font-bold text-[#111827]">Canais de Atendimento</h3>
-                <p class="text-xs text-[#6B7280]">Predominante: <strong id="resumoCanalPredominante" class="text-[#111827]">-</strong></p>
+                <h3 class="text-base font-semibold text-[#202020]">Canais de Atendimento</h3>
+                <p class="text-xs text-[#77717A]">Predominante: <strong id="resumoCanalPredominante" class="text-[#CC498F] font-semibold">-</strong></p>
               </div>
             </div>
             <div id="containerTiposPedidos" class="space-y-4"></div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+          <div class="card-surface p-5">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="text-sm font-bold text-[#111827]">Volume por Unidade</h3>
-                <p class="text-xs text-[#6B7280]">Líder: <strong id="resumoUnidadeLider" class="text-[#111827]">-</strong></p>
+                <h3 class="text-base font-semibold text-[#202020]">Volume por Unidade</h3>
+                <p class="text-xs text-[#77717A]">Líder: <strong id="resumoUnidadeLider" class="text-[#7650B8] font-semibold">-</strong></p>
               </div>
             </div>
             <div id="containerUnidades" class="space-y-4"></div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs">
+          <div class="card-surface p-5">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h3 class="text-sm font-bold text-[#111827]">Top 5 Itens do Cardápio</h3>
-                <p class="text-xs text-[#6B7280]">Campeão: <strong id="resumoItemCampeao" class="text-[#111827]">-</strong></p>
+                <h3 class="text-base font-semibold text-[#202020]">Top 5 Itens do Cardápio</h3>
+                <p class="text-xs text-[#77717A]">Campeão: <strong id="resumoItemCampeao" class="text-[#CC498F] font-semibold">-</strong></p>
               </div>
             </div>
-            <div id="containerTopItens" class="divide-y divide-[#F3F4F6] text-xs"></div>
+            <div id="containerTopItens" class="divide-y divide-[#E9E3E9]/70 text-xs"></div>
           </div>
         </section>
 
         <!-- TABELA DE PEDIDOS RECENTES -->
-        <section class="bg-white rounded-2xl border border-[#E5E7EB] shadow-xs overflow-hidden">
-          <div class="p-5 border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3">
+        <section class="card-surface overflow-hidden">
+          <div class="p-5 border-b border-[#E9E3E9] flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="text-sm font-bold text-[#111827]">Pedidos Recentes</h3>
-              <p id="pedidosResumoInfo" class="text-xs text-[#6B7280]">Carregando pedidos...</p>
+              <h3 class="text-base font-semibold text-[#202020]">Pedidos Recentes</h3>
+              <p id="pedidosResumoInfo" class="text-xs text-[#77717A]">Carregando pedidos...</p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="relative flex items-center">
+              <svg class="w-3.5 h-3.5 text-[#77717A] absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
               <input id="searchPedidosResumo" type="text" placeholder="Buscar por #id, cliente, CPF ou unidade..."
-                class="w-64 px-3 py-2 rounded-xl border border-[#E5E7EB] text-xs focus:outline-none focus:border-primary" />
+                class="w-64 sm:w-72 pl-9 pr-4 py-2 rounded-full ui-input text-xs" />
             </div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead>
-                <tr class="bg-[#F9FAFB] border-b border-[#E5E7EB] text-[10px] uppercase tracking-wider text-[#6B7280]">
+                <tr class="bg-[#202020] text-[10px] font-medium uppercase tracking-wider text-white">
                   <th class="py-3 px-4">ID</th>
                   <th class="py-3 px-4">Cliente</th>
                   <th class="py-3 px-4">Unidade</th>
@@ -474,7 +1074,7 @@
                   <th class="py-3 px-4 text-right">Data / Hora</th>
                 </tr>
               </thead>
-              <tbody id="tabelaPedidosResumoBody" class="divide-y divide-[#F3F4F6]"></tbody>
+              <tbody id="tabelaPedidosResumoBody" class="divide-y divide-[#E9E3E9]/70 bg-white"></tbody>
             </table>
           </div>
         </section>
@@ -487,36 +1087,42 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2.5">
-              <h2 class="text-lg font-bold text-[#111827]">Gestão de Clientes</h2>
-              <span id="clientesSubheaderBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-accent-orange-light text-accent-orange">0 Clientes Ativos</span>
+              <h2 class="text-xl font-semibold text-[#202020]">Gestão de Clientes</h2>
+              <span id="clientesSubheaderBadge" class="px-3 py-0.5 rounded-full text-xs font-semibold bg-[#F4D4E6] text-[#CC498F]">0 Clientes Ativos</span>
             </div>
-            <p class="text-xs text-[#6B7280]">Base sincronizada com a API e validação oficial de CPF</p>
+            <p class="text-xs text-[#77717A] mt-0.5">Base sincronizada com a API e validação oficial de CPF</p>
           </div>
 
           <div class="flex items-center gap-2">
             <button type="button" onclick="abrirModalNovoCliente()"
-              class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:opacity-95 cursor-pointer">
-              + Novo Cliente
+              class="btn-primary inline-flex items-center gap-2 pl-4 pr-2.5 py-2 text-xs font-semibold cursor-pointer">
+              <span>Novo Cliente</span>
+              <span class="w-5 h-5 rounded-full bg-white/25 flex items-center justify-center text-[11px]">+</span>
             </button>
           </div>
         </div>
 
         <!-- Barra de Filtros -->
-        <div class="bg-white rounded-2xl border border-[#E5E7EB] p-4 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
-          <input id="clientesSearchInput" type="text" placeholder="Buscar nome, CPF ou telefone..."
-            class="lg:col-span-2 px-3 py-2 rounded-xl border border-[#E5E7EB] text-xs focus:outline-none focus:border-primary" />
+        <div class="card-surface p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          <div class="lg:col-span-2 relative flex items-center">
+            <svg class="w-3.5 h-3.5 text-[#77717A] absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="clientesSearchInput" type="text" placeholder="Buscar nome, CPF ou telefone..."
+              class="w-full pl-9 pr-4 py-2 rounded-full ui-input text-xs" />
+          </div>
 
-          <select id="filterBairro" class="px-3 py-2 rounded-xl border border-[#E5E7EB] text-xs bg-white">
+          <select id="filterBairro" class="px-3.5 py-2 rounded-full ui-input text-xs">
             <option value="todos">Todos os Bairros</option>
           </select>
 
-          <select id="filterPromocoes" class="px-3 py-2 rounded-xl border border-[#E5E7EB] text-xs bg-white">
+          <select id="filterPromocoes" class="px-3.5 py-2 rounded-full ui-input text-xs">
             <option value="todos">Promoções: Todos</option>
             <option value="sim">Aceita Ofertas</option>
             <option value="nao">Sem Ofertas</option>
           </select>
 
-          <select id="filterOrigem" class="px-3 py-2 rounded-xl border border-[#E5E7EB] text-xs bg-white">
+          <select id="filterOrigem" class="px-3.5 py-2 rounded-full ui-input text-xs">
             <option value="todos">Origem: Todas</option>
             <option value="salão">Salão</option>
             <option value="delivery">Delivery</option>
@@ -525,60 +1131,60 @@
           </select>
 
           <div class="flex gap-2">
-            <select id="filterOrdenacao" class="flex-1 px-3 py-2 rounded-xl border border-[#E5E7EB] text-xs bg-white">
-              <option value="recentes">Ordem original</option>
+            <select id="filterOrdenacao" class="flex-1 px-3.5 py-2 rounded-full ui-input text-xs" aria-label="Ordenação">
+              <option value="recentes">Sorting: Original</option>
               <option value="nome">Nome (A-Z)</option>
               <option value="bairro">Bairro</option>
               <option value="pedidos">Mais pedidos</option>
             </select>
             <button type="button" onclick="limparFiltrosClientes()" title="Limpar filtros"
-              class="px-3 py-2 rounded-xl border border-[#E5E7EB] text-xs text-[#6B7280] hover:text-[#111827] hover:bg-[#F9FAFB] cursor-pointer">
+              class="btn-secondary px-4 py-2 text-xs font-medium cursor-pointer">
               Limpar
             </button>
           </div>
         </div>
 
         <!-- Tabela de Clientes -->
-        <div class="bg-white rounded-2xl border border-[#E5E7EB] shadow-xs overflow-hidden">
+        <div class="card-surface overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead>
-                <tr class="bg-[#F9FAFB] border-b border-[#E5E7EB] text-[10px] uppercase tracking-wider text-[#6B7280]">
-                  <th class="py-3 px-4 w-10 text-center">
-                    <input id="selectAllClientesCheckbox" type="checkbox" class="rounded text-primary h-3.5 w-3.5" />
+                <tr class="bg-[#202020] text-[10px] font-medium uppercase tracking-wider text-white">
+                  <th class="py-3.5 px-4 w-10 text-center">
+                    <input id="selectAllClientesCheckbox" type="checkbox" class="ui-checkbox" />
                   </th>
-                  <th class="py-3 px-4">Cliente</th>
-                  <th class="py-3 px-4">CPF</th>
-                  <th class="py-3 px-4">Telefone</th>
-                  <th class="py-3 px-4">Bairro</th>
-                  <th class="py-3 px-4">Promoções</th>
-                  <th class="py-3 px-4">Origem</th>
-                  <th class="py-3 px-4">Pedidos</th>
-                  <th class="py-3 px-4 text-right">Ações</th>
+                  <th class="py-3.5 px-4">Cliente</th>
+                  <th class="py-3.5 px-4">CPF</th>
+                  <th class="py-3.5 px-4">Telefone</th>
+                  <th class="py-3.5 px-4">Bairro</th>
+                  <th class="py-3.5 px-4">Promoções</th>
+                  <th class="py-3.5 px-4">Origem</th>
+                  <th class="py-3.5 px-4">Pedidos</th>
+                  <th class="py-3.5 px-4 text-right">Ações</th>
                 </tr>
               </thead>
-              <tbody id="clientesTableBody"></tbody>
+              <tbody id="clientesTableBody" class="bg-white"></tbody>
             </table>
           </div>
 
-          <div id="clientesEmptyState" class="hidden py-12 text-center text-xs text-[#6B7280]">
+          <div id="clientesEmptyState" class="hidden py-12 text-center text-xs text-[#77717A]">
             Nenhum cliente corresponde aos filtros selecionados.
           </div>
 
           <!-- Paginação -->
-          <div class="px-5 py-3.5 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3 text-xs text-[#6B7280]">
+          <div class="px-5 py-3.5 border-t border-[#E9E3E9] bg-[#F7F5F8]/50 flex flex-wrap items-center justify-between gap-3 text-xs text-[#77717A]">
             <span id="clientesCountInfo">0 clientes</span>
-            <div class="flex items-center gap-2">
-              <select id="filterItensPorPagina" class="px-2 py-1 rounded-lg border border-[#E5E7EB] text-xs bg-white">
+            <div class="flex items-center gap-2.5">
+              <select id="filterItensPorPagina" class="px-3 py-1 rounded-full ui-input text-xs">
                 <option value="15">15 / pág</option>
                 <option value="30">30 / pág</option>
                 <option value="todos">Todos</option>
               </select>
-              <button id="btnPrevPage" type="button" onclick="mudarPagina(-1)"
-                class="px-3 py-1 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#F9FAFB] disabled:opacity-40 cursor-pointer">Anterior</button>
-              <span id="pageIndicator" class="font-semibold text-[#111827] tabular-nums">Página 1 de 1</span>
-              <button id="btnNextPage" type="button" onclick="mudarPagina(1)"
-                class="px-3 py-1 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#F9FAFB] disabled:opacity-40 cursor-pointer">Próxima</button>
+              <button id="btnPrevPage" type="button" onclick="mudarPagina(-1)" title="Página anterior"
+                class="btn-secondary w-8 h-8 flex items-center justify-center font-semibold cursor-pointer">←</button>
+              <span id="pageIndicator" class="login-cta-grad px-3 py-1 rounded-full text-white font-semibold tabular-nums text-[11px]">1 / 1</span>
+              <button id="btnNextPage" type="button" onclick="mudarPagina(1)" title="Próxima página"
+                class="btn-primary w-8 h-8 flex items-center justify-center font-semibold cursor-pointer">→</button>
             </div>
           </div>
         </div>
@@ -586,45 +1192,55 @@
 
     </main>
   </div>
+  </div>
+  </div>
 
   <!-- MODAL: CADASTRAR / EDITAR CLIENTE -->
-  <div id="modalCliente" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-[1px] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity">
-    <div id="modalClienteBox" class="bg-white rounded-2xl border border-[#E5E7EB] shadow-xl w-full max-w-md overflow-hidden scale-95 transition-transform">
-      <div class="px-6 py-4 border-b border-[#E5E7EB] flex items-center justify-between">
-        <h3 id="modalClienteTitle" class="text-base font-bold text-[#111827]">Cadastrar Novo Cliente</h3>
-        <button type="button" onclick="fecharModal('modalCliente')" class="text-[#6B7280] hover:text-[#111827] cursor-pointer">✕</button>
+  <div id="modalCliente" class="fixed inset-0 z-50 bg-[#202020]/35 backdrop-blur-[3px] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity">
+    <div id="modalClienteBox" class="bg-white rounded-[28px] border border-white/90 shadow-[0_24px_64px_rgba(204,73,143,0.18),0_6px_20px_rgba(32,32,32,0.06)] w-full max-w-md overflow-hidden scale-95 transition-transform">
+      <div class="px-6 py-4 border-b border-[#E9E3E9]/80 flex items-center justify-between bg-[#FBF6F9]">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-[#F4D4E6]/75 text-[#CC498F] flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/>
+              <path d="M6 17h12"/>
+            </svg>
+          </span>
+          <h3 id="modalClienteTitle" class="text-base font-bold text-[#202020]">Cadastrar Novo Cliente</h3>
+        </div>
+        <button type="button" onclick="fecharModal('modalCliente')" class="w-7 h-7 rounded-full hover:bg-[#F4D4E6] text-[#77717A] hover:text-[#CC498F] flex items-center justify-center transition-colors cursor-pointer">✕</button>
       </div>
       <form id="formCliente" class="p-6 space-y-4 text-xs">
         <div>
-          <label for="inputNome" class="block font-semibold text-[#374151] mb-1">Nome completo</label>
-          <input id="inputNome" type="text" required class="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] focus:outline-none focus:border-primary" />
+          <label for="inputNome" class="block font-medium text-[#202020] mb-1.5">Nome completo</label>
+          <input id="inputNome" type="text" required class="w-full h-10 px-4 rounded-full ui-input" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="inputCpf" class="block font-semibold text-[#374151] mb-1">CPF</label>
+            <label for="inputCpf" class="block font-medium text-[#202020] mb-1.5">CPF</label>
             <div class="relative">
               <input id="inputCpf" type="text" required maxlength="14" placeholder="000.000.000-00"
-                class="w-full px-3 py-2 pr-8 rounded-xl border border-[#E5E7EB] focus:outline-none focus:border-primary tabular-nums" />
-              <span id="cpfStatusIcon" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2"></span>
+                class="w-full h-10 px-4 pr-9 rounded-full ui-input tabular-nums" />
+              <span id="cpfStatusIcon" class="hidden absolute right-3 top-1/2 -translate-y-1/2"></span>
             </div>
-            <p id="cpfHelperText" class="text-[11px] text-[#6B7280] mt-1">Algoritmo oficial (metodos.py)</p>
+            <p id="cpfHelperText" class="text-[11px] text-[#77717A] mt-1">Algoritmo oficial (metodos.py)</p>
           </div>
           <div>
-            <label for="inputTelefone" class="block font-semibold text-[#374151] mb-1">Telefone</label>
+            <label for="inputTelefone" class="block font-medium text-[#202020] mb-1.5">Telefone</label>
             <input id="inputTelefone" type="text" required maxlength="15" placeholder="(21) 99999-9999"
-              class="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] focus:outline-none focus:border-primary tabular-nums" />
+              class="w-full h-10 px-4 rounded-full ui-input tabular-nums" />
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="inputBairro" class="block font-semibold text-[#374151] mb-1">Bairro</label>
+            <label for="inputBairro" class="block font-medium text-[#202020] mb-1.5">Bairro</label>
             <input id="inputBairro" type="text" required list="bairrosDatalist"
-              class="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] focus:outline-none focus:border-primary" />
+              class="w-full h-10 px-4 rounded-full ui-input" />
             <datalist id="bairrosDatalist"></datalist>
           </div>
           <div>
-            <label for="inputFonte" class="block font-semibold text-[#374151] mb-1">Origem</label>
-            <select id="inputFonte" class="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] bg-white">
+            <label for="inputFonte" class="block font-medium text-[#202020] mb-1.5">Origem</label>
+            <select id="inputFonte" class="w-full h-10 px-4 rounded-full ui-input">
               <option value="salão">salão</option>
               <option value="delivery">delivery</option>
               <option value="whatsapp">whatsapp</option>
@@ -632,82 +1248,82 @@
             </select>
           </div>
         </div>
-        <label class="flex items-center justify-between p-3 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] cursor-pointer">
-          <span class="font-semibold text-[#374151]">Aceita receber promoções</span>
-          <input id="inputPromocoes" type="checkbox" checked class="h-4 w-4 accent-[#F65E35]" />
+        <label class="flex items-center justify-between p-3.5 rounded-2xl bg-[#FBF6F9] border border-[#E9E3E9] cursor-pointer">
+          <span class="font-medium text-[#202020]">Aceita receber promoções</span>
+          <input id="inputPromocoes" type="checkbox" checked class="ui-checkbox" />
         </label>
         <div class="pt-2 flex justify-end gap-2">
-          <button type="button" onclick="fecharModal('modalCliente')" class="px-4 py-2 rounded-xl border border-[#E5E7EB] font-semibold text-[#374151] cursor-pointer">Cancelar</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-primary text-white font-bold cursor-pointer">Salvar</button>
+          <button type="button" onclick="fecharModal('modalCliente')" class="btn-secondary px-5 py-2.5 font-medium cursor-pointer">Cancelar</button>
+          <button type="submit" class="btn-primary px-6 py-2.5 font-semibold cursor-pointer">Salvar</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- MODAL: CONFIRMAR EXCLUSÃO -->
-  <div id="modalExclusao" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-[1px] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity">
-    <div id="modalExclusaoBox" class="bg-white rounded-2xl border border-[#E5E7EB] shadow-xl w-full max-w-sm p-6 scale-95 transition-transform">
-      <h3 class="text-base font-bold text-[#111827]">Excluir Cliente</h3>
-      <p class="text-xs text-[#6B7280] mt-2">
-        Tem certeza que deseja excluir <strong id="deleteClientName" class="text-[#111827]"></strong>
+  <div id="modalExclusao" class="fixed inset-0 z-50 bg-[#202020]/35 backdrop-blur-[3px] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity">
+    <div id="modalExclusaoBox" class="bg-white rounded-[28px] border border-white/90 shadow-[0_24px_64px_rgba(204,73,143,0.18),0_6px_20px_rgba(32,32,32,0.06)] w-full max-w-sm p-6 scale-95 transition-transform">
+      <h3 class="text-base font-bold text-[#202020]">Excluir Cliente</h3>
+      <p class="text-xs text-[#77717A] mt-2">
+        Tem certeza que deseja excluir <strong id="deleteClientName" class="text-[#202020] font-semibold"></strong>
         (<span id="deleteClientCpf" class="font-mono"></span>)?
       </p>
       <div class="mt-5 flex justify-end gap-2 text-xs">
-        <button type="button" onclick="fecharModal('modalExclusao')" class="px-4 py-2 rounded-xl border border-[#E5E7EB] font-semibold text-[#374151] cursor-pointer">Cancelar</button>
-        <button id="btnConfirmDelete" type="button" class="px-4 py-2 rounded-xl bg-chart-red text-white font-bold cursor-pointer">Excluir</button>
+        <button type="button" onclick="fecharModal('modalExclusao')" class="btn-secondary px-4 py-2 font-medium cursor-pointer">Cancelar</button>
+        <button id="btnConfirmDelete" type="button" class="px-5 py-2 rounded-full bg-[#D94F91] hover:bg-[#C23E7D] active:scale-98 text-white font-semibold transition-all cursor-pointer">Excluir</button>
       </div>
     </div>
   </div>
 
   <!-- MODAL: FICHA DO CLIENTE + HISTÓRICO DE PEDIDOS -->
-  <div id="modalDetalhes" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-[1px] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity">
-    <div id="modalDetalhesBox" class="bg-white rounded-2xl border border-[#E5E7EB] shadow-xl w-full max-w-2xl overflow-hidden scale-95 transition-transform">
-      <div class="px-6 py-4 border-b border-[#E5E7EB] flex items-center justify-between">
+  <div id="modalDetalhes" class="fixed inset-0 z-50 bg-[#202020]/35 backdrop-blur-[3px] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity">
+    <div id="modalDetalhesBox" class="bg-white rounded-[28px] border border-white/90 shadow-[0_24px_64px_rgba(204,73,143,0.18),0_6px_20px_rgba(32,32,32,0.06)] w-full max-w-2xl overflow-hidden scale-95 transition-transform">
+      <div class="px-6 py-4 border-b border-[#E9E3E9]/80 flex items-center justify-between bg-[#FBF6F9]">
         <div class="flex items-center gap-3">
-          <div id="detailIniciais" class="w-10 h-10 rounded-xl bg-accent-orange-light text-accent-orange font-bold flex items-center justify-center text-sm">CL</div>
+          <div id="detailIniciais" class="w-10 h-10 rounded-full bg-[#F4D4E6] text-[#CC498F] font-semibold flex items-center justify-center text-sm">CL</div>
           <div>
-            <h3 id="detailNome" class="text-base font-bold text-[#111827]">Cliente</h3>
+            <h3 id="detailNome" class="text-base font-semibold text-[#202020]">Cliente</h3>
             <div class="flex items-center gap-2 mt-0.5">
-              <span id="detailFonteBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#F3F4F6] text-[#374151]">salão</span>
+              <span id="detailFonteBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-[#F4D4E6]/70 text-[#CC498F]">salão</span>
               <span id="detailPromocoes"></span>
             </div>
           </div>
         </div>
-        <button type="button" onclick="fecharModal('modalDetalhes')" class="text-[#6B7280] hover:text-[#111827] cursor-pointer">✕</button>
+        <button type="button" onclick="fecharModal('modalDetalhes')" class="w-7 h-7 rounded-full hover:bg-[#F4D4E6] text-[#77717A] hover:text-[#CC498F] flex items-center justify-center transition-colors cursor-pointer">✕</button>
       </div>
       <div class="p-6 space-y-4 text-xs">
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F9FAFB] p-3.5 rounded-xl border border-[#E5E7EB]">
-          <div><p class="text-[#6B7280]">CPF</p><p id="detailCpf" class="font-mono font-bold text-[#111827] mt-0.5">-</p></div>
-          <div><p class="text-[#6B7280]">Telefone</p><p id="detailTelefone" class="font-semibold text-[#111827] mt-0.5">-</p></div>
-          <div><p class="text-[#6B7280]">Bairro</p><p id="detailBairro" class="font-semibold text-[#111827] mt-0.5">-</p></div>
-          <div><p class="text-[#6B7280]">Cadastro</p><p id="detailCadastro" class="font-semibold text-[#111827] mt-0.5">-</p></div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F7F5F8] p-3.5 rounded-xl border border-[#E9E3E9]">
+          <div><p class="text-[#77717A]">CPF</p><p id="detailCpf" class="font-mono font-semibold text-[#202020] mt-0.5">-</p></div>
+          <div><p class="text-[#77717A]">Telefone</p><p id="detailTelefone" class="font-medium text-[#202020] mt-0.5">-</p></div>
+          <div><p class="text-[#77717A]">Bairro</p><p id="detailBairro" class="font-medium text-[#202020] mt-0.5">-</p></div>
+          <div><p class="text-[#77717A]">Cadastro</p><p id="detailCadastro" class="font-medium text-[#202020] mt-0.5">-</p></div>
         </div>
 
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <span class="font-bold text-[#111827]">Histórico de Pedidos</span>
-            <span id="detailPedidosCountBadge" class="px-2 py-0.5 rounded-full bg-[#F3F4F6] font-bold text-[10px]">0 pedidos</span>
+            <span class="font-semibold text-[#202020]">Histórico de Pedidos</span>
+            <span id="detailPedidosCountBadge" class="px-2.5 py-0.5 rounded-full bg-[#F4D4E6] text-[#CC498F] font-semibold text-[10px]">0 pedidos</span>
           </div>
           <div class="flex items-center gap-3">
-            <span id="detailGastoTotalAcumulado" class="font-bold text-accent-orange">Total acumulado: R$ 0,00</span>
+            <span id="detailGastoTotalAcumulado" class="font-semibold text-[#CC498F]">Total acumulado: R$ 0,00</span>
             <a id="detailWppBtn" href="#" target="_blank" rel="noopener noreferrer"
-              class="px-3 py-1.5 rounded-full bg-[#ECFDF5] text-[#065F46] font-bold hover:opacity-90">WhatsApp</a>
+              class="px-3.5 py-1.5 rounded-full bg-[#EEFBF1] text-[#1F7A36] border border-[#55C96B]/40 font-semibold hover:opacity-90">WhatsApp</a>
           </div>
         </div>
 
-        <div class="border border-[#E5E7EB] rounded-xl overflow-hidden max-h-56 overflow-y-auto">
+        <div class="border border-[#E9E3E9] rounded-xl overflow-hidden max-h-56 overflow-y-auto">
           <table class="w-full text-left text-xs">
-            <thead class="bg-[#F9FAFB] border-b border-[#E5E7EB] text-[10px] uppercase text-[#6B7280]">
-              <tr>
-                <th class="py-2 px-3">ID</th>
-                <th class="py-2 px-3">Data</th>
-                <th class="py-2 px-3">Canal</th>
-                <th class="py-2 px-3">Unidade</th>
-                <th class="py-2 px-3">Itens</th>
-                <th class="py-2 px-3 text-right">Total</th>
+            <thead>
+              <tr class="bg-[#202020] text-[10px] font-medium uppercase text-white">
+                <th class="py-2.5 px-3">ID</th>
+                <th class="py-2.5 px-3">Data</th>
+                <th class="py-2.5 px-3">Canal</th>
+                <th class="py-2.5 px-3">Unidade</th>
+                <th class="py-2.5 px-3">Itens</th>
+                <th class="py-2.5 px-3 text-right">Total</th>
               </tr>
             </thead>
-            <tbody id="detailPedidosTableBody" class="divide-y divide-[#F3F4F6]"></tbody>
+            <tbody id="detailPedidosTableBody" class="divide-y divide-[#E9E3E9]/70 bg-white"></tbody>
           </table>
         </div>
       </div>
@@ -745,11 +1361,11 @@
     };
 
     const AVATAR_CORES = [
-      { bg: 'bg-[#EFF6FF]', text: 'text-[#0030D6]' },
-      { bg: 'bg-[#FFF0EB]', text: 'text-[#F65E35]' },
-      { bg: 'bg-[#FEF3C7]', text: 'text-[#B45309]' },
-      { bg: 'bg-[#ECFDF5]', text: 'text-[#065F46]' },
-      { bg: 'bg-[#F5F3FF]', text: 'text-[#7C3AED]' }
+      { bg: 'bg-[#F4D4E6]', text: 'text-[#CC498F]' },
+      { bg: 'bg-[#EDE6F8]', text: 'text-[#7650B8]' },
+      { bg: 'bg-[#E4F6FA]', text: 'text-[#2898B5]' },
+      { bg: 'bg-[#FEF6E0]', text: 'text-[#B57B00]' },
+      { bg: 'bg-[#EEFBF1]', text: 'text-[#2C8E40]' }
     ];
 
     function sanitizarTextoApi(valor) {
@@ -793,6 +1409,15 @@
       return sanitizarTextoApi(fallbackMsg || `Erro HTTP ${res.status}`);
     }
 
+    function alternarSidebar() {
+      const sidebar = document.getElementById('appSidebar');
+      if (!sidebar) return;
+      const recolhida = sidebar.classList.toggle('sidebar-collapsed');
+      sidebar.classList.toggle('w-[204px]', !recolhida);
+      sidebar.classList.toggle('w-[78px]', recolhida);
+      setTimeout(redimensionarGraficosPlotly, 210);
+    }
+
     function navegarTela(nomeTela) {
       state.telaAtiva = nomeTela;
 
@@ -803,22 +1428,39 @@
       const sideBtnResumo = document.getElementById('sideBtnResumo');
       const sideBtnClientes = document.getElementById('sideBtnClientes');
 
+      const tabAtivo = 'login-cta-grad flex items-center gap-1.5 px-4 sm:px-5 py-1.5 rounded-full text-xs font-semibold transition-all text-white cursor-pointer';
+      const tabInativo = 'flex items-center gap-1.5 px-4 sm:px-5 py-1.5 rounded-full text-xs font-medium text-[#77717A] hover:text-[#202020] transition-all cursor-pointer';
+      const sideAtivo = 'sidebar-nav-btn relative w-full h-11 px-3.5 rounded-full bg-[#F4D4E6]/75 text-[#CC498F] font-semibold text-xs flex items-center justify-between gap-2 transition-all cursor-pointer';
+      const sideInativo = 'sidebar-nav-btn relative w-full h-11 px-3.5 rounded-full text-[#77717A] hover:bg-[#F9EAF2]/60 hover:text-[#202020] font-medium text-xs flex items-center justify-between gap-2 transition-all cursor-pointer';
+
       if (nomeTela === 'resumo') {
         if (viewResumo) viewResumo.classList.remove('hidden');
         if (viewClientes) viewClientes.classList.add('hidden');
-        if (tabResumoBtn) tabResumoBtn.className = 'flex items-center gap-1.5 px-3.5 sm:px-5 py-2 rounded-full text-xs font-bold transition-all bg-primary text-white shadow-pill cursor-pointer';
-        if (tabClientesBtn) tabClientesBtn.className = 'flex items-center gap-1.5 px-3.5 sm:px-5 py-2 rounded-full text-xs font-semibold text-[#6B7280] hover:text-[#111827] transition-all cursor-pointer';
-        if (sideBtnResumo) sideBtnResumo.className = 'w-11 h-11 rounded-2xl bg-primary text-white flex items-center justify-center shadow-sm relative group transition-all cursor-pointer';
-        if (sideBtnClientes) sideBtnClientes.className = 'w-11 h-11 rounded-2xl text-[#6B7280] hover:bg-[#F0F1F3] hover:text-[#111827] flex items-center justify-center transition-all relative cursor-pointer';
+        if (tabResumoBtn) tabResumoBtn.className = tabAtivo;
+        if (tabClientesBtn) tabClientesBtn.className = tabInativo;
+        if (sideBtnResumo) {
+          sideBtnResumo.className = sideAtivo.replace('justify-between ', '');
+          sideBtnResumo.querySelector('.sidebar-active-bar')?.classList.remove('hidden');
+        }
+        if (sideBtnClientes) {
+          sideBtnClientes.className = sideInativo;
+          sideBtnClientes.querySelector('.sidebar-active-bar')?.classList.add('hidden');
+        }
         renderizarTelaResumo();
         redimensionarGraficosPlotly();
       } else {
         if (viewResumo) viewResumo.classList.add('hidden');
         if (viewClientes) viewClientes.classList.remove('hidden');
-        if (tabResumoBtn) tabResumoBtn.className = 'flex items-center gap-1.5 px-3.5 sm:px-5 py-2 rounded-full text-xs font-semibold text-[#6B7280] hover:text-[#111827] transition-all cursor-pointer';
-        if (tabClientesBtn) tabClientesBtn.className = 'flex items-center gap-1.5 px-3.5 sm:px-5 py-2 rounded-full text-xs font-bold transition-all bg-primary text-white shadow-pill cursor-pointer';
-        if (sideBtnResumo) sideBtnResumo.className = 'w-11 h-11 rounded-2xl text-[#6B7280] hover:bg-[#F0F1F3] hover:text-[#111827] flex items-center justify-center transition-all relative cursor-pointer';
-        if (sideBtnClientes) sideBtnClientes.className = 'w-11 h-11 rounded-2xl bg-primary text-white flex items-center justify-center shadow-sm relative group transition-all cursor-pointer';
+        if (tabResumoBtn) tabResumoBtn.className = tabInativo;
+        if (tabClientesBtn) tabClientesBtn.className = tabAtivo;
+        if (sideBtnResumo) {
+          sideBtnResumo.className = sideInativo.replace('justify-between ', '');
+          sideBtnResumo.querySelector('.sidebar-active-bar')?.classList.add('hidden');
+        }
+        if (sideBtnClientes) {
+          sideBtnClientes.className = sideAtivo;
+          sideBtnClientes.querySelector('.sidebar-active-bar')?.classList.remove('hidden');
+        }
         renderizarTabelaClientes();
       }
     }
@@ -901,13 +1543,13 @@
       if (!pill || !dot || !text) return;
 
       if (online) {
-        pill.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0] shadow-sm select-none';
-        dot.className = 'w-2 h-2 rounded-full bg-[#10B981] animate-pulse';
+        pill.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#EEFBF1] text-[#1F7A36] border border-[#55C96B]/40 select-none';
+        dot.className = 'w-2 h-2 rounded-full bg-[#55C96B] animate-pulse';
         text.textContent = 'Conectado à API';
         if (banner) banner.classList.add('hidden');
       } else {
-        pill.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] shadow-sm select-none';
-        dot.className = 'w-2 h-2 rounded-full bg-[#F59E0B]';
+        pill.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#FEF6E0] text-[#9A6B00] border border-[#F2BE39]/45 select-none';
+        dot.className = 'w-2 h-2 rounded-full bg-[#F2BE39]';
         text.textContent = 'API indisponível';
         if (banner) banner.classList.remove('hidden');
       }
@@ -1016,7 +1658,7 @@
         state.rankingVendas = null;
         tbody.innerHTML = `
           <tr>
-            <td colspan="6" class="py-4 text-center text-xs text-[#9CA3AF]">
+            <td colspan="6" class="py-4 text-center text-xs text-[#77717A]">
               Ranking indisponível com a API desconectada.
             </td>
           </tr>
@@ -1036,7 +1678,7 @@
         if (top10.length === 0) {
           tbody.innerHTML = `
             <tr>
-              <td colspan="6" class="py-4 text-center text-xs text-[#9CA3AF]">
+              <td colspan="6" class="py-4 text-center text-xs text-[#77717A]">
                 Nenhum cliente encontrado no ranking no momento.
               </td>
             </tr>
@@ -1049,18 +1691,18 @@
           const nivelTexto = String(c.nivel ?? 'Regular');
           const isVip = nivelTexto.trim().toUpperCase() === 'VIP';
           const badgeNivel = isVip
-            ? 'bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/40'
-            : 'bg-[#F3F4F6] text-[#4B5563] border border-[#E5E7EB]';
+            ? 'bg-[#FEF6E0] text-[#9A6B00] border border-[#F2BE39]/45'
+            : 'bg-[#F7F5F8] text-[#77717A] border border-[#E9E3E9]';
 
           return `
-            <tr class="hover:bg-[#F9FAFB] transition-colors">
-              <td class="py-2 px-3 font-mono text-[#6B7280] tabular-nums">#${idx + 1}</td>
-              <td class="py-2 px-3 font-semibold text-[#111827]">${escapeHtml(c.nome ?? '—')}</td>
-              <td class="py-2 px-3 text-[#4B5563]">${escapeHtml(c.bairro ?? '—')}</td>
-              <td class="py-2 px-3 text-right text-[#4B5563] tabular-nums">${escapeHtml(c.pedidos ?? 0)}</td>
-              <td class="py-2 px-3 text-right font-bold text-[#111827] tabular-nums">${escapeHtml(formatarValorEstatisticaBRL(c.gasto_total))}</td>
-              <td class="py-2 px-3 text-right">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgeNivel}">
+            <tr class="hover:bg-[#F9EAF2]/45 transition-colors">
+              <td class="py-2.5 px-4 font-mono text-[#77717A] tabular-nums">#${idx + 1}</td>
+              <td class="py-2.5 px-4 font-semibold text-[#202020]">${escapeHtml(c.nome ?? '—')}</td>
+              <td class="py-2.5 px-4 text-[#77717A]">${escapeHtml(c.bairro ?? '—')}</td>
+              <td class="py-2.5 px-4 text-right text-[#77717A] tabular-nums">${escapeHtml(c.pedidos ?? 0)}</td>
+              <td class="py-2.5 px-4 text-right font-semibold text-[#202020] tabular-nums">${escapeHtml(formatarValorEstatisticaBRL(c.gasto_total))}</td>
+              <td class="py-2.5 px-4 text-right">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${badgeNivel}">
                   ${escapeHtml(nivelTexto)}
                 </span>
               </td>
@@ -1074,7 +1716,7 @@
         tbody.innerHTML = `
           <tr>
             <td colspan="6" class="py-4 text-center">
-              <p class="text-xs font-medium text-[#6B7280]">Não foi possível carregar o ranking de clientes no momento.</p>
+              <p class="text-xs font-medium text-[#77717A]">Não foi possível carregar o ranking de clientes no momento.</p>
             </td>
           </tr>
         `;
@@ -1100,7 +1742,7 @@
         if (inativos.length === 0) {
           tbody.innerHTML = `
             <tr>
-              <td colspan="7" class="py-4 text-center text-xs text-[#9CA3AF]">
+              <td colspan="7" class="py-4 text-center text-xs text-[#77717A]">
                 Nenhum cliente inativo encontrado no momento.
               </td>
             </tr>
@@ -1115,32 +1757,32 @@
           const whatsappUrl = telNumeros.length >= 10 ? `https://wa.me/55${telNumeros}?text=${msgWpp}` : null;
           const isAlta = String(c.prioridade || '').toLowerCase() === 'alta';
           const badgePrioridade = isAlta
-            ? 'bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]'
-            : 'bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]';
+            ? 'bg-[#FDF2F8] text-[#B83D7F] border border-[#D94F91]/35'
+            : 'bg-[#FEF6E0] text-[#9A6B00] border border-[#F2BE39]/45';
 
           return `
-            <tr class="hover:bg-[#F9FAFB] transition-colors">
-              <td class="py-2 px-3 font-semibold text-[#111827]">${escapeHtml(c.nome ?? '—')}</td>
-              <td class="py-2 px-3 text-[#4B5563]">${escapeHtml(c.bairro || '—')}</td>
-              <td class="py-2 px-3 text-[#6B7280] tabular-nums">${escapeHtml(c.ultimo_pedido || 'Nunca pediu')}</td>
-              <td class="py-2 px-3 text-right font-bold text-accent-orange tabular-nums">${escapeHtml(c.dias_sem_pedir ?? 0)} dias</td>
-              <td class="py-2 px-3 text-right font-bold text-[#111827] tabular-nums">${escapeHtml(formatarValorEstatisticaBRL(c.gasto_total))}</td>
-              <td class="py-2 px-3 text-center">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgePrioridade}">
+            <tr class="hover:bg-[#F9EAF2]/45 transition-colors">
+              <td class="py-2.5 px-4 font-semibold text-[#202020]">${escapeHtml(c.nome ?? '—')}</td>
+              <td class="py-2.5 px-4 text-[#77717A]">${escapeHtml(c.bairro || '—')}</td>
+              <td class="py-2.5 px-4 text-[#77717A] tabular-nums">${escapeHtml(c.ultimo_pedido || 'Nunca pediu')}</td>
+              <td class="py-2.5 px-4 text-right font-semibold text-[#CC498F] tabular-nums">${escapeHtml(c.dias_sem_pedir ?? 0)} dias</td>
+              <td class="py-2.5 px-4 text-right font-semibold text-[#202020] tabular-nums">${escapeHtml(formatarValorEstatisticaBRL(c.gasto_total))}</td>
+              <td class="py-2.5 px-4 text-center">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${badgePrioridade}">
                   ${escapeHtml(c.prioridade || 'Média')}
                 </span>
               </td>
-              <td class="py-2 px-3 text-right">
+              <td class="py-2.5 px-4 text-right">
                 ${whatsappUrl ? `
                   <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0] hover:opacity-90 transition-all"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#EEFBF1] text-[#1F7A36] border border-[#55C96B]/40 hover:opacity-90 transition-all"
                     title="Enviar campanha no WhatsApp para ${escapeHtml(c.nome ?? '')}">
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
                     </svg>
                     WhatsApp
                   </a>
-                ` : '<span class="text-[11px] text-[#9CA3AF]">Sem telefone</span>'}
+                ` : '<span class="text-[11px] text-[#77717A]">Sem telefone</span>'}
               </td>
             </tr>
           `;
@@ -1151,8 +1793,8 @@
         tbody.innerHTML = `
           <tr>
             <td colspan="7" class="py-4 text-center">
-              <p class="text-xs font-medium text-[#6B7280]">Não foi possível carregar os clientes inativos no momento.</p>
-              <p class="text-[11px] text-[#9CA3AF] mt-1">Verifique se o servidor da API está em execução e tente recarregar.</p>
+              <p class="text-xs font-medium text-[#77717A]">Não foi possível carregar os clientes inativos no momento.</p>
+              <p class="text-[11px] text-[#77717A] mt-1">Verifique se o servidor da API está em execução e tente recarregar.</p>
             </td>
           </tr>
         `;
@@ -1221,9 +1863,9 @@
         if (elMediana) elMediana.textContent = '--';
         if (elDesvio) elDesvio.textContent = '--';
         if (elP90) elP90.textContent = '--';
-        if (elPorTipo) elPorTipo.innerHTML = `<span class="text-xs text-[#9CA3AF]">Sem dados disponíveis.</span>`;
-        if (tbodyUnidades) tbodyUnidades.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-xs text-[#9CA3AF]">Sem dados de unidades.</td></tr>`;
-        if (tbodyRanking) tbodyRanking.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-xs text-[#9CA3AF]">Sem dados de ranking.</td></tr>`;
+        if (elPorTipo) elPorTipo.innerHTML = `<span class="text-xs text-[#77717A]">Sem dados disponíveis.</span>`;
+        if (tbodyUnidades) tbodyUnidades.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-xs text-[#77717A]">Sem dados de unidades.</td></tr>`;
+        if (tbodyRanking) tbodyRanking.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-xs text-[#77717A]">Sem dados de ranking.</td></tr>`;
         return;
       }
 
@@ -1236,31 +1878,31 @@
         if (resumo.por_tipo && Object.keys(resumo.por_tipo).length > 0) {
           const entries = Object.entries(resumo.por_tipo).sort((a, b) => b[1] - a[1]);
           elPorTipo.innerHTML = entries.map(([tipo, valor]) => `
-            <div class="flex items-center justify-between text-xs py-1.5 border-b border-[#F3F4F6] last:border-0">
-              <span class="capitalize font-medium text-[#374151]">${escapeHtml(tipo)}</span>
-              <span class="font-bold text-[#111827] tabular-nums">${formatarMoeda(valor)}</span>
+            <div class="flex items-center justify-between text-xs py-1.5 border-b border-[#E9E3E9]/70 last:border-0">
+              <span class="capitalize font-medium text-[#202020]">${escapeHtml(tipo)}</span>
+              <span class="font-semibold text-[#202020] tabular-nums">${formatarMoeda(valor)}</span>
             </div>
           `).join('');
         } else {
-          elPorTipo.innerHTML = `<span class="text-xs text-[#9CA3AF]">Sem dados por canal.</span>`;
+          elPorTipo.innerHTML = `<span class="text-xs text-[#77717A]">Sem dados por canal.</span>`;
         }
       }
 
       if (tbodyUnidades) {
         const unidades = Array.isArray(dados.unidades) ? dados.unidades.filter(u => u && typeof u === 'object') : [];
         tbodyUnidades.innerHTML = unidades.length === 0
-          ? `<tr><td colspan="4" class="py-4 text-center text-xs text-[#9CA3AF]">Sem dados de unidades.</td></tr>`
+          ? `<tr><td colspan="4" class="py-4 text-center text-xs text-[#77717A]">Sem dados de unidades.</td></tr>`
           : unidades.map((u, idx) => `
-            <tr class="hover:bg-[#F9FAFB] transition-colors">
-              <td class="py-2.5 px-3 font-semibold text-[#111827]">
+            <tr class="hover:bg-[#F9EAF2]/45 transition-colors">
+              <td class="py-2.5 px-3 font-semibold text-[#202020]">
                 <span class="inline-flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full ${idx === 0 ? 'bg-accent-orange' : 'bg-chart-blue'}"></span>
+                  <span class="w-2 h-2 rounded-full ${idx === 0 ? 'bg-[#CC498F]' : 'bg-[#7650B8]'}"></span>
                   ${escapeHtml(u.unidade ?? '—')}
                 </span>
               </td>
-              <td class="py-2.5 px-3 text-right font-bold text-[#111827] tabular-nums">${escapeHtml(formatarValorEstatisticaBRL(u.faturamento))}</td>
-              <td class="py-2.5 px-3 text-right text-[#4B5563] tabular-nums">${escapeHtml(u.pedidos ?? 0)}</td>
-              <td class="py-2.5 px-3 text-right text-[#4B5563] tabular-nums">${escapeHtml(formatarValorEstatisticaBRL(u.ticket_medio))}</td>
+              <td class="py-2.5 px-3 text-right font-semibold text-[#202020] tabular-nums">${escapeHtml(formatarValorEstatisticaBRL(u.faturamento))}</td>
+              <td class="py-2.5 px-3 text-right text-[#77717A] tabular-nums">${escapeHtml(u.pedidos ?? 0)}</td>
+              <td class="py-2.5 px-3 text-right text-[#77717A] tabular-nums">${escapeHtml(formatarValorEstatisticaBRL(u.ticket_medio))}</td>
             </tr>
           `).join('');
       }
@@ -1268,23 +1910,23 @@
       if (tbodyRanking) {
         const ranking = Array.isArray(dados.ranking_clientes) ? dados.ranking_clientes.filter(c => c && typeof c === 'object') : [];
         tbodyRanking.innerHTML = ranking.length === 0
-          ? `<tr><td colspan="5" class="py-4 text-center text-xs text-[#9CA3AF]">Sem dados de ranking.</td></tr>`
+          ? `<tr><td colspan="5" class="py-4 text-center text-xs text-[#77717A]">Sem dados de ranking.</td></tr>`
           : ranking.map((c, idx) => {
             const isVip = String(c.nivel || '').trim().toUpperCase() === 'VIP';
             const badgeNivel = isVip
-              ? 'bg-accent-orange-light text-accent-orange border border-accent-orange/20'
-              : 'bg-[#F0F1F3] text-[#4B5563]';
+              ? 'bg-[#F4D4E6] text-[#CC498F] border border-[#CC498F]/20'
+              : 'bg-[#F7F5F8] text-[#77717A] border border-[#E9E3E9]';
             return `
-              <tr class="hover:bg-[#F9FAFB] transition-colors">
-                <td class="py-2.5 px-3 text-xs font-mono text-[#6B7280] tabular-nums">#${idx + 1}</td>
+              <tr class="hover:bg-[#F9EAF2]/45 transition-colors">
+                <td class="py-2.5 px-3 text-xs font-mono text-[#77717A] tabular-nums">#${idx + 1}</td>
                 <td class="py-2.5 px-3">
-                  <div class="font-bold text-[#111827] text-xs">${escapeHtml(c.nome ?? '—')}</div>
-                  <div class="text-[10px] text-[#6B7280]">${escapeHtml(c.bairro ?? '—')}</div>
+                  <div class="font-semibold text-[#202020] text-xs">${escapeHtml(c.nome ?? '—')}</div>
+                  <div class="text-[10px] text-[#77717A]">${escapeHtml(c.bairro ?? '—')}</div>
                 </td>
-                <td class="py-2.5 px-3 text-right text-xs text-[#4B5563] tabular-nums">${escapeHtml(c.pedidos ?? 0)}</td>
-                <td class="py-2.5 px-3 text-right text-xs font-extrabold text-[#111827] tabular-nums">${escapeHtml(formatarValorEstatisticaBRL(c.gasto_total))}</td>
+                <td class="py-2.5 px-3 text-right text-xs text-[#77717A] tabular-nums">${escapeHtml(c.pedidos ?? 0)}</td>
+                <td class="py-2.5 px-3 text-right text-xs font-semibold text-[#202020] tabular-nums">${escapeHtml(formatarValorEstatisticaBRL(c.gasto_total))}</td>
                 <td class="py-2.5 px-3 text-right">
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgeNivel}">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${badgeNivel}">
                     ${escapeHtml(c.nivel ?? 'Regular')}
                   </span>
                 </td>
@@ -1301,7 +1943,52 @@
     ];
 
     function mensagemGrafico(elemento, texto) {
-      elemento.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-[#9CA3AF] text-center px-4">${escapeHtml(texto)}</div>`;
+      elemento.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-[#77717A] text-center px-4">${escapeHtml(texto)}</div>`;
+    }
+
+    function harmonizarGraficoDesignSystem(nome, fig) {
+      const mapaCores = {
+        '#F65E35': '#CC498F',
+        '#0030D6': '#7650B8',
+        '#18181B': '#43B9D5'
+      };
+      const colorway = ['#CC498F', '#7650B8', '#43B9D5', '#F2BE39', '#F39A35'];
+
+      const traces = Array.isArray(fig.data) ? fig.data.map((trace, idx) => {
+        const t = { ...trace };
+        if (t.type === 'scatter') {
+          const cor = (t.line && mapaCores[String(t.line.color).toUpperCase()]) || colorway[idx % colorway.length];
+          t.line = { ...(t.line || {}), color: cor, shape: 'spline', smoothing: 0.7 };
+          if (t.marker) t.marker = { ...t.marker, color: cor };
+          if (t.fill === 'tozeroy') t.fillcolor = 'rgba(204, 73, 143, 0.14)';
+        } else if (t.type === 'bar') {
+          if (nome === 'faturamento-por-unidade') {
+            const qtd = Array.isArray(t.x) ? t.x.length : 1;
+            t.marker = {
+              ...(t.marker || {}),
+              color: Array.from({ length: qtd }, (_, i) => (i === 0 ? '#CC498F' : '#7650B8')),
+              cornerradius: 6
+            };
+          } else {
+            const raw = t.marker && t.marker.color ? String(t.marker.color).toUpperCase() : '';
+            const cor = mapaCores[raw] || colorway[idx % colorway.length];
+            t.marker = { ...(t.marker || {}), color: cor, cornerradius: 5 };
+          }
+        }
+        return t;
+      }) : [];
+
+      const layoutBase = fig.layout || {};
+      const layoutEstilizado = {
+        ...layoutBase,
+        colorway,
+        font: { ...(layoutBase.font || {}), family: 'Urbanist, sans-serif', size: 11, color: '#77717A' },
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        xaxis: { ...(layoutBase.xaxis || {}), linecolor: '#E9E3E9', tickfont: { color: '#77717A' } },
+        yaxis: { ...(layoutBase.yaxis || {}), gridcolor: '#F2ECF4', tickfont: { color: '#77717A' } }
+      };
+      return { traces, layoutEstilizado };
     }
 
     async function carregarGraficosPlotly() {
@@ -1319,7 +2006,8 @@
           if (!res.ok) throw new Error(await lerErroApi(res, `HTTP ${res.status}`));
           const fig = sanitizarDadosApi(await res.json());
           if (!elemento.data) elemento.innerHTML = '';
-          Plotly.react(elemento, fig.data, fig.layout, { responsive: true, displayModeBar: false });
+          const { traces, layoutEstilizado } = harmonizarGraficoDesignSystem(nome, fig);
+          Plotly.react(elemento, traces, layoutEstilizado, { responsive: true, displayModeBar: false });
         } catch (erro) {
           mensagemGrafico(elemento, 'Gráfico indisponível na API.');
         }
@@ -1391,36 +2079,36 @@
 
           containerTipos.innerHTML = `
             <div>
-              <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-medium text-[#111827] flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-chart-blue"></span> Mesa / Salão
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-medium text-[#202020] flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#7650B8]"></span> Mesa / Salão
                 </span>
-                <span class="font-bold text-[#111827] tabular-nums">${mesaCount} pedidos (${pMesa}%)</span>
+                <span class="font-semibold text-[#202020] tabular-nums">${mesaCount} pedidos (${pMesa}%)</span>
               </div>
-              <div class="w-full h-2.5 bg-[#F0F1F3] rounded-full overflow-hidden">
-                <div class="h-full bg-chart-blue rounded-full transition-all duration-500" style="width: ${pMesa}%;"></div>
+              <div class="w-full h-2.5 bg-[#F7F5F8] rounded-full overflow-hidden">
+                <div class="h-full bg-[#7650B8] rounded-full transition-all duration-500" style="width: ${pMesa}%;"></div>
               </div>
             </div>
             <div>
-              <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-medium text-[#111827] flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-accent-orange"></span> Delivery
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-medium text-[#202020] flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#CC498F]"></span> Delivery
                 </span>
-                <span class="font-bold text-[#111827] tabular-nums">${deliveryCount} pedidos (${pDelivery}%)</span>
+                <span class="font-semibold text-[#202020] tabular-nums">${deliveryCount} pedidos (${pDelivery}%)</span>
               </div>
-              <div class="w-full h-2.5 bg-[#F0F1F3] rounded-full overflow-hidden">
+              <div class="w-full h-2.5 bg-[#F7F5F8] rounded-full overflow-hidden">
                 <div class="h-full striped-bar-orange rounded-full transition-all duration-500" style="width: ${pDelivery}%;"></div>
               </div>
             </div>
             <div>
-              <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-medium text-[#111827] flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#18181B]"></span> Retirada no Balcão
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-medium text-[#202020] flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#43B9D5]"></span> Retirada no Balcão
                 </span>
-                <span class="font-bold text-[#111827] tabular-nums">${balcaoCount} pedidos (${pBalcao}%)</span>
+                <span class="font-semibold text-[#202020] tabular-nums">${balcaoCount} pedidos (${pBalcao}%)</span>
               </div>
-              <div class="w-full h-2.5 bg-[#F0F1F3] rounded-full overflow-hidden">
-                <div class="h-full bg-[#18181B] rounded-full transition-all duration-500" style="width: ${pBalcao}%;"></div>
+              <div class="w-full h-2.5 bg-[#F7F5F8] rounded-full overflow-hidden">
+                <div class="h-full bg-[#43B9D5] rounded-full transition-all duration-500" style="width: ${pBalcao}%;"></div>
               </div>
             </div>
           `;
@@ -1431,7 +2119,7 @@
             else elCanalPred.textContent = 'Balcão';
           }
         } else {
-          containerTipos.innerHTML = `<p class="text-xs text-[#9CA3AF]">Nenhum pedido encontrado.</p>`;
+          containerTipos.innerHTML = `<p class="text-xs text-[#77717A]">Nenhum pedido encontrado.</p>`;
           if (elCanalPred) elCanalPred.textContent = '—';
         }
       }
@@ -1451,14 +2139,14 @@
 
           containerUnidades.innerHTML = ordenadas.map(([unidade, qtd], idx) => {
             const p = Math.round((qtd / totalPedidos) * 100);
-            const barClass = idx === 0 ? 'bg-accent-orange' : 'bg-primary';
+            const barClass = idx === 0 ? 'bg-[#CC498F]' : idx === 1 ? 'bg-[#7650B8]' : 'bg-[#43B9D5]';
             return `
               <div>
-                <div class="flex items-center justify-between text-xs mb-1">
-                  <span class="font-medium text-[#111827]">${escapeHtml(unidade)}</span>
-                  <span class="font-bold text-[#111827] tabular-nums">${qtd} pedidos (${p}%)</span>
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <span class="font-medium text-[#202020]">${escapeHtml(unidade)}</span>
+                  <span class="font-semibold text-[#202020] tabular-nums">${qtd} pedidos (${p}%)</span>
                 </div>
-                <div class="w-full h-2.5 bg-[#F0F1F3] rounded-full overflow-hidden">
+                <div class="w-full h-2.5 bg-[#F7F5F8] rounded-full overflow-hidden">
                   <div class="h-full ${barClass} rounded-full transition-all duration-500" style="width: ${Math.round((qtd / maxUnidade) * 100)}%;"></div>
                 </div>
               </div>
@@ -1469,7 +2157,7 @@
             elUnidadeLider.textContent = ordenadas[0][0];
           }
         } else {
-          containerUnidades.innerHTML = `<p class="text-xs text-[#9CA3AF]">Nenhum pedido encontrado.</p>`;
+          containerUnidades.innerHTML = `<p class="text-xs text-[#77717A]">Nenhum pedido encontrado.</p>`;
           if (elUnidadeLider) elUnidadeLider.textContent = '—';
         }
       }
@@ -1499,21 +2187,21 @@
             const fat = itensFaturamento[item] || 0;
             return `
               <div class="py-2.5 flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                  <span class="w-5 h-5 rounded-full bg-[#F0F1F3] text-[#111827] font-bold text-[10px] flex items-center justify-center">${idx + 1}</span>
+                <div class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full ${idx === 0 ? 'bg-[#F4D4E6] text-[#CC498F]' : 'bg-[#F7F5F8] text-[#202020]'} font-semibold text-[10px] flex items-center justify-center">${idx + 1}</span>
                   <div>
-                    <div class="font-bold text-[#111827]">${escapeHtml(item)}</div>
-                    <div class="text-[10px] text-[#6B7280]">${qtd} saídas</div>
+                    <div class="font-semibold text-[#202020]">${escapeHtml(item)}</div>
+                    <div class="text-[10px] text-[#77717A]">${qtd} saídas</div>
                   </div>
                 </div>
-                <div class="font-extrabold text-accent-orange tabular-nums">${formatarMoeda(fat)}</div>
+                <div class="font-semibold text-[#CC498F] tabular-nums">${formatarMoeda(fat)}</div>
               </div>
             `;
           }).join('');
 
           if (elCampeao && topItens[0]) elCampeao.textContent = topItens[0][0];
         } else {
-          containerTopItens.innerHTML = `<p class="text-xs text-[#9CA3AF] py-2">Nenhum item registrado.</p>`;
+          containerTopItens.innerHTML = `<p class="text-xs text-[#77717A] py-2">Nenhum item registrado.</p>`;
           if (elCampeao) elCampeao.textContent = '—';
         }
       }
@@ -1554,7 +2242,7 @@
       }
 
       if (exibidos.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-[#9CA3AF]">Nenhum pedido encontrado.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-[#77717A]">Nenhum pedido encontrado.</td></tr>`;
         return;
       }
 
@@ -1564,27 +2252,27 @@
         const itensResumo = (p.itens || []).map(i => `${i.quantidade}x ${i.item}`).join(', ');
 
         const tipo = (p.tipo || '').toLowerCase();
-        let badgeTipo = 'bg-[#F0F1F3] text-[#374151]';
-        if (tipo.includes('mesa')) badgeTipo = 'bg-[#EFF6FF] text-chart-blue';
-        else if (tipo.includes('delivery')) badgeTipo = 'bg-accent-orange-light text-accent-orange';
-        else if (tipo.includes('balcão') || tipo.includes('balcao')) badgeTipo = 'bg-[#FEF3C7] text-[#92400E]';
+        let badgeTipo = 'bg-[#F7F5F8] text-[#77717A] border border-[#E9E3E9]';
+        if (tipo.includes('mesa')) badgeTipo = 'bg-[#EDE6F8] text-[#7650B8]';
+        else if (tipo.includes('delivery')) badgeTipo = 'bg-[#F4D4E6] text-[#CC498F]';
+        else if (tipo.includes('balcão') || tipo.includes('balcao')) badgeTipo = 'bg-[#FEF6E0] text-[#9A6B00]';
 
         return `
-          <tr class="hover:bg-[#F9FAFB] transition-colors">
-            <td class="py-2.5 px-4 font-mono font-bold text-[#111827]">#${escapeHtml(p.id)}</td>
+          <tr class="hover:bg-[#F9EAF2]/45 transition-colors">
+            <td class="py-2.5 px-4 font-mono font-semibold text-[#202020]">#${escapeHtml(p.id)}</td>
             <td class="py-2.5 px-4">
-              <div class="font-bold text-[#111827]">${escapeHtml(nomeCliente)}</div>
-              <div class="text-[10px] text-[#6B7280] font-mono tabular-nums">${escapeHtml(cpfFormatado)}</div>
+              <div class="font-semibold text-[#202020]">${escapeHtml(nomeCliente)}</div>
+              <div class="text-[10px] text-[#77717A] font-mono tabular-nums">${escapeHtml(cpfFormatado)}</div>
             </td>
-            <td class="py-2.5 px-4 text-[#4B5563]">${escapeHtml(p.unidade || 'Centro')}</td>
+            <td class="py-2.5 px-4 text-[#77717A]">${escapeHtml(p.unidade || 'Centro')}</td>
             <td class="py-2.5 px-4">
-              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgeTipo}">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${badgeTipo}">
                 ${escapeHtml(p.tipo || 'balcão')}
               </span>
             </td>
-            <td class="py-2.5 px-4 text-[#6B7280] max-w-xs truncate" title="${escapeHtml(itensResumo)}">${escapeHtml(itensResumo)}</td>
-            <td class="py-2.5 px-4 font-extrabold text-[#111827] tabular-nums">${formatarMoeda(p.total)}</td>
-            <td class="py-2.5 px-4 text-right text-[11px] text-[#6B7280] tabular-nums">${escapeHtml(p.data_hora || '-')}</td>
+            <td class="py-2.5 px-4 text-[#77717A] max-w-xs truncate" title="${escapeHtml(itensResumo)}">${escapeHtml(itensResumo)}</td>
+            <td class="py-2.5 px-4 font-semibold text-[#202020] tabular-nums">${formatarMoeda(p.total)}</td>
+            <td class="py-2.5 px-4 text-right text-[11px] text-[#77717A] tabular-nums">${escapeHtml(p.data_hora || '-')}</td>
           </tr>
         `;
       }).join('');
@@ -1681,7 +2369,7 @@
           ? `Exibindo ${inicio + 1}–${fim} de ${total} clientes filtrados (${state.clientes.length} no total)`
           : '0 clientes encontrados';
       }
-      if (pageIndicator) pageIndicator.textContent = `Página ${paginaAtual} de ${totalPaginas}`;
+      if (pageIndicator) pageIndicator.textContent = `${paginaAtual} / ${totalPaginas}`;
       if (btnPrev) btnPrev.disabled = paginaAtual <= 1;
       if (btnNext) btnNext.disabled = paginaAtual >= totalPaginas;
 
@@ -1714,39 +2402,39 @@
         const corAvatar = AVATAR_CORES[(inicio + idx) % AVATAR_CORES.length];
 
         const fLower = (cliente.fonte || 'salão').toLowerCase();
-        let fonteBadgeClass = 'bg-[#F0F1F3] text-[#4B5563]';
-        if (fLower.includes('delivery')) fonteBadgeClass = 'bg-accent-orange-light text-accent-orange';
-        else if (fLower.includes('salão') || fLower.includes('salao') || fLower.includes('mesa')) fonteBadgeClass = 'bg-[#EFF6FF] text-chart-blue';
-        else if (fLower.includes('whatsapp') || fLower.includes('zap')) fonteBadgeClass = 'bg-[#ECFDF5] text-status-success';
-        else if (fLower.includes('balcão') || fLower.includes('balcao')) fonteBadgeClass = 'bg-[#FEF3C7] text-[#92400E]';
+        let fonteBadgeClass = 'bg-[#F7F5F8] text-[#77717A]';
+        if (fLower.includes('delivery')) fonteBadgeClass = 'bg-[#F4D4E6] text-[#CC498F]';
+        else if (fLower.includes('salão') || fLower.includes('salao') || fLower.includes('mesa')) fonteBadgeClass = 'bg-[#EDE6F8] text-[#7650B8]';
+        else if (fLower.includes('whatsapp') || fLower.includes('zap')) fonteBadgeClass = 'bg-[#EEFBF1] text-[#2C8E40]';
+        else if (fLower.includes('balcão') || fLower.includes('balcao')) fonteBadgeClass = 'bg-[#FEF6E0] text-[#9A6B00]';
 
         return `
-          <tr class="hover:bg-[#F9FAFB] transition-colors border-b border-[#F3F4F6] group">
+          <tr class="hover:bg-[#F9EAF2]/45 transition-colors border-b border-[#E9E3E9]/70 group">
             <td class="py-3 px-4 text-center">
-              <input type="checkbox" class="client-checkbox rounded text-primary focus:ring-primary h-3.5 w-3.5">
+              <input type="checkbox" class="client-checkbox ui-checkbox">
             </td>
             <td class="py-3 px-4">
               <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-xl ${corAvatar.bg} ${corAvatar.text} flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
+                <div class="w-8 h-8 rounded-full ${corAvatar.bg} ${corAvatar.text} flex items-center justify-center font-semibold text-xs shrink-0">
                   ${escapeHtml(iniciais)}
                 </div>
                 <div>
-                  <div class="font-bold text-[#111827] text-xs">${escapeHtml(cliente.nome)}</div>
-                  <div class="text-[10px] text-[#9CA3AF]">Cadastrado: ${escapeHtml(cliente.cadastrado_em || 'N/D')}</div>
+                  <div class="font-semibold text-[#202020] text-xs">${escapeHtml(cliente.nome)}</div>
+                  <div class="text-[10px] text-[#77717A]">Cadastrado: ${escapeHtml(cliente.cadastrado_em || 'N/D')}</div>
                 </div>
               </div>
             </td>
             <td class="py-3 px-4">
-              <span class="font-mono text-xs text-[#374151] tabular-nums bg-[#F0F1F3] px-2 py-0.5 rounded-md">
+              <span class="font-mono text-xs text-[#202020] tabular-nums bg-[#F7F5F8] border border-[#E9E3E9] px-2 py-0.5 rounded-md">
                 ${escapeHtml(cpfFormatado)}
               </span>
             </td>
             <td class="py-3 px-4">
               <div class="flex items-center gap-1.5">
-                <span class="font-medium text-[#374151] tabular-nums text-xs">${escapeHtml(telFormatado)}</span>
+                <span class="font-medium text-[#202020] tabular-nums text-xs">${escapeHtml(telFormatado)}</span>
                 ${whatsappLink ? `
                   <a href="${whatsappLink}" target="_blank" rel="noopener noreferrer"
-                    class="p-1 rounded-full text-status-success hover:bg-[#ECFDF5] transition-all"
+                    class="p-1 rounded-full text-[#35A64B] hover:bg-[#EEFBF1] transition-all"
                     title="Abrir WhatsApp com ${escapeHtml(cliente.nome)}">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
@@ -1756,42 +2444,42 @@
               </div>
             </td>
             <td class="py-3 px-4">
-              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#F0F1F3] text-[#374151]">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#F7F5F8] text-[#202020] border border-[#E9E3E9]">
                 ${escapeHtml(cliente.bairro || 'Centro')}
               </span>
             </td>
             <td class="py-3 px-4">
               ${cliente.aceita_promocoes ? `
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-status-success-bg text-[#065F46] border border-[#A7F3D0]/60">
-                  <span class="w-1.5 h-1.5 rounded-full bg-status-success animate-pulse"></span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EEFBF1] text-[#1F7A36] border border-[#55C96B]/40">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#55C96B] animate-pulse"></span>
                   Aceita Ofertas
                 </span>
               ` : `
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#F3F4F6] text-[#6B7280]">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#9CA3AF]"></span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#F7F5F8] text-[#77717A] border border-[#E9E3E9]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#77717A]"></span>
                   Sem Ofertas
                 </span>
               `}
             </td>
             <td class="py-3 px-4">
-              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${fonteBadgeClass}">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${fonteBadgeClass}">
                 ${escapeHtml(cliente.fonte || 'salão')}
               </span>
             </td>
             <td class="py-3 px-4">
               ${qtdPedidos > 0 ? `
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-semibold bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]/50" title="${qtdPedidos} pedidos totalizando ${formatarMoeda(totalGasto)}">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-medium bg-[#F7F5F8] text-[#202020] border border-[#E9E3E9]" title="${qtdPedidos} pedidos totalizando ${formatarMoeda(totalGasto)}">
                   <span>${qtdPedidos} ped.</span>
-                  <span class="font-extrabold text-accent-orange tabular-nums">(${formatarMoeda(totalGasto)})</span>
+                  <span class="font-semibold text-[#CC498F] tabular-nums">(${formatarMoeda(totalGasto)})</span>
                 </span>
               ` : `
-                <span class="text-[11px] text-[#9CA3AF]">Sem pedidos</span>
+                <span class="text-[11px] text-[#77717A]">Sem pedidos</span>
               `}
             </td>
             <td class="py-3 px-4 text-right">
               <div class="inline-flex items-center gap-1">
                 <button onclick="abrirModalDetalhes('${cpfDigitos}')"
-                  class="p-1.5 rounded-full text-[#6B7280] hover:text-[#111827] hover:bg-[#F0F1F3] transition-all cursor-pointer"
+                  class="p-1.5 rounded-full text-[#77717A] hover:text-[#CC498F] hover:bg-[#F4D4E6]/50 transition-all cursor-pointer"
                   title="Visualizar Ficha e Histórico de Pedidos">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -1799,7 +2487,7 @@
                   </svg>
                 </button>
                 <button onclick="abrirModalEdicao('${cpfDigitos}')"
-                  class="p-1.5 rounded-full text-[#6B7280] hover:text-[#111827] hover:bg-[#F0F1F3] transition-all cursor-pointer"
+                  class="p-1.5 rounded-full text-[#77717A] hover:text-[#7650B8] hover:bg-[#EDE6F8] transition-all cursor-pointer"
                   title="Editar Dados do Cliente">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
@@ -1807,7 +2495,7 @@
                   </svg>
                 </button>
                 <button onclick="abrirModalExclusao('${cpfDigitos}')"
-                  class="p-1.5 rounded-full text-[#6B7280] hover:text-chart-red hover:bg-[#FEF2F2] transition-all cursor-pointer"
+                  class="p-1.5 rounded-full text-[#77717A] hover:text-[#D94F91] hover:bg-[#FDF2F8] transition-all cursor-pointer"
                   title="Excluir Cliente">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="3 6 5 6 21 6"></polyline>
@@ -1856,14 +2544,14 @@
 
       const cpfInput = document.getElementById('inputCpf');
       cpfInput.disabled = false;
-      cpfInput.classList.remove('border-status-success', 'border-status-danger');
+      cpfInput.classList.remove('ui-input-success', 'ui-input-error');
 
       const iconContainer = document.getElementById('cpfStatusIcon');
       if (iconContainer) iconContainer.classList.add('hidden');
 
       const cpfHelper = document.getElementById('cpfHelperText');
       cpfHelper.textContent = 'Algoritmo oficial (metodos.py)';
-      cpfHelper.className = 'text-[11px] text-[#6B7280] mt-1';
+      cpfHelper.className = 'text-[11px] text-[#77717A] mt-1';
 
       document.getElementById('inputPromocoes').checked = true;
       document.getElementById('inputFonte').value = 'salão';
@@ -1883,18 +2571,18 @@
       const cpfInput = document.getElementById('inputCpf');
       cpfInput.value = formatarCPF(cliente.cpf);
       cpfInput.disabled = true;
-      cpfInput.classList.remove('border-status-danger');
-      cpfInput.classList.add('border-status-success');
+      cpfInput.classList.remove('ui-input-error');
+      cpfInput.classList.add('ui-input-success');
 
       const iconContainer = document.getElementById('cpfStatusIcon');
       if (iconContainer) {
         iconContainer.classList.remove('hidden');
-        iconContainer.innerHTML = `<svg class="w-4 h-4 text-status-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+        iconContainer.innerHTML = `<svg class="w-4 h-4 text-[#55C96B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
       }
 
       const cpfHelper = document.getElementById('cpfHelperText');
       cpfHelper.textContent = 'CPF validado no cadastro';
-      cpfHelper.className = 'text-[11px] text-status-success mt-1';
+      cpfHelper.className = 'text-[11px] text-[#2C8E40] mt-1';
 
       document.getElementById('inputTelefone').value = formatarTelefone(cliente.telefone || '');
       document.getElementById('inputBairro').value = cliente.bairro || '';
@@ -1933,9 +2621,9 @@
 
       const promoEl = document.getElementById('detailPromocoes');
       if (cliente.aceita_promocoes) {
-        promoEl.innerHTML = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-status-success-bg text-[#065F46]"><span class="w-1.5 h-1.5 rounded-full bg-status-success"></span> Aceita Ofertas</span>`;
+        promoEl.innerHTML = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#EEFBF1] text-[#1F7A36]"><span class="w-1.5 h-1.5 rounded-full bg-[#55C96B]"></span> Aceita Ofertas</span>`;
       } else {
-        promoEl.innerHTML = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-[#F3F4F6] text-[#6B7280]"><span class="w-1.5 h-1.5 rounded-full bg-[#9CA3AF]"></span> Não Deseja Ofertas</span>`;
+        promoEl.innerHTML = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-[#F7F5F8] text-[#77717A]"><span class="w-1.5 h-1.5 rounded-full bg-[#77717A]"></span> Não Deseja Ofertas</span>`;
       }
 
       const telNumeros = cliente.telefone ? cliente.telefone.replace(/\D/g, '') : '';
@@ -1960,20 +2648,20 @@
 
       if (tbodyPedidos) {
         if (pedidosDoCliente.length === 0) {
-          tbodyPedidos.innerHTML = `<tr><td colspan="6" class="py-5 text-center text-[#9CA3AF]">Nenhum pedido registrado ainda para este cliente.</td></tr>`;
+          tbodyPedidos.innerHTML = `<tr><td colspan="6" class="py-5 text-center text-[#77717A]">Nenhum pedido registrado ainda para este cliente.</td></tr>`;
         } else {
           tbodyPedidos.innerHTML = pedidosDoCliente.map(p => {
             const itensText = (p.itens || []).map(i => `${i.quantidade}x ${i.item}`).join(', ');
             return `
-              <tr class="hover:bg-[#F9FAFB] transition-colors">
-                <td class="py-2 px-3 font-mono font-bold text-[#111827]">#${escapeHtml(p.id)}</td>
-                <td class="py-2 px-3 text-[11px] text-[#6B7280] tabular-nums">${escapeHtml(p.data_hora || '-')}</td>
+              <tr class="hover:bg-[#F9EAF2]/45 transition-colors">
+                <td class="py-2 px-3 font-mono font-semibold text-[#202020]">#${escapeHtml(p.id)}</td>
+                <td class="py-2 px-3 text-[11px] text-[#77717A] tabular-nums">${escapeHtml(p.data_hora || '-')}</td>
                 <td class="py-2 px-3">
-                  <span class="inline-flex px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-[#F0F1F3] text-[#374151]">${escapeHtml(p.tipo || 'balcão')}</span>
+                  <span class="inline-flex px-2 py-0.5 rounded-full text-[9px] font-semibold uppercase bg-[#F7F5F8] text-[#202020] border border-[#E9E3E9]">${escapeHtml(p.tipo || 'balcão')}</span>
                 </td>
-                <td class="py-2 px-3 text-[#4B5563]">${escapeHtml(p.unidade || 'Centro')}</td>
-                <td class="py-2 px-3 text-[#6B7280] max-w-xs truncate" title="${escapeHtml(itensText)}">${escapeHtml(itensText)}</td>
-                <td class="py-2 px-3 text-right font-extrabold text-[#111827] tabular-nums">${formatarMoeda(p.total)}</td>
+                <td class="py-2 px-3 text-[#77717A]">${escapeHtml(p.unidade || 'Centro')}</td>
+                <td class="py-2 px-3 text-[#77717A] max-w-xs truncate" title="${escapeHtml(itensText)}">${escapeHtml(itensText)}</td>
+                <td class="py-2 px-3 text-right font-semibold text-[#202020] tabular-nums">${formatarMoeda(p.total)}</td>
               </tr>
             `;
           }).join('');
@@ -2176,44 +2864,44 @@
             const cpfValido = validarCPF(digitos);
             if (cpfValido) {
               if (!state.clienteEmEdicao && state.clientes.some(c => String(c.cpf || '').replace(/\D/g, '') === cpfValido)) {
-                inputCpf.classList.remove('border-status-success');
-                inputCpf.classList.add('border-status-danger');
+                inputCpf.classList.remove('ui-input-success');
+                inputCpf.classList.add('ui-input-error');
                 if (iconContainer) {
                   iconContainer.classList.remove('hidden');
-                  iconContainer.innerHTML = `<svg class="w-4 h-4 text-status-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+                  iconContainer.innerHTML = `<svg class="w-4 h-4 text-[#D94F91]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
                 }
                 cpfHelper.textContent = 'Este CPF já está cadastrado no sistema.';
-                cpfHelper.className = 'text-[11px] text-status-danger mt-1';
+                cpfHelper.className = 'text-[11px] text-[#D94F91] mt-1 font-medium';
               } else {
-                inputCpf.classList.remove('border-status-danger');
-                inputCpf.classList.add('border-status-success');
+                inputCpf.classList.remove('ui-input-error');
+                inputCpf.classList.add('ui-input-success');
                 if (iconContainer) {
                   iconContainer.classList.remove('hidden');
-                  iconContainer.innerHTML = `<svg class="w-4 h-4 text-status-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+                  iconContainer.innerHTML = `<svg class="w-4 h-4 text-[#55C96B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
                 }
                 cpfHelper.textContent = 'CPF válido e verificado pelo algoritmo oficial!';
-                cpfHelper.className = 'text-[11px] text-status-success mt-1';
+                cpfHelper.className = 'text-[11px] text-[#2C8E40] mt-1 font-medium';
               }
             } else {
-              inputCpf.classList.remove('border-status-success');
-              inputCpf.classList.add('border-status-danger');
+              inputCpf.classList.remove('ui-input-success');
+              inputCpf.classList.add('ui-input-error');
               if (iconContainer) {
                 iconContainer.classList.remove('hidden');
-                iconContainer.innerHTML = `<svg class="w-4 h-4 text-status-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+                iconContainer.innerHTML = `<svg class="w-4 h-4 text-[#D94F91]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
               }
               cpfHelper.textContent = 'CPF Inválido (dígitos verificadores incorretos).';
-              cpfHelper.className = 'text-[11px] text-status-danger mt-1';
+              cpfHelper.className = 'text-[11px] text-[#D94F91] mt-1 font-medium';
             }
           } else if (digitos.length > 0) {
-            inputCpf.classList.remove('border-status-success', 'border-status-danger');
+            inputCpf.classList.remove('ui-input-success', 'ui-input-error');
             if (iconContainer) iconContainer.classList.add('hidden');
             cpfHelper.textContent = `Informe 11 dígitos (${digitos.length}/11)`;
-            cpfHelper.className = 'text-[11px] text-[#6B7280] mt-1';
+            cpfHelper.className = 'text-[11px] text-[#77717A] mt-1';
           } else {
-            inputCpf.classList.remove('border-status-success', 'border-status-danger');
+            inputCpf.classList.remove('ui-input-success', 'ui-input-error');
             if (iconContainer) iconContainer.classList.add('hidden');
             cpfHelper.textContent = 'Algoritmo oficial (metodos.py)';
-            cpfHelper.className = 'text-[11px] text-[#6B7280] mt-1';
+            cpfHelper.className = 'text-[11px] text-[#77717A] mt-1';
           }
         });
       }
@@ -2319,17 +3007,17 @@
       let iconeSvg = '';
 
       if (tipo === 'success') {
-        estilo = 'bg-[#ECFDF5] text-[#065F46] border-[#A7F3D0]';
-        iconeSvg = `<svg class="w-4 h-4 text-status-success shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+        estilo = 'bg-[#EEFBF1] text-[#1F7A36] border-[#55C96B]/45';
+        iconeSvg = `<svg class="w-4 h-4 text-[#55C96B] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
       } else if (tipo === 'error') {
-        estilo = 'bg-[#FEF2F2] text-[#991B1B] border-[#FECACA]';
-        iconeSvg = `<svg class="w-4 h-4 text-status-danger shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`;
+        estilo = 'bg-[#FDF2F8] text-[#A2326E] border-[#D94F91]/45';
+        iconeSvg = `<svg class="w-4 h-4 text-[#D94F91] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`;
       } else if (tipo === 'warning') {
-        estilo = 'bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]';
-        iconeSvg = `<svg class="w-4 h-4 text-status-warning shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`;
+        estilo = 'bg-[#FEF6E0] text-[#9A6B00] border-[#F2BE39]/45';
+        iconeSvg = `<svg class="w-4 h-4 text-[#F2BE39] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`;
       } else {
-        estilo = 'bg-primary text-white border-primary/20 shadow-pill';
-        iconeSvg = `<svg class="w-4 h-4 text-accent-orange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
+        estilo = 'bg-[#202020] text-white border-[#202020]/20 shadow-pill';
+        iconeSvg = `<svg class="w-4 h-4 text-[#CC498F] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
       }
 
       toast.className += ` ${estilo}`;
@@ -2347,9 +3035,194 @@
       }, 3800);
     }
 
+    const LOGIN_STORAGE_KEY = 'neogourmet_sessao_usuario';
+    let modoCadastroLogin = false;
+
+    function obterSessaoSalva() {
+      try {
+        const raw = localStorage.getItem(LOGIN_STORAGE_KEY) || sessionStorage.getItem(LOGIN_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function salvarSessao(usuario, lembrar) {
+      try {
+        const payload = JSON.stringify(usuario);
+        localStorage.removeItem(LOGIN_STORAGE_KEY);
+        sessionStorage.removeItem(LOGIN_STORAGE_KEY);
+        if (lembrar) localStorage.setItem(LOGIN_STORAGE_KEY, payload);
+        else sessionStorage.setItem(LOGIN_STORAGE_KEY, payload);
+      } catch (e) {
+        // storage indisponível
+      }
+    }
+
+    function alternarVisibilidadeSenha() {
+      const input = document.getElementById('loginPassword');
+      const icon = document.getElementById('iconEyePassword');
+      if (!input || !icon) return;
+      const mostrando = input.type === 'text';
+      input.type = mostrando ? 'password' : 'text';
+      icon.innerHTML = mostrando
+        ? `<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>`
+        : `<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>`;
+    }
+
+    function alternarModoLogin() {
+      modoCadastroLogin = !modoCadastroLogin;
+      const nomeWrap = document.getElementById('loginNomeWrapper');
+      const title = document.getElementById('loginTitle');
+      const subtitle = document.getElementById('loginSubtitle');
+      const submitText = document.getElementById('loginSubmitText');
+      const question = document.getElementById('loginFooterQuestion');
+      const btnToggle = document.getElementById('btnAlternarModoLogin');
+      const errorMsg = document.getElementById('loginErrorMsg');
+
+      if (errorMsg) errorMsg.classList.add('hidden');
+      if (nomeWrap) nomeWrap.classList.toggle('hidden', !modoCadastroLogin);
+
+      if (modoCadastroLogin) {
+        if (title) title.textContent = 'Criar nova conta';
+        if (subtitle) subtitle.textContent = 'Preencha seus dados para acessar o painel do bistrô.';
+        if (submitText) submitText.textContent = 'Criar conta';
+        if (question) question.textContent = 'Já possui uma conta?';
+        if (btnToggle) btnToggle.textContent = 'Entrar';
+      } else {
+        if (title) title.textContent = 'Bem-vindo de volta!';
+        if (subtitle) subtitle.textContent = 'Entre com suas credenciais para acessar seu painel.';
+        if (submitText) submitText.textContent = 'Entrar';
+        if (question) question.textContent = 'Ainda não tem uma conta?';
+        if (btnToggle) btnToggle.textContent = 'Criar conta';
+      }
+    }
+
+    function solicitarRecuperacaoSenha() {
+      const email = (document.getElementById('loginEmail')?.value || '').trim();
+      if (email && email.includes('@')) {
+        mostrarToast(`Link de redefinição enviado para ${email}!`, 'info');
+      } else {
+        mostrarToast('Informe seu e-mail acima para receber as instruções de redefinição.', 'warning');
+        document.getElementById('loginEmail')?.focus();
+      }
+    }
+
+    function entrarNoPainel(usuario) {
+      const viewLogin = document.getElementById('viewLogin');
+      const appShell = document.getElementById('appShell');
+      const avatar = document.getElementById('topbarUserAvatar');
+
+      if (viewLogin) viewLogin.classList.add('hidden');
+      if (appShell) appShell.classList.remove('hidden');
+      if (avatar && usuario?.nome) {
+        avatar.textContent = obterIniciais(usuario.nome);
+        avatar.title = `${usuario.nome} (${usuario.email || 'NeoGourmet'})`;
+      }
+
+      carregarDadosCompletos();
+      setTimeout(redimensionarGraficosPlotly, 120);
+    }
+
+    function sairDoPainel() {
+      try {
+        localStorage.removeItem(LOGIN_STORAGE_KEY);
+        sessionStorage.removeItem(LOGIN_STORAGE_KEY);
+      } catch (e) {
+        // ignore
+      }
+      const viewLogin = document.getElementById('viewLogin');
+      const appShell = document.getElementById('appShell');
+      const senhaInput = document.getElementById('loginPassword');
+      if (appShell) appShell.classList.add('hidden');
+      if (viewLogin) viewLogin.classList.remove('hidden');
+      if (senhaInput) senhaInput.value = '';
+      mostrarToast('Você saiu do painel.', 'info');
+    }
+
+    function entrarComProvedor(provedor) {
+      const lembrar = Boolean(document.getElementById('loginRemember')?.checked);
+      const usuario = {
+        nome: `Gestor ${provedor}`,
+        email: `gestor.${provedor.toLowerCase()}@neogourmet.com.br`
+      };
+      salvarSessao(usuario, lembrar);
+      mostrarToast(`Acesso via ${provedor} realizado!`, 'success');
+      entrarNoPainel(usuario);
+    }
+
+    function inicializarLogin() {
+      const form = document.getElementById('formLogin');
+      const emailInput = document.getElementById('loginEmail');
+      const passInput = document.getElementById('loginPassword');
+      const nomeInput = document.getElementById('loginNome');
+      const errorMsg = document.getElementById('loginErrorMsg');
+
+      [emailInput, passInput, nomeInput].forEach(el => {
+        if (!el) return;
+        el.addEventListener('input', () => {
+          el.classList.remove('ui-input-error');
+          if (errorMsg) errorMsg.classList.add('hidden');
+        });
+      });
+
+      if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = (emailInput?.value || '').trim();
+        const senha = passInput?.value || '';
+        const nome = (nomeInput?.value || '').trim();
+        const lembrar = Boolean(document.getElementById('loginRemember')?.checked);
+
+        if (modoCadastroLogin && nome.length < 2) {
+          nomeInput?.classList.add('ui-input-error');
+          if (errorMsg) {
+            errorMsg.textContent = 'Informe seu nome completo para criar a conta.';
+            errorMsg.classList.remove('hidden');
+          }
+          nomeInput?.focus();
+          return;
+        }
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          emailInput?.classList.add('ui-input-error');
+          if (errorMsg) {
+            errorMsg.textContent = 'Informe um e-mail válido.';
+            errorMsg.classList.remove('hidden');
+          }
+          emailInput?.focus();
+          return;
+        }
+
+        if (senha.length < 4) {
+          passInput?.classList.add('ui-input-error');
+          if (errorMsg) {
+            errorMsg.textContent = 'Informe uma senha com pelo menos 4 caracteres.';
+            errorMsg.classList.remove('hidden');
+          }
+          passInput?.focus();
+          return;
+        }
+
+        const nomeExibicao = nome || email.split('@')[0].replace(/[._-]+/g, ' ');
+        const usuario = { nome: nomeExibicao, email };
+        salvarSessao(usuario, lembrar);
+        mostrarToast(
+          modoCadastroLogin ? 'Conta criada! Bem-vindo ao Bistrô NeoGourmet.' : 'Login realizado com sucesso!',
+          'success'
+        );
+        entrarNoPainel(usuario);
+      });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       inicializarEventos();
-      carregarDadosCompletos();
+      inicializarLogin();
+
+      const sessao = obterSessaoSalva();
+      if (sessao && sessao.email) {
+        entrarNoPainel(sessao);
+      }
     });
   </script>
 </body>

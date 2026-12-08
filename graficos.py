@@ -9,6 +9,26 @@ import plotly.graph_objects as go
 from analise import carregar_pedidos, vendas_por_unidade
 
 
+_FONT_LAYOUT = dict(family="Urbanist, sans-serif", size=11, color="#77717A")
+
+
+def _layout_padrao(extra_xaxis=None, **kwargs):
+    """Retorna configuração de layout Plotly alinhada ao Design System."""
+    xaxis = dict(showgrid=False, linecolor="#E9E3E9", tickfont=dict(color="#77717A"))
+    if extra_xaxis:
+        xaxis.update(extra_xaxis)
+    layout = dict(
+        margin=dict(l=48, r=16, t=24, b=36),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=_FONT_LAYOUT,
+        xaxis=xaxis,
+        yaxis=dict(gridcolor="#F2ECF4", tickprefix="R$ ", zeroline=False, tickfont=dict(color="#77717A")),
+    )
+    layout.update(kwargs)
+    return layout
+
+
 def grafico_faturamento_diario():
     """Série temporal do faturamento diário com média móvel de 7 dias."""
     df = carregar_pedidos()
@@ -34,10 +54,10 @@ def grafico_faturamento_diario():
             y=diario["faturamento"],
             mode="lines+markers",
             name="Faturamento diário",
-            line=dict(color="#F65E35", width=2.2),
-            marker=dict(size=5, color="#F65E35"),
+            line=dict(color="#CC498F", width=2.4, shape="spline", smoothing=0.7),
+            marker=dict(size=5, color="#CC498F"),
             fill="tozeroy",
-            fillcolor="rgba(246, 94, 53, 0.10)",
+            fillcolor="rgba(204, 73, 143, 0.14)",
             customdata=np.stack([diario["pedidos"]], axis=-1),
             hovertemplate="<b>%{x}</b><br>Faturamento: R$ %{y:,.2f}<br>Pedidos: %{customdata[0]}<extra></extra>",
         )
@@ -48,20 +68,17 @@ def grafico_faturamento_diario():
             y=diario["media_movel_7d"],
             mode="lines",
             name="Média móvel (7d)",
-            line=dict(color="#0030D6", width=2, dash="dot"),
+            line=dict(color="#7650B8", width=2.2, dash="dot", shape="spline", smoothing=0.7),
             hovertemplate="<b>%{x}</b><br>Média 7d: R$ %{y:,.2f}<extra></extra>",
         )
     )
 
     fig.update_layout(
-        margin=dict(l=48, r=16, t=24, b=36),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Inter, sans-serif", size=11, color="#4B5563"),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
-        xaxis=dict(showgrid=False, nticks=10, linecolor="#E5E7EB"),
-        yaxis=dict(gridcolor="#F3F4F6", tickprefix="R$ ", zeroline=False),
-        hovermode="x unified",
+        **_layout_padrao(
+            extra_xaxis=dict(nticks=10),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+            hovermode="x unified",
+        )
     )
     return json.loads(fig.to_json())
 
@@ -90,9 +107,9 @@ def grafico_unidade_tipo():
     pivot = pivot.sort_values("__total__", ascending=False).drop(columns="__total__")
 
     cores_tipo = {
-        "delivery": "#F65E35",
-        "mesa": "#0030D6",
-        "balcão": "#18181B",
+        "delivery": "#CC498F",
+        "mesa": "#7650B8",
+        "balcão": "#43B9D5",
     }
 
     fig = go.Figure()
@@ -102,20 +119,16 @@ def grafico_unidade_tipo():
                 name=str(tipo).capitalize(),
                 x=list(pivot.index),
                 y=list(pivot[tipo]),
-                marker_color=cores_tipo.get(str(tipo).lower(), "#6B7280"),
+                marker_color=cores_tipo.get(str(tipo).lower(), "#77717A"),
                 hovertemplate=f"<b>%{{x}}</b> ({tipo})<br>Faturamento: R$ %{{y:,.2f}}<extra></extra>",
             )
         )
 
     fig.update_layout(
-        barmode="stack",
-        margin=dict(l=48, r=16, t=24, b=36),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Inter, sans-serif", size=11, color="#4B5563"),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
-        xaxis=dict(showgrid=False, linecolor="#E5E7EB"),
-        yaxis=dict(gridcolor="#F3F4F6", tickprefix="R$ ", zeroline=False),
+        **_layout_padrao(
+            barmode="stack",
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        )
     )
     return json.loads(fig.to_json())
 
@@ -128,25 +141,19 @@ def faturamento_por_unidade():
 
     unidades = [str(item["unidade"]) for item in dados]
     faturamentos = [float(item["faturamento"]) for item in dados]
+    cores_barras = ["#CC498F" if i == 0 else "#7650B8" for i in range(len(unidades))]
 
     fig = go.Figure(
         data=[
             go.Bar(
                 x=unidades,
                 y=faturamentos,
-                marker_color="#0030D6",
+                marker_color=cores_barras,
                 hovertemplate="<b>%{x}</b><br>Faturamento: R$ %{y:,.2f}<extra></extra>",
             )
         ]
     )
-    fig.update_layout(
-        margin=dict(l=48, r=16, t=24, b=36),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Inter, sans-serif", size=11, color="#4B5563"),
-        xaxis=dict(showgrid=False, linecolor="#E5E7EB"),
-        yaxis=dict(gridcolor="#F3F4F6", tickprefix="R$ ", zeroline=False),
-    )
+    fig.update_layout(**_layout_padrao())
     return json.loads(fig.to_json())
 
 
