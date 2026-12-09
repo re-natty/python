@@ -1,21 +1,20 @@
 # Design System
 
-> **Base de análise:** três referências visuais fornecidas pelo usuário: (1) dashboard administrativo/analytics em fundo rosa-claro; (2) prancha de UI Kit com tipografia, paleta, botões, campos, busca, sliders e ícones; (3) tela de login **Bistrô NeoGourmet** em layout dividido com card de autenticação à esquerda e destaque + preview do painel à direita.
+> **Base de análise:** duas referências visuais fornecidas pelo usuário: (1) dashboard administrativo/analytics em fundo rosa-claro; (2) prancha de UI Kit com tipografia, paleta, botões, campos, busca, sliders e ícones.
 >
-> **Como interpretar este documento:** valores explicitamente legíveis na prancha são tratados como observados. Medidas, cores adicionais e comportamentos deduzidos das imagens são estimativas visuais, não especificações originais. As imagens têm resolução limitada, portanto dimensões em pixels devem ser usadas como ponto de partida e validadas em arquivos-fonte.
+> **Como interpretar este documento:** valores explicitamente legíveis na prancha são tratados como observados. Medidas, cores adicionais e comportamentos deduzidos das imagens são estimativas visuais, não especificações originais. As imagens têm resolução limitada (736 px de largura), portanto dimensões em pixels devem ser usadas como ponto de partida e validadas em arquivos-fonte.
 
 ## 1. Overview
 
 As referências mostram uma linguagem visual digital leve, contemporânea e amigável, com forte presença de rosa/magenta, superfícies claras, cantos arredondados e componentes de baixa densidade visual.
 
-A primeira referência organiza um painel administrativo em uma aplicação desktop: sidebar vertical, barra superior, área de métricas, gráficos, cards coloridos, feed de atividades e tabela. A segunda referência é uma prancha de UI Kit: declara a família tipográfica **Urbanist**, exibe três cores nomeadas por seus HEX e documenta estados de botões, campos, busca, sliders e ícones. A terceira referência aplica essa mesma identidade à entrada do produto (**Tela de Login Bistrô NeoGourmet**), combinando um card branco elevado em formato arredondado com campos pill, CTA em gradiente magenta, login social e um painel lateral de boas-vindas com preview inclinado do dashboard.
+A primeira referência organiza um painel administrativo em uma aplicação desktop: sidebar vertical, barra superior, área de métricas, gráficos, cards coloridos, feed de atividades e tabela. A segunda referência é uma prancha de UI Kit: declara a família tipográfica **Urbanist**, exibe três cores nomeadas por seus HEX e documenta estados de botões, campos, busca, sliders e ícones.
 
 ### Leitura conjunta
 
 - **Padrões que podem ser compartilhados:** acento rosa/magenta, superfícies claras, uso de roxo como cor complementar, componentes arredondados, tipografia sem serifa, ícones compactos e hierarquia baseada em títulos curtos e dados.
 - **Características próprias do dashboard:** sidebar escura/roxa, gráficos, cards de KPI com gradientes, tabela densa e fundo externo rosa muito claro.
 - **Características próprias do UI Kit:** Urbanist identificada nominalmente, paleta com HEX explícitos, matriz de estados e exemplos de controles.
-- **Características próprias da tela de login:** layout dividido em duas colunas sobre fundo ambiental rosado/desfocado, campos em formato pill com ícones internos, botão primário em largura total com gradiente magenta e mini preview inclinado do painel à direita.
 - **Ressalva:** as imagens não provam que o dashboard foi construído exatamente com o UI Kit apresentado. A relação entre elas é plausível, mas não confirmada.
 
 **Confiança geral:** média. Alta para os elementos legíveis do UI Kit; média para os padrões de composição; baixa a média para medidas e cores inferidas do dashboard.
@@ -191,12 +190,6 @@ Evitar sombras escuras ou muito profundas. O relevo é sutil e deve preservar a 
 - Seções identificadas por títulos curtos.
 - Controles apresentados lado a lado para comparar estados.
 - A imagem decorativa ocupa um bloco grande no quadrante inferior direito.
-
-#### Tela de Login
-
-- Composição desktop dividida em duas colunas assimétricas sobre fundo rosa-claro com formas orgânicas suaves e atmosfera fotográfica desfocada.
-- **Coluna esquerda (~42%):** card branco elevado (`max-width: ~430 px`, cantos bem arredondados) centralizando marca, boas-vindas, formulário de autenticação, botões sociais e rodapé de cadastro.
-- **Coluna direita (~58%):** bloco editorial com título de destaque (palavra-chave em `#CC498F`), subtítulo curto, traço divisor magenta, três pilares com ícones em cartões quadrados translúcidos e um mini preview inclinado do dashboard abaixo.
 
 #### Medidas
 
@@ -405,46 +398,6 @@ A prancha contém exemplos de ícones de busca, calendário, coração, pasta, e
 
 O dashboard mostra pequenos avatares/ícones circulares e indicadores coloridos junto a atividades e métricas. O estilo de avatar não é detalhado o suficiente para definir regras de fotografia ou ilustração.
 
-### 5.8 Tela de Login (Autenticação)
-
-A referência da tela de entrada (**Bistrô NeoGourmet**) define um conjunto específico de padrões compostos sobre os tokens de cor e tipografia do sistema:
-
-#### Card de Autenticação
-
-| Propriedade | Valor / Padrão observado |
-|---|---|
-| Superfície | `#FFFFFF` com borda sutil clara |
-| Raio de borda | Extra arredondado (`24–28 px`) |
-| Sombra | Suave com leve matiz rosado (`0 24px 64px rgba(204, 73, 143, 0.14)`) |
-| Padding interno | Generoso (`28–36 px`) |
-
-#### Cabeçalho e Marca
-
-- Ícone de chapéu de chef em contorno `#CC498F` dentro de base suave `#F4D4E6` (ou alinhado à esquerda do texto).
-- Tipografia em dois níveis: rótulo superior discreto (`Bistrô`) e nome principal (`Neo` em `#202020` + `Gourmet` em `#CC498F`).
-- Título de boas-vindas (`Bem-vindo de volta!`) em peso Bold/SemiBold (`24–28 px`), seguido de subtítulo em `#77717A` (`12–13 px`).
-
-#### Campos de Login em Cápsula
-
-- Diferente dos inputs de formulário interno (`radius-sm`/`radius-md`), os campos da tela de login usam formato **pill** (`999 px`) e altura confortável (`~44 px`).
-- Ícone linear à esquerda em `#77717A` (`envelope` para E-mail, `cadeado` para Senha).
-- Campo de senha com botão de alternância de visibilidade (ícone de olho) à direita.
-- Estados seguem a matriz da seção 5.2 (Default, Hover, Focus em `#CC498F`/`#F4D4E6` e Error em `#D94F91` sobre fundo rosado claro).
-
-#### Opções, CTA Principal e Login Social
-
-- **Linha auxiliar:** checkbox quadrado arredondado em `#CC498F` (`Lembrar de mim`) à esquerda e link textual em `#CC498F` (`Esqueceu sua senha?`) à direita.
-- **CTA primário (`Entrar →`):** botão pill em largura total, altura `~44 px`, texto branco e gradiente magenta horizontal (`#B9327A` → `#DA4D96`) com sombra rosada suave.
-- **Divisor e provedores:** linha horizontal sutil (`#E9E3E9`) com rótulo central `Ou continue com`, seguida de dois botões pill secundários lado a lado (`Continuar com Google` e `Continuar com Apple`) com fundo branco, borda `#E9E3E9` e ícone da marca à esquerda.
-- **Rodapé:** texto discreto em `#77717A` com link de ação em `#CC498F` (`Ainda não tem uma conta? Criar conta`), podendo alternar o próprio card para o modo de cadastro.
-
-#### Coluna de Destaque & Preview
-
-- **Fundo ambiental:** gradiente rosa muito claro com formas orgânicas/bokeh translúcidas.
-- **Headline:** título grande com destaque cromático na palavra principal (`Clientes` em `#CC498F`), subtítulo curto e barra horizontal magenta (`40 px × 4 px`, pill).
-- **Três pilares:** grade de 3 colunas com ícones magenta em blocos quadrados claros (`border-radius: 12 px`) e legenda curta abaixo de cada ícone.
-- **Preview do painel:** miniatura inclinada (`rotate(-2deg)`) do dashboard branco com sidebar compacta, 3 mini cards de KPI, gráfico de área rosa e gráfico donut, reforçando a estética do produto antes mesmo do acesso.
-
 ## 6. Iconography
 
 - Estilo visual predominantemente simples, linear ou preenchido de forma minimalista.
@@ -477,7 +430,6 @@ Não é possível identificar origem, técnica de produção ou banco de imagens
 | Paginação | Controles no rodapé da tabela | Página atual destacada |
 | Navegação lateral | Menu com item ativo | Sidebar do dashboard |
 | Filtros/indicadores | Cards e métricas resumidas | Interação não confirmada |
-| Autenticação (Login) | Visibilidade de senha, lembrar sessão e alternância Entrar / Criar conta | Validação inline com estado Error e acesso rápido por provedores sociais |
 
 Não há evidência suficiente para documentar transições, duração de animações, gestos, atalhos de teclado ou regras de validação.
 
@@ -491,7 +443,6 @@ Não há screenshots mobile suficientes para inferir comportamento responsivo re
 - **Tabela:** permitir scroll horizontal ou converter linhas em cartões quando necessário.
 - **Atividade:** manter ordem vertical e reduzir metadados secundários.
 - **UI Kit:** reorganizar os blocos em uma única coluna em viewport mobile.
-- **Tela de Login:** em viewports `< 1024 px`, empilhar o card de login no topo com largura total (`max-width: 430 px` centralizado) e simplificar ou ocultar o preview inclinado do dashboard em telas `< 640 px` para manter o formulário imediatamente visível acima da dobra.
 - **Inputs e botões:** preservar áreas de toque confortáveis, sem alterar o raio pill característico.
 
 Essas diretrizes são propostas e devem ser validadas com testes em dispositivos reais.
